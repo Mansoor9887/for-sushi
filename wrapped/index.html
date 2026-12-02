@@ -1,202 +1,264 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Sushi Wrapped 2026</title>
+<title>Us · Wrapped 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
-:root{--ink:#111;--cream:#fff6ea;--disp:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif}
+:root{--disp:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
-#stage{position:relative;width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*16/9));overflow:hidden;border-radius:0;background:#111}
+#app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*16/9));overflow:hidden;background:#111}
 @media (min-width:600px){#stage{border-radius:18px;height:min(94dvh,calc(100vw*16/9));width:calc(min(94dvh,calc(100vw*16/9))*9/16)}}
-.bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:30}
-.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
-.bars i b{display:block;height:100%;width:0;background:#fff}
-.brand{position:absolute;top:22px;left:14px;z-index:30;font-weight:800;font-size:13px;letter-spacing:.02em;display:flex;align-items:center;gap:6px;opacity:.95}
-.brand s{width:18px;height:18px;border-radius:50%;background:conic-gradient(#ff4f8b,#ffb84f,#7cf2c2,#8a7dff,#ff4f8b);text-decoration:none;display:inline-block}
-.slide{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}
-.slide.on{opacity:1;pointer-events:auto}
-.slide video,.slide img.ph{position:absolute;object-fit:cover}
-.full{inset:0;width:100%;height:100%}
+.bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:3px;z-index:30}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.bars i b{display:block;height:100%;width:0;background:#fff}
+.brand{position:absolute;top:21px;left:12px;z-index:30;font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.brand s{width:17px;height:17px;border-radius:50%;background:conic-gradient(#ff4f8b,#ffb84f,#c6f432,#8a7dff,#ff4f8b);display:inline-block}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}.slide.on{opacity:1;pointer-events:auto}
 .tap{position:absolute;inset:0;z-index:20;display:flex}.tap div{flex:1}.tap div:first-child{flex:.45}
-.t{position:absolute;left:7%;right:7%;font-weight:800;line-height:.92;letter-spacing:-.03em}
+.t{position:absolute;left:7%;right:7%;font-weight:800;line-height:.93;letter-spacing:-.035em;z-index:3}
 .s{font-family:var(--serif);font-weight:400;letter-spacing:0;font-style:italic}
-.in{opacity:0;transform:translateY(24px)}
-.on .in{animation:up .7s cubic-bezier(.2,.9,.25,1.1) forwards}
+.in{opacity:0;transform:translateY(22px)}.on .in{animation:up .7s cubic-bezier(.2,.9,.25,1.1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
-.d1{animation-delay:.25s!important}.d2{animation-delay:.7s!important}.d3{animation-delay:1.2s!important}.d4{animation-delay:1.7s!important}.d5{animation-delay:2.2s!important}.d6{animation-delay:2.7s!important}.d7{animation-delay:3.2s!important}
-.blob{position:absolute;overflow:hidden}
-.blob video,.blob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.circle{border-radius:50%}.pill{border-radius:999px}.heart{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 92C20 70 0 52 0 30 0 13 13 0 29 0c10 0 17 6 21 13C54 6 61 0 71 0c16 0 29 13 29 30 0 22-20 40-50 62z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 92C20 70 0 52 0 30 0 13 13 0 29 0c10 0 17 6 21 13C54 6 61 0 71 0c16 0 29 13 29 30 0 22-20 40-50 62z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.float{animation:fl 6s ease-in-out infinite}.float.b{animation-duration:7.5s;animation-delay:-2s}.float.c{animation-duration:5.5s;animation-delay:-4s}
-@keyframes fl{50%{transform:translate(6px,-12px) rotate(3deg)}}
-.on .pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes pop{from{transform:scale(0) rotate(-12deg)}}
-.chip{display:inline-block;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.25);backdrop-filter:blur(6px)}
-/* slide themes */
-#s0{background:#ff4f8b}#s1{background:#1d1bb8}#s2{background:#0f0f10}#s3{background:#ffb84f;color:#1a0f00}#s4{background:#7cf2c2;color:#062a1e}
-#s5{background:#ff6a3d}#s6{background:#170b2e}#s7{background:#e8e2ff;color:#1b1340}#s8{background:#000}#s9{background:#ff4f8b}
-.word{position:absolute;left:7%;font-size:54px;font-weight:800;letter-spacing:-.04em}
-.word small{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;letter-spacing:0;opacity:.85;margin-top:2px}
-.pol{position:absolute;background:#fff;padding:6px 6px 22px;box-shadow:0 12px 30px rgba(0,0,0,.35);border-radius:3px}
-.pol img,.pol video{display:block;width:100%;height:100%;object-fit:cover}
-.rank{position:absolute;inset:0;opacity:0}
-.rank .num{position:absolute;left:5%;bottom:6%;font-size:190px;font-weight:800;line-height:.8;color:#1a0f00;letter-spacing:-.06em;mix-blend-mode:multiply}
-.rank .frame{position:absolute;left:12%;right:12%;top:15%;height:58%;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px rgba(90,40,0,.35);transform:rotate(-3deg)}
-.rank .frame img,.rank .frame video{width:100%;height:100%;object-fit:cover}
-.rank .lab{position:absolute;right:7%;bottom:9%;text-align:right;font-weight:800;font-size:26px;line-height:1}
-.rank .lab span{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:17px;margin-top:4px}
-.quiz{position:absolute;z-index:25;left:5%;right:5%;top:30%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.q{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:3px solid transparent;transition:transform .3s,border-color .3s,opacity .4s;z-index:25}
-.q video{width:100%;height:100%;object-fit:cover}
-.q.pick{border-color:#062a1e;transform:scale(1.05)}.q.win{border-color:#fff;transform:scale(1.08)}.q.dim{opacity:.35}
-.q .tag{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:800;background:#062a1e;color:#7cf2c2;padding:3px 6px;border-radius:999px;opacity:0;transition:opacity .3s}
-.q.win .tag{opacity:1}
-.ans{position:absolute;left:7%;right:7%;bottom:7%;font-size:30px;font-weight:800;line-height:1;opacity:0;transform:translateY(12px);transition:all .5s}
-.ans.show{opacity:1;transform:none}.ans .s{font-size:21px;display:block;margin-top:8px}
-.grid3{position:absolute;left:6%;right:6%;top:24%;height:46%}
-.grid3 .blob{border-radius:16px;box-shadow:0 16px 30px rgba(0,0,0,.3)}
-.badge{position:absolute;left:7%;right:7%;bottom:7%;background:#170b2e;color:#ff6a3d;border-radius:18px;padding:14px 16px;font-weight:800;font-size:15px;line-height:1.35}
-.badge b{color:#fff}
-.age{position:absolute;left:0;right:0;top:20%;text-align:center;font-size:200px;font-weight:800;letter-spacing:-.07em;line-height:.8;background:linear-gradient(180deg,#ffb84f,#ff4f8b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.list{position:absolute;left:6%;right:6%;top:25%;display:flex;flex-direction:column;gap:10px}
-.row{display:flex;align-items:center;gap:12px;opacity:0;transform:translateX(-20px)}
-.on .row{animation:rin .5s cubic-bezier(.2,.9,.3,1.1) forwards}
+.pop{transform:scale(0) rotate(var(--r,0deg))}.on .pop{animation:pop .65s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{to{transform:scale(1) rotate(var(--r,0deg))}}
+.d1{animation-delay:.25s!important}.d2{animation-delay:.7s!important}.d3{animation-delay:1.15s!important}.d4{animation-delay:1.6s!important}.d5{animation-delay:2.05s!important}.d6{animation-delay:2.5s!important}.d7{animation-delay:3s!important}
+.ph{position:absolute;overflow:hidden;background:#222;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pol{position:absolute;background:#fff;padding:6px 6px 26px;box-shadow:0 14px 30px rgba(0,0,0,.35);border-radius:3px}
+.pol>div{position:relative;width:100%;height:100%;overflow:hidden}.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol span{position:absolute;left:0;right:0;bottom:4px;text-align:center;color:#222;font:italic 15px var(--serif)}
+.r18{border-radius:18px}
+.shape{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9;animation:drift 9s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(20px,-30px) scale(1.15)}}
+@keyframes fl{50%{transform:translateY(-8px)}}
+#s0{background:#0b0b0b}#s1{background:#c6f432;color:#111}#s2{background:#8a7dff}#s3{background:#ff4f8b}#s4{background:#f3eadb;color:#2b1a12}
+#s5{background:#2a120c}#s6{background:#b9f0dd;color:#0b3326}#s7{background:#0f2b4d}#s8{background:#ffb84f;color:#2a1400}#s9{background:#101010}
+#s10{background:#e8e2ff;color:#1b1340}#s11{background:#ff6a3d}#s12{background:#170b2e}#s13{background:#c6f432;color:#111}#s14{background:#000}
+#s15{background:#000}#s16{background:#0b0b0b}#s17{background:#ff4f8b}
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}.half video{width:100%;height:100%;object-fit:cover}
+.half.l{left:0;transform:translateX(-100%)}.half.r{right:0;transform:translateX(100%)}
+.on .half{animation:slidein 1.1s cubic-bezier(.2,.9,.2,1) .2s forwards}@keyframes slidein{to{transform:none}}
+.seam{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;z-index:2;transform:scaleY(0)}.on .seam{animation:seam .6s 1.2s forwards}@keyframes seam{to{transform:scaleY(1)}}
+.grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 30%,transparent 50%,rgba(0,0,0,.85));z-index:1}
+.chat{position:absolute;left:8%;right:8%;top:40%;display:flex;flex-direction:column;gap:10px}
+.bub{align-self:flex-start;background:#fff;color:#111;font-size:34px;font-weight:800;padding:12px 20px;border-radius:24px 24px 24px 6px;opacity:0;transform:scale(.6);transform-origin:left bottom}
+.on .bub{animation:bub .5s cubic-bezier(.2,1.5,.4,1) 1.7s forwards}@keyframes bub{to{opacity:1;transform:none}}
+.typing{align-self:flex-start;background:#fff;border-radius:22px;padding:14px 18px;display:flex;gap:6px;opacity:0}
+.on .typing{animation:tp 1.5s .3s forwards}@keyframes tp{0%,90%{opacity:1}100%{opacity:0;height:0;padding:0;margin:0}}
+.typing i{width:9px;height:9px;border-radius:50%;background:#999;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-5px);background:#555}}
+.seen{align-self:flex-start;font-size:12px;font-weight:600;opacity:0}.on .seen{animation:up .4s 2.4s forwards}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-.07em;line-height:.8}
+.split{position:absolute;left:5%;right:5%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.split .ph{position:relative;aspect-ratio:3/4.4;border-radius:16px}
+.split .lab{position:absolute;left:8px;bottom:8px;z-index:2;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff}
+.map{position:absolute;left:5%;right:5%;top:32%;height:34%}.map svg{width:100%;height:100%;overflow:visible}
+.list{position:absolute;left:5%;right:5%;top:22%;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:10px;opacity:0;transform:translateX(-24px)}.on .row{animation:rin .5s cubic-bezier(.2,.9,.3,1.1) forwards}
 @keyframes rin{to{opacity:1;transform:none}}
-.row .n{width:26px;font-size:22px;font-weight:800}
-.row .th{width:58px;height:58px;border-radius:10px;overflow:hidden;flex:none;position:relative}
-.row .th img,.row .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.row .nm{font-size:19px;font-weight:800;line-height:1.05}.row .nm span{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:15px;opacity:.8}
-.lead{position:absolute;left:6%;right:6%;bottom:8%;display:flex;flex-direction:column;gap:8px}
-.lead .row{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
-.lead .row .nm{font-size:18px}
-.card{position:absolute;left:6%;right:6%;top:9%;bottom:15%;background:#fff6ea;color:#111;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
-.card .top{position:absolute;left:0;right:0;top:0;height:46%}
-.card .top img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.card .ttl{position:absolute;left:16px;top:12px;color:#fff;font-weight:800;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.card .body{position:absolute;left:16px;right:16px;top:49%;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-content:start}
-.card .k{font-size:11px;font-weight:600;opacity:.6;text-transform:uppercase;letter-spacing:.06em}.card .v{font-size:17px;font-weight:800;line-height:1.05}
-.card .foot{grid-column:1/-1;margin-top:6px;padding-top:10px;border-top:1.5px dashed rgba(0,0,0,.2);font-family:var(--serif);font-style:italic;font-size:19px}
-.btns{position:absolute;left:6%;right:6%;bottom:4%;display:flex;gap:8px;z-index:25}
-.btns button{flex:1;font:800 14px var(--disp);border:0;border-radius:999px;padding:12px;background:#fff;color:#111;cursor:pointer}
-.btns button.alt{background:rgba(0,0,0,.25);color:#fff}
-#hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-weight:600;font-size:13px;z-index:21;opacity:.9;animation:bob 1.6s ease-in-out infinite;pointer-events:none}
-@keyframes bob{50%{transform:translateY(-5px)}}
+.row .n{width:20px;font-size:22px;font-weight:800}
+.row .pair{display:flex;flex:none}.row .pair span{width:52px;height:68px;border-radius:10px;overflow:hidden;position:relative;display:block;box-shadow:0 4px 10px rgba(0,0,0,.25);border:2px solid #fff}
+.row .pair span+span{margin-left:-12px;transform:rotate(5deg)}.row .pair span:first-child{transform:rotate(-4deg)}
+.row .pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row .nm{font-size:18px;font-weight:800;line-height:1.02}.row .nm span{display:block;font:italic 400 15px var(--serif);opacity:.85;margin-top:2px}
+.vote{position:absolute;left:5%;right:5%;top:26%;display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:25}
+.vc{position:relative;aspect-ratio:3/4.6;border-radius:18px;overflow:hidden;border:3px solid transparent;transition:.35s;cursor:pointer}
+.vc img{width:100%;height:100%;object-fit:cover}
+.vc .lab{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-weight:800;font-size:15px}
+.vc.pick{border-color:#fff;transform:scale(1.04)}
+.vc .pct{position:absolute;top:10px;right:10px;font-weight:800;font-size:20px;background:#c6f432;color:#111;border-radius:999px;padding:3px 10px;opacity:0;transition:.4s}
+.vote.done .pct{opacity:1}
+.verdict{position:absolute;left:7%;right:7%;bottom:6%;font-size:26px;font-weight:800;line-height:1.02;opacity:0;transform:translateY(12px);transition:.5s;z-index:3}.verdict.show{opacity:1;transform:none}
+.verdict .s{display:block;font-size:20px;margin-top:6px}
+.quiz{position:absolute;z-index:25;left:5%;right:5%;top:30%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.q{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:3px solid transparent;transition:.35s;cursor:pointer}
+.q video{width:100%;height:100%;object-fit:cover}.q.win{border-color:#fff;transform:scale(1.07)}.q.dim{opacity:.3}
+.load{position:absolute;left:8%;right:8%;top:47%}
+.load .track{height:22px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.load .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#c6f432,#ffb84f,#ff4f8b);transition:width 2.4s cubic-bezier(.2,.8,.2,1) .8s}
+.load .meta{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-top:8px;opacity:.85}
+.card{position:absolute;left:6%;right:6%;top:8%;bottom:14%;background:#fff6ea;color:#111;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.card .top{position:absolute;left:0;right:0;top:0;height:44%;display:grid;grid-template-columns:1fr 1fr}
+.card .top div{position:relative;overflow:hidden}.card .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.card .ttl{position:absolute;left:14px;top:12px;color:#fff;font-weight:800;font-size:14px;text-shadow:0 2px 8px rgba(0,0,0,.6);z-index:2}
+.card .body{position:absolute;left:16px;right:16px;top:47%;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;align-content:start}
+.card .kk{font-size:10.5px;font-weight:600;opacity:.6;text-transform:uppercase;letter-spacing:.06em}.card .v{font-size:16px;font-weight:800;line-height:1.05}
+.card .foot{grid-column:1/-1;margin-top:4px;padding-top:9px;border-top:1.5px dashed rgba(0,0,0,.2);font:italic 19px var(--serif)}
+.btns{position:absolute;left:6%;right:6%;bottom:4%;display:flex;gap:8px;z-index:40}
+.btns button{flex:1;font:800 14px var(--disp);border:0;border-radius:999px;padding:12px;background:#fff;color:#111;cursor:pointer}.btns button.alt{background:rgba(0,0,0,.25);color:#fff}
+#hint{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-weight:600;font-size:13px;z-index:21;animation:fl 1.6s ease-in-out infinite;pointer-events:none}
 #confetti{position:absolute;inset:0;z-index:28;pointer-events:none}
-.paused .bars b{animation-play-state:paused!important}
+.sticker{position:absolute;z-index:4;font-weight:800;font-size:14px;padding:7px 12px;border-radius:999px;background:#fff;color:#111;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 </style></head>
 <body><div id="app"><div id="stage">
 <div class="bars" id="bars"></div>
-<div class="brand"><s></s>Wrapped</div>
+<div class="brand"><s></s>Us · Wrapped</div>
 
-<!-- 0 intro -->
 <section class="slide" id="s0" data-dur="6500">
-  <div class="blob circle float" style="width:44%;aspect-ratio:1;left:-5%;top:9%"><video src="a/carlaugh.mp4" muted loop playsinline></video></div>
-  <div class="blob heart float b" style="width:54%;aspect-ratio:100/92;right:-3%;top:30%"><video src="a/curllaugh.mp4" muted loop playsinline></video></div>
-  <div class="blob pill float c" style="width:28%;height:22%;right:10%;top:6%"><video src="a/tuck.mp4" muted loop playsinline></video></div>
-  <div class="t in d1" style="bottom:17%;font-size:52px">Sushi,<br>your 2026<br>is <span class="s">wrapped.</span></div>
-  <div id="hint">tap to unwrap →</div>
+  <div class="half l"><video src="b/carlaugh.mp4" muted loop playsinline></video></div>
+  <div class="half r"><video src="b/him.mp4" muted loop playsinline></video></div>
+  <div class="seam"></div><div class="grad"></div>
+  <div class="t in d4" style="bottom:15%;font-size:50px">Sushi +<br>Mohammad.<br><span class="s">2026, wrapped.</span></div>
+  <div id="hint">tap to start →</div>
 </section>
 
-<!-- 1 three words -->
-<section class="slide" id="s1" data-dur="7500">
-  <div class="t in d1" style="top:12%;font-size:26px">2026 happened<br>in <span class="s">three words.</span></div>
-  <div class="word in d2" style="top:26%">Salam.<small>18 February · the first one</small></div>
-  <div class="word in d4" style="top:46%">Haan.<small>23 March · the ring</small></div>
-  <div class="word in d6" style="top:66%">Qubool hai.<small>23 September · three times</small></div>
-  <div class="pol pop d3" style="width:30%;height:21%;right:6%;top:24%;transform:rotate(7deg)"><img src="a/side.jpg"></div>
-  <div class="pol pop d5" style="width:30%;height:21%;right:9%;top:46%;transform:rotate(-6deg)"><img src="a/maroon.jpg"></div>
-  <div class="pol pop d7" style="width:26%;height:18%;right:4%;top:74%;transform:rotate(9deg)"><img src="a/kurta.jpg"></div>
+<section class="slide" id="s1" data-dur="6500">
+  <div class="shape" style="width:260px;height:260px;background:#8a7dff;right:-90px;top:-60px"></div>
+  <div class="t in d1" style="top:13%;font-size:22px">18 February 2026</div>
+  <div class="t in d1" style="top:18%;font-size:46px">It started<br>with one word.</div>
+  <div class="chat"><div class="typing"><i></i><i></i><i></i></div><div class="bub">Salam</div><div class="seen">Seen ✓✓</div></div>
+  <div class="t in d6" style="bottom:9%;font-size:28px"><span class="s">Best opening line of the year.</span></div>
 </section>
 
-<!-- 2 top looks countdown -->
-<section class="slide" id="s3" data-dur="9000">
-  <div class="t in d1" style="top:7.5%;font-size:24px;z-index:3">Your top looks<br>of <span class="s">2026</span></div>
-  <div class="rank" data-i="0"><div class="frame"><img src="a/redtee.jpg"></div><div class="num">5</div><div class="lab">Red tee<span>off-duty, still unfair</span></div></div>
-  <div class="rank" data-i="1"><div class="frame"><img src="a/coat.jpg"></div><div class="num">4</div><div class="lab">The white coat<span>doctor sahiba</span></div></div>
-  <div class="rank" data-i="2"><div class="frame"><img src="a/mount.jpg" style="object-position:80% 50%"></div><div class="num">3</div><div class="lab">Mountain pink<span>the view was second</span></div></div>
-  <div class="rank" data-i="3"><div class="frame"><img src="a/kurta.jpg"></div><div class="num">2</div><div class="lab">White & blush<span>soft girl era</span></div></div>
-  <div class="rank" data-i="4"><div class="frame"><img src="a/maroon.jpg"></div><div class="num">1</div><div class="lab">Maroon.<span>no notes. none.</span></div></div>
+<section class="slide" id="s2" data-dur="6000">
+  <div class="shape" style="width:300px;height:300px;background:#ff4f8b;left:-110px;bottom:-80px"></div>
+  <div class="t in d1" style="top:13%;font-size:22px">23 March 2026</div>
+  <div class="big pop d2" style="top:27%;font-size:150px">💍</div>
+  <div class="t in d3" style="top:55%;font-size:52px">The ring.</div>
+  <div class="t in d5" style="top:66%;font-size:28px"><span class="s">One ring. Two families. One promise.</span></div>
 </section>
 
-<!-- 3 quiz -->
-<section class="slide" id="s4" data-dur="0">
-  <div class="t in d1" style="top:11%;font-size:31px">Quiz time.<br><span class="s">Which moment did he replay the most?</span></div>
-  <div class="quiz in d2">
-    <div class="q" data-k="0"><video src="a/carlaugh.mp4" muted loop playsinline></video><span class="tag">ON REPEAT</span></div>
-    <div class="q" data-k="1"><video src="a/hearthands.mp4" muted loop playsinline></video><span class="tag">ON REPEAT</span></div>
-    <div class="q" data-k="2"><video src="a/curllaugh.mp4" muted loop playsinline></video><span class="tag">ON REPEAT</span></div>
-  </div>
-  <div class="ans" id="ans"></div>
+<section class="slide" id="s3" data-dur="7000">
+  <div class="t in d1" style="top:13%;font-size:28px">From <span class="s">Salam</span> to <span class="s">Qubool hai</span></div>
+  <div class="big" id="cnt" style="top:28%;font-size:190px">0</div>
+  <div class="t in d2" style="top:55%;font-size:44px;text-align:center">days.</div>
+  <div class="t in d5" style="bottom:12%;font-size:26px;text-align:center"><span class="s">Not that anyone was counting.</span><br>(He was.)</div>
 </section>
 
-<!-- 4 club -->
-<section class="slide" id="s5" data-dur="7500">
-  <div class="t in d1" style="top:10%;font-size:22px">You joined a club this year.</div>
-  <div class="t in d2" style="top:14.5%;font-size:44px">The Hair Flip Club</div>
-  <div class="grid3">
-    <div class="blob pop d2" style="left:0;top:4%;width:32%;height:88%;transform:rotate(-4deg)"><video src="a/flip1.mp4" muted loop playsinline></video></div>
-    <div class="blob pop d3" style="left:34%;top:0;width:32%;height:88%;transform:rotate(2deg)"><video src="a/flip2.mp4" muted loop playsinline></video></div>
-    <div class="blob pop d4" style="left:68%;top:6%;width:32%;height:88%;transform:rotate(5deg)"><video src="a/flip3.mp4" muted loop playsinline></video></div>
-  </div>
-  <div class="badge in d5">Your role: <b>President.</b><br>Members: <b>1.</b> Followers: <b>1</b>, extremely loyal.</div>
+<section class="slide" id="s4" data-dur="8000">
+  <div class="t in d1" style="top:11%;font-size:22px">23 September 2026</div>
+  <div class="t in d1" style="top:15%;font-size:44px">Qubool hai.<br><span class="s">Three times.</span></div>
+  <div class="pol pop d2" style="--r:-7deg;width:46%;height:32%;left:5%;top:35%"><div><img src="b/c_nikahwalk.jpg"></div><span>walking in</span></div>
+  <div class="pol pop d4" style="--r:6deg;width:46%;height:32%;right:5%;top:40%"><div><img src="b/c_ring.jpg"></div><span>the hands</span></div>
+  <div class="pol pop d6" style="--r:-2deg;width:50%;height:33%;left:25%;top:62%"><div><img src="b/c_nikahlaugh.jpg"></div><span>that smile</span></div>
 </section>
 
-<!-- 5 smile age -->
+<section class="slide" id="s5" data-dur="8500">
+  <div class="t in d1" style="top:11%;font-size:20px;color:#ffb84f">24 September · the next evening</div>
+  <div class="t in d1" style="top:15%;font-size:40px">First evening<br>as <span class="s">Mr &amp; Mrs.</span></div>
+  <div class="ph r18 pop d2" style="--r:-3deg;width:50%;height:46%;left:5%;top:34%"><img src="b/c_night.jpg"></div>
+  <div class="ph r18 pop d3" style="--r:4deg;width:42%;height:36%;right:5%;top:31%"><video src="b/eating.mp4" muted loop playsinline></video></div>
+  <div class="ph r18 pop d4" style="--r:3deg;width:42%;height:20%;right:5%;top:70%"><img src="b/c_bouquet.jpg"></div>
+  <div class="t in d6" style="bottom:4.5%;font-size:21px;right:50%"><span class="s">Flowers in her hands. Pizza on his plate.</span></div>
+</section>
+
 <section class="slide" id="s6" data-dur="7500">
-  <div class="t in d1" style="top:9%;font-size:22px;color:#ffb84f">New this year: your Smile Age</div>
-  <div class="age in d2">7</div>
-  <div class="blob circle pop d3" style="width:26%;aspect-ratio:1;left:6%;top:47%"><video src="a/brushsmile.mp4" muted loop playsinline></video></div>
-  <div class="blob circle pop d4" style="width:30%;aspect-ratio:1;left:35%;top:51%"><video src="a/bwsmile.mp4" muted loop playsinline></video></div>
-  <div class="blob circle pop d5" style="width:26%;aspect-ratio:1;right:6%;top:46%"><video src="a/carselfie.mp4" muted loop playsinline></video></div>
-  <div class="t in d6" style="bottom:9%;font-size:27px">Your smile has the energy of a <span class="s">seven-year-old on Eid morning.</span></div>
+  <div class="t in d1" style="top:11%;font-size:20px">26 September · lunch</div>
+  <div class="t in d1" style="top:15%;font-size:40px">First lunch out,<br><span class="s">just married.</span></div>
+  <div class="ph r18 pop d2" style="--r:-4deg;width:48%;height:44%;left:5%;top:34%"><img src="b/c_mintgarden.jpg"></div>
+  <div class="ph r18 pop d3" style="--r:3deg;width:46%;height:26%;right:4%;top:33%"><img src="b/c_mintselfie.jpg"></div>
+  <div class="ph r18 pop d4" style="--r:-2deg;width:40%;height:32%;right:7%;top:61%"><img src="b/c_mintrest.jpg"></div>
+  <div class="t in d6" style="bottom:4.5%;font-size:21px;right:50%"><span class="s">Mint, mehndi, and one very proud husband.</span></div>
 </section>
 
-<!-- 6 top 5 expressions -->
-<section class="slide" id="s7" data-dur="8500">
-  <div class="t in d1" style="top:10%;font-size:30px">Your top 5<br><span class="s">expressions</span></div>
-  <div class="list">
-    <div class="row" style="animation-delay:.6s"><span class="n">1</span><span class="th"><video src="a/eyes.mp4" muted loop playsinline></video></span><span class="nm">The "who, me?" look<span>on repeat all year</span></span></div>
-    <div class="row" style="animation-delay:1.1s"><span class="n">2</span><span class="th"><img src="a/side.jpg"></span><span class="nm">The side-eye smile<span>dangerous</span></span></div>
-    <div class="row" style="animation-delay:1.6s"><span class="n">3</span><span class="th"><video src="a/tuck.mp4" muted loop playsinline></video></span><span class="nm">The hair tuck<span>slow motion in his head</span></span></div>
-    <div class="row" style="animation-delay:2.1s"><span class="n">4</span><span class="th"><img src="a/pout.jpg"></span><span class="nm">The goodnight pout<span>sent at 1 AM, received at 1 AM</span></span></div>
-    <div class="row" style="animation-delay:2.6s"><span class="n">5</span><span class="th"><img src="a/heart.jpg"></span><span class="nm">The heart hands<span>"i miss u" edition</span></span></div>
-  </div>
+<section class="slide" id="s7" data-dur="7000">
+  <div class="t in d1" style="top:11%;font-size:20px;color:#8fd3ff">Nikah week</div>
+  <div class="t in d1" style="top:15%;font-size:44px">The first <span class="s">gift.</span></div>
+  <div class="ph r18 pop d2" style="--r:-3deg;width:88%;height:27%;left:6%;top:27%"><img src="b/c_gift.jpg" style="object-position:50% 40%"></div>
+  <div class="ph r18 pop d4" style="--r:2deg;width:88%;height:27%;left:6%;top:58%"><img src="b/c_gift2.jpg" style="object-position:50% 45%"></div>
+  <div class="sticker pop d5" style="--r:-8deg;left:8%;top:52%">one box ⌚</div>
+  <div class="sticker pop d6" style="--r:6deg;right:7%;bottom:6%">one very shy smile</div>
 </section>
 
-<!-- 7 biggest fan -->
-<section class="slide" id="s2" data-dur="8000">
-  <video class="full" src="a/him.mp4" muted loop playsinline style="opacity:.55"></video>
-  <div class="t in d1" style="top:12%;font-size:23px">Your biggest fan this year</div>
-  <div class="t in d2" style="top:17%;font-size:46px">Top 0.0001%<br><span class="s">of all fans, worldwide.</span></div>
-  <div class="lead">
-    <div class="row" style="animation-delay:1.4s"><span class="n">#1</span><span class="th"><img src="a/him.jpg"></span><span class="nm">Mohammad<span>replays your videos daily</span></span></div>
-    <div class="row" style="animation-delay:1.9s"><span class="n">#2</span><span class="th"><img src="a/him.jpg" style="filter:grayscale(1)"></span><span class="nm">Also Mohammad<span>3,000 km away, still counts</span></span></div>
-    <div class="row" style="animation-delay:2.4s"><span class="n">#3</span><span class="th"><img src="a/him.jpg" style="filter:sepia(1)"></span><span class="nm">Mohammad, again<span>no competition found</span></span></div>
-  </div>
-</section>
-
-<!-- 8 moment of the year -->
 <section class="slide" id="s8" data-dur="7000">
-  <video class="full" src="a/together.mp4" muted loop playsinline></video>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%,transparent 60%,rgba(0,0,0,.7))"></div>
-  <div class="t in d1" style="top:12%;font-size:24px">And your moment of the year…</div>
-  <div class="t in d3" style="bottom:10%;font-size:44px">Us.<br><span class="s">Finally in one frame.</span></div>
+  <div class="t in d1" style="top:12%;font-size:24px">And then…</div>
+  <div class="t in d1" style="top:17%;font-size:50px">~2,050 km.</div>
+  <div class="map"><svg viewBox="0 0 300 160">
+    <path id="arc" d="M260 120 Q150 0 40 120" fill="none" stroke="#2a1400" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+    <circle cx="260" cy="120" r="6" fill="#2a1400"/><circle cx="40" cy="120" r="6" fill="#ff4f8b"/>
+    <text x="260" y="146" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#2a1400">Karachi · her</text>
+    <text x="40" y="146" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#2a1400">Riyadh · him</text>
+    <text id="plane" font-size="24" text-anchor="middle" x="260" y="128">✈️</text></svg></div>
+  <div class="t in d5" style="bottom:11%;font-size:27px"><span class="s">Married on paper. Apart on the map.</span><br>Still texting like neighbours.</div>
 </section>
 
-<!-- 9 share card -->
-<section class="slide" id="s9" data-dur="0">
+<section class="slide" id="s9" data-dur="7000">
+  <div class="t in d1" style="top:11%;font-size:20px;color:#c6f432">October onwards</div>
+  <div class="t in d1" style="top:15%;font-size:38px">Same week.<br><span class="s">Two cities.</span></div>
+  <div class="split" style="top:33%">
+    <div class="ph pop d2" style="--r:-2deg"><video src="b/carselfie.mp4" muted loop playsinline></video><span class="lab">Karachi · white coat</span></div>
+    <div class="ph pop d3" style="--r:2deg"><img src="b/h_office.jpg"><span class="lab">Riyadh · blue shirt</span></div>
+  </div>
+  <div class="t in d5" style="bottom:7%;font-size:28px;text-align:center">Doctor sahiba. <span class="s">Finance sahab.</span></div>
+</section>
+
+<section class="slide" id="s10" data-dur="9500">
+  <div class="t in d1" style="top:10%;font-size:30px">Your top 5<br><span class="s">same-energy moments</span></div>
+  <div class="list">
+    <div class="row" style="animation-delay:.6s"><span class="n">1</span><span class="pair"><span><img src="b/s_cheek.jpg"></span><span><img src="b/h_cheek.jpg"></span></span><span class="nm">Hand on cheek<span>thinking about each other, probably</span></span></div>
+    <div class="row" style="animation-delay:1.1s"><span class="n">2</span><span class="pair"><span><img src="b/s_pout.jpg"></span><span><img src="b/h_pout.jpg"></span></span><span class="nm">The pout<span>both guilty</span></span></div>
+    <div class="row" style="animation-delay:1.6s"><span class="n">3</span><span class="pair"><span><img src="b/s_maroon.jpg"></span><span><img src="b/h_black.jpg"></span></span><span class="nm">Mirror check<span>outfit approved</span></span></div>
+    <div class="row" style="animation-delay:2.1s"><span class="n">4</span><span class="pair"><span><img src="b/s_eyeliner.jpg"></span><span><img src="b/h_car.jpg"></span></span><span class="nm">The soft look<span>eyes doing all the talking</span></span></div>
+    <div class="row" style="animation-delay:2.6s"><span class="n">5</span><span class="pair"><span><img src="b/s_redtee.jpg"></span><span><img src="b/h_riyadh.jpg"></span></span><span class="nm">Off-duty smile<span>no filter needed</span></span></div>
+  </div>
+</section>
+
+<section class="slide" id="s11" data-dur="0">
+  <div class="t in d1" style="top:10%;font-size:34px">Mirror selfie<br>battle. <span class="s">You judge.</span></div>
+  <div class="vote in d2" id="vote">
+    <div class="vc" data-k="0"><img src="b/s_kurta.jpg"><span class="pct">50%</span><span class="lab">Her</span></div>
+    <div class="vc" data-k="1"><img src="b/h_goldmirror.jpg"><span class="pct">50%</span><span class="lab">Him</span></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+</section>
+
+<section class="slide" id="s12" data-dur="8000">
+  <div class="t in d1" style="top:10%;font-size:20px;color:#ff6a3d">You joined a club this year</div>
+  <div class="t in d1" style="top:14%;font-size:40px">The Hair Flip Club</div>
+  <div class="ph r18 pop d2" style="--r:-4deg;width:30%;height:34%;left:4%;top:27%"><video src="b/flip1.mp4" muted loop playsinline></video></div>
+  <div class="ph r18 pop d3" style="--r:2deg;width:30%;height:34%;left:35%;top:25%"><video src="b/flip2.mp4" muted loop playsinline></video></div>
+  <div class="ph r18 pop d4" style="--r:5deg;width:30%;height:34%;right:4%;top:28%"><video src="b/flip3.mp4" muted loop playsinline></video></div>
+  <div class="ph r18 pop d6" style="--r:-3deg;width:34%;height:24%;left:6%;top:67%"><img src="b/h_buzz.jpg"></div>
+  <div class="t in d7" style="left:46%;top:68%;font-size:20px;color:#ff6a3d">His application:<br><span style="font-size:34px;color:#fff">rejected.</span><br><span class="s" style="color:#ccc">No hair to flip.</span></div>
+</section>
+
+<section class="slide" id="s13" data-dur="7000">
+  <div class="t in d1" style="top:11%;font-size:40px">Same message.<br><span class="s">Two cities.</span></div>
+  <div class="split" style="top:30%">
+    <div class="ph pop d2" style="--r:-3deg"><img src="b/s_heart.jpg"><span class="lab">her</span></div>
+    <div class="ph pop d4" style="--r:3deg"><img src="b/h_croissant.jpg"><span class="lab">him (+ croissant)</span></div>
+  </div>
+  <div class="t in d6" style="bottom:8%;font-size:48px;text-align:center">I miss you.</div>
+</section>
+
+<section class="slide" id="s14" data-dur="0">
+  <div class="t in d1" style="top:10%;font-size:30px">Quiz.<br><span class="s">Which moment of 2026 does he replay most?</span></div>
+  <div class="quiz in d2">
+    <div class="q" data-k="0"><video src="b/eating.mp4" muted loop playsinline></video></div>
+    <div class="q" data-k="1"><video src="b/sofa.mp4" muted loop playsinline></video></div>
+    <div class="q" data-k="2"><video src="b/hearthands.mp4" muted loop playsinline></video></div>
+  </div>
+  <div class="verdict" id="qans"></div>
+</section>
+
+<section class="slide" id="s15" data-dur="6500">
+  <div class="ph pop d1" style="inset:0;--r:0deg"><img src="b/c_nikahlaugh.jpg" style="object-position:50% 35%"></div>
+  <div class="grad"></div>
+  <div class="t in d3" style="top:12%;font-size:24px">Your 2026, in one frame.</div>
+  <div class="t in d5" style="bottom:10%;font-size:38px">Him, looking at her.<br><span class="s">Her, pretending not to notice.</span></div>
+</section>
+
+<section class="slide" id="s16" data-dur="8000">
+  <div class="shape" style="width:280px;height:280px;background:#8a7dff;right:-100px;top:-40px"></div>
+  <div class="t in d1" style="top:15%;font-size:24px">Coming soon</div>
+  <div class="t in d1" style="top:20%;font-size:52px">Volume Two.<br><span class="s">Same city.</span></div>
+  <div class="load in d2"><div class="track"><div class="fill" id="fill"></div></div><div class="meta"><span>23 Sep · nikah</span><span id="pct">0%</span><span>2 Apr · together</span></div></div>
+  <div class="t in d4" style="top:62%;font-size:32px"><span id="left">—</span> days to go.</div>
+  <div class="t in d5" style="bottom:9%;font-size:23px"><span class="s">Married <span id="mar">—</span> days so far. Still counting.</span></div>
+</section>
+
+<section class="slide" id="s17" data-dur="0">
   <div class="card in d1">
-    <div class="top"><img src="a/eyeliner.jpg"><div class="ttl">Sushi · Wrapped 2026</div></div>
+    <div class="top"><div><img src="b/s_side.jpg"></div><div><img src="b/h_greece.jpg"></div><span class="ttl">Sushi + Mohammad · Wrapped 2026</span></div>
     <div class="body">
-      <div><div class="k">Top look</div><div class="v">Maroon</div></div>
-      <div><div class="k">Club</div><div class="v">Hair Flip, President</div></div>
-      <div><div class="k">Smile age</div><div class="v">7</div></div>
-      <div><div class="k">Moment</div><div class="v">Us, on the sofa</div></div>
-      <div><div class="k">Top word</div><div class="v">Qubool hai</div></div>
-      <div><div class="k">#1 fan</div><div class="v">Mohammad</div></div>
-      <div class="foot">Coming 2 April 2027: Volume Two. Together.</div>
+      <div><div class="kk">First word</div><div class="v">Salam · 18 Feb</div></div>
+      <div><div class="kk">The ring</div><div class="v">23 Mar</div></div>
+      <div><div class="kk">Qubool hai</div><div class="v">23 Sep · ×3</div></div>
+      <div><div class="kk">Days married</div><div class="v" id="mar2">—</div></div>
+      <div><div class="kk">Club</div><div class="v">Hair Flip (her only)</div></div>
+      <div><div class="kk">Distance</div><div class="v">~2,050 km, for now</div></div>
+      <div class="foot">Next release: 2 April 2027 ♥</div>
     </div>
   </div>
   <div class="btns"><button class="alt" id="replay">Replay</button><button id="shot">Screenshot this ♥</button></div>
@@ -206,45 +268,47 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
 <canvas id="confetti"></canvas>
 </div></div>
 <script>
-const S=[...document.querySelectorAll('.slide')];const bars=document.getElementById('bars');let cur=-1,timer=null,t0=0,left=0,paused=false;
-S.forEach(()=>{const i=document.createElement('i');i.innerHTML='<b></b>';bars.appendChild(i)});
-const B=[...bars.querySelectorAll('b')];
-function play(sl,on){sl.querySelectorAll('video').forEach(v=>{if(on){v.currentTime=0;const p=v.play();p&&p.catch(()=>{})}else v.pause()})}
-let rankT=[];
-function go(n){if(n<0)n=0;if(n>=S.length)return;clearTimeout(timer);rankT.forEach(clearTimeout);rankT=[];
-  if(cur>=0){S[cur].classList.remove('on');play(S[cur],false)}
-  cur=n;const sl=S[n];void sl.offsetWidth;sl.classList.add('on');play(sl,true);
-  B.forEach((b,i)=>{b.style.transition='none';b.style.width=i<n?'100%':'0%'});
-  const d=+sl.dataset.dur;
-  if(d){requestAnimationFrame(()=>requestAnimationFrame(()=>{B[n].style.transition=`width ${d}ms linear`;B[n].style.width='100%'}));timer=setTimeout(()=>go(n+1),d);t0=performance.now();left=d}
-  else B[n].style.width='100%';
-  if(sl.id==='s3')ranks(sl);if(sl.id==='s4')quizReset();if(sl.id==='s9')confetti(160);
+const DAY=864e5;const D=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const today=(()=>{const n=new Date(Date.now()+5*36e5);return Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())})();
+const NIK=D('2026-09-23'),APR=D('2027-04-02'),SAL=D('2026-02-18');
+const married=Math.max(0,Math.round((today-NIK)/DAY)),left=Math.max(0,Math.round((APR-today)/DAY)),span=Math.round((NIK-SAL)/DAY);
+const prog=Math.min(100,Math.max(0,Math.round((today-NIK)/(APR-NIK)*100)));
+document.getElementById('mar').textContent=married;document.getElementById('mar2').textContent=married;document.getElementById('left').textContent=left;
+const S=[...document.querySelectorAll('.slide')],bars=document.getElementById('bars');let cur=-1,timer=null,t0=0,rem=0,paused=false,extra=[];
+S.forEach(()=>{const i=document.createElement('i');i.innerHTML='<b></b>';bars.appendChild(i)});const B=[...bars.querySelectorAll('b')];
+function vids(sl,on){sl.querySelectorAll('video').forEach(v=>{if(on){v.currentTime=0;const p=v.play();p&&p.catch(()=>{})}else v.pause()})}
+function go(n){if(n<0)n=0;if(n>=S.length)return;clearTimeout(timer);extra.forEach(x=>{clearTimeout(x);cancelAnimationFrame(x)});extra=[];
+  if(cur>=0){S[cur].classList.remove('on');vids(S[cur],false)}cur=n;const sl=S[n];void sl.offsetWidth;sl.classList.add('on');vids(sl,true);
+  B.forEach((b,i)=>{b.style.transition='none';b.style.width=i<n?'100%':'0%'});const d=+sl.dataset.dur;
+  if(d){requestAnimationFrame(()=>requestAnimationFrame(()=>{B[n].style.transition=`width ${d}ms linear`;B[n].style.width='100%'}));timer=setTimeout(()=>go(n+1),d);t0=performance.now();rem=d}else B[n].style.width='100%';
+  const id=sl.id;if(id==='s3')count();if(id==='s8')fly();if(id==='s11')voteReset();if(id==='s14')quizReset();if(id==='s16')load();if(id==='s4')extra.push(setTimeout(()=>confetti(60),3200));if(id==='s17')confetti(170);
   document.getElementById('hint').style.display=n?'none':''}
-function ranks(sl){const R=[...sl.querySelectorAll('.rank')];R.forEach(r=>{r.style.transition='none';r.style.opacity=0});
-  R.forEach((r,i)=>rankT.push(setTimeout(()=>{R.forEach(x=>{x.style.transition='opacity .35s';x.style.opacity=0});r.style.transition='opacity .35s';r.style.opacity=1;
-    const f=r.querySelector('.frame');f.animate([{transform:'rotate(-3deg) scale(.85)'},{transform:'rotate(-3deg) scale(1)'}],{duration:500,easing:'cubic-bezier(.2,1.5,.4,1)'});
-    if(i===4)confetti(90)},400+i*1600)))}
-/* quiz */
-const ansEl=document.getElementById('ans');let answered=false;
-function quizReset(){answered=false;ansEl.className='ans';document.querySelectorAll('.q').forEach(q=>q.className='q')}
+function count(){const el=document.getElementById('cnt'),st=performance.now();el.textContent=0;(function f(t){const k=Math.min(1,(t-st-500)/1800);const e=1-Math.pow(1-Math.max(0,k),3);el.textContent=Math.round(span*e);if(k<1)extra.push(requestAnimationFrame(f));else confetti(50)})(st)}
+function fly(){const arc=document.getElementById('arc'),pl=document.getElementById('plane'),L=arc.getTotalLength(),st=performance.now();
+  (function f(t){const k=Math.min(1,Math.max(0,(t-st-600)/2600));const e=k*k*(3-2*k);const p=arc.getPointAtLength(L*e);pl.setAttribute('x',p.x);pl.setAttribute('y',p.y+8);if(k<1)extra.push(requestAnimationFrame(f))})(st)}
+function load(){const f=document.getElementById('fill'),pc=document.getElementById('pct');f.style.transition='none';f.style.width='0';pc.textContent='0%';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition='';f.style.width=prog+'%'}));extra.push(setTimeout(()=>pc.textContent=prog+'%',1600))}
+const vote=document.getElementById('vote'),verdict=document.getElementById('verdict');let voted=false;
+function voteReset(){voted=false;vote.classList.remove('done');verdict.className='verdict';vote.querySelectorAll('.vc').forEach(v=>v.classList.remove('pick'))}
+vote.querySelectorAll('.vc').forEach(v=>v.addEventListener('click',e=>{e.stopPropagation();if(voted)return;voted=true;v.classList.add('pick');
+  setTimeout(()=>{vote.classList.add('done');verdict.innerHTML=(v.dataset.k==='0'?'You picked yourself. Bold.':'You picked him. He will never let this go.')+'<span class="s">Official result: 50/50. Married people share everything.</span>';verdict.classList.add('show');confetti(60);
+   timer=setTimeout(()=>go(cur+1),4200)},450)}));
+const qans=document.getElementById('qans');let answered=false;
+function quizReset(){answered=false;qans.className='verdict';document.querySelectorAll('.q').forEach(q=>q.className='q')}
 document.querySelectorAll('.q').forEach(q=>q.addEventListener('click',e=>{e.stopPropagation();if(answered)return;answered=true;const k=+q.dataset.k;
-  q.classList.add('pick');setTimeout(()=>{document.querySelectorAll('.q').forEach(x=>{if(+x.dataset.k===0)x.classList.add('win');else x.classList.add('dim')});
-  ansEl.innerHTML=(k===0?'Correct. Obviously.':'So close. It was this one.')+'<span class="s">The car laugh. He watches it more than he admits.</span>';ansEl.classList.add('show');if(k===0)confetti(70);
-  B[cur].style.width='100%';timer=setTimeout(()=>go(cur+1),3800)},500)}));
-/* nav */
-document.getElementById('next').addEventListener('click',()=>{if(S[cur].id==='s4'&&!answered)return;go(cur+1)});
+  document.querySelectorAll('.q').forEach(x=>x.classList.add(+x.dataset.k===1?'win':'dim'));
+  qans.innerHTML=(k===1?'Correct.':'Close. It was this one.')+'<span class="s">24 September. Laughing on that sofa like nobody was watching. Everybody was.</span>';qans.classList.add('show');if(k===1)confetti(70);
+  timer=setTimeout(()=>go(cur+1),4500)}));
+document.getElementById('next').addEventListener('click',()=>{const id=S[cur].id;if((id==='s11'&&!voted)||(id==='s14'&&!answered))return;go(cur+1)});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
 const tap=document.getElementById('tap');let hold=null;
-tap.addEventListener('pointerdown',()=>{hold=setTimeout(()=>{paused=true;clearTimeout(timer);const d=+S[cur].dataset.dur;if(d){left=Math.max(0,left-(performance.now()-t0));const w=getComputedStyle(B[cur]).width;B[cur].style.transition='none';B[cur].style.width=w}},250)});
-tap.addEventListener('pointerup',()=>{clearTimeout(hold);if(paused){paused=false;const d=+S[cur].dataset.dur;if(d){t0=performance.now();B[cur].style.transition=`width ${left}ms linear`;B[cur].style.width='100%';timer=setTimeout(()=>go(cur+1),left)}}});
+tap.addEventListener('pointerdown',()=>{hold=setTimeout(()=>{const d=+S[cur].dataset.dur;if(!d)return;paused=true;clearTimeout(timer);rem=Math.max(0,rem-(performance.now()-t0));const w=getComputedStyle(B[cur]).width;B[cur].style.transition='none';B[cur].style.width=w;S[cur].querySelectorAll('video').forEach(v=>v.pause())},250)});
+tap.addEventListener('pointerup',()=>{clearTimeout(hold);if(paused){paused=false;t0=performance.now();B[cur].style.transition=`width ${rem}ms linear`;B[cur].style.width='100%';timer=setTimeout(()=>go(cur+1),rem);S[cur].querySelectorAll('video').forEach(v=>{const p=v.play();p&&p.catch(()=>{})})}});
 document.getElementById('replay').addEventListener('click',e=>{e.stopPropagation();go(0)});
 document.getElementById('shot').addEventListener('click',e=>{e.stopPropagation();e.target.textContent='Take a screenshot now 📸'});
-/* make the last slide's buttons clickable above tap zones */
-document.querySelector('#s9 .btns').style.zIndex=40;
-/* confetti */
 const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let P=[];
-function confetti(n){const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;const C=['#ff4f8b','#ffb84f','#7cf2c2','#8a7dff','#fff'];
-  for(let i=0;i<n;i++)P.push({x:cv.width/2+(Math.random()-.5)*cv.width*.4,y:cv.height*.35,vx:(Math.random()-.5)*26,vy:-Math.random()*26-8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:C[i%5],h:Math.random()<.35,l:1});
+function confetti(n){const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;const C=['#ff4f8b','#ffb84f','#c6f432','#8a7dff','#fff'];
+  for(let i=0;i<n;i++)P.push({x:cv.width/2+(Math.random()-.5)*cv.width*.5,y:cv.height*.4,vx:(Math.random()-.5)*26,vy:-Math.random()*26-8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:C[i%5],h:Math.random()<.35,l:1});
   if(P.length===n)loop()}
 function loop(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.8;p.vx*=.98;p.r+=p.vr;p.l-=.008;cx.save();cx.globalAlpha=Math.max(0,p.l);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
   if(p.h){cx.font='28px serif';cx.fillText('♥',-10,10)}else cx.fillRect(-9,-5,18,10);cx.restore()});P=P.filter(p=>p.l>0&&p.y<cv.height+50);if(P.length)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height)}
