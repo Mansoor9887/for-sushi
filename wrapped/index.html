@@ -58,7 +58,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
 .row{display:flex;align-items:center;gap:10px;opacity:0;transform:translateX(-24px)}.on .row{animation:rin .5s cubic-bezier(.2,.9,.3,1.1) forwards}
 @keyframes rin{to{opacity:1;transform:none}}
 .row .n{width:20px;font-size:22px;font-weight:800}
-.row .pair{display:flex;flex:none}.row .pair span{width:52px;height:68px;border-radius:10px;overflow:hidden;position:relative;display:block;box-shadow:0 4px 10px rgba(0,0,0,.25);border:2px solid #fff}
+.row .pair{display:flex;flex:none}.row .pair span{width:62px;height:82px;border-radius:10px;overflow:hidden;position:relative;display:block;box-shadow:0 4px 10px rgba(0,0,0,.25);border:2px solid #fff}
 .row .pair span+span{margin-left:-12px;transform:rotate(5deg)}.row .pair span:first-child{transform:rotate(-4deg)}
 .row .pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .row .nm{font-size:18px;font-weight:800;line-height:1.02}.row .nm span{display:block;font:italic 400 15px var(--serif);opacity:.85;margin-top:2px}
@@ -90,19 +90,61 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
 #hint{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-weight:600;font-size:13px;z-index:21;animation:fl 1.6s ease-in-out infinite;pointer-events:none}
 #confetti{position:absolute;inset:0;z-index:28;pointer-events:none}
 .sticker{position:absolute;z-index:4;font-weight:800;font-size:14px;padding:7px 12px;border-radius:999px;background:#fff;color:#111;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.guess{position:absolute;left:5%;right:5%;top:45%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;z-index:25}
+.guess button{font:800 13px var(--disp);color:#fff;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:26px;cursor:pointer;transition:.25s}
+.guess button b{font-size:13px}.guess button.picked{background:#ffd36b;color:#1a0b1f;transform:scale(1.05)}
+.reply{position:absolute;left:7%;right:7%;top:70.5%;font:italic 24px var(--serif);min-height:30px;text-align:center;transition:.3s}
+.vault{position:absolute;left:50%;transform:translateX(-50%);bottom:11%;text-align:center;display:flex;flex-direction:column;align-items:center}
+.vault span{font-size:12px;font-weight:600;opacity:.8}.vault b{font-size:56px;line-height:1;letter-spacing:-.04em;color:#ffd36b}.vault small{font-size:12px;opacity:.8}
+.on .vault.in{animation:up2 .7s 1.6s forwards}@keyframes up2{to{opacity:1;transform:translateX(-50%)}}
 </style></head>
 <body><div id="app"><div id="stage">
 <div class="bars" id="bars"></div>
 <div class="brand"><s></s>Us · Wrapped</div>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <section class="slide" id="s0" data-dur="6500">
   <div class="half l"><video src="b/carlaugh.mp4" muted loop playsinline></video></div>
-  <div class="half r"><video src="b/him.mp4" muted loop playsinline></video></div>
+  <div class="half r"><video src="b/hislaugh.mp4" muted loop playsinline></video></div>
   <div class="seam"></div><div class="grad"></div>
   <div class="t in d4" style="bottom:15%;font-size:50px">Sushi +<br>Mohammad.<br><span class="s">2026, wrapped.</span></div>
   <div id="hint">tap to start →</div>
 </section>
-
 <section class="slide" id="s1" data-dur="6500">
   <div class="shape" style="width:260px;height:260px;background:#8a7dff;right:-90px;top:-60px"></div>
   <div class="t in d1" style="top:13%;font-size:22px">18 February 2026</div>
@@ -110,57 +152,48 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
   <div class="chat"><div class="typing"><i></i><i></i><i></i></div><div class="bub">Salam</div><div class="seen">Seen ✓✓</div></div>
   <div class="t in d6" style="bottom:9%;font-size:28px"><span class="s">Best opening line of the year.</span></div>
 </section>
-
-<section class="slide" id="s2" data-dur="6000">
-  <div class="shape" style="width:300px;height:300px;background:#ff4f8b;left:-110px;bottom:-80px"></div>
-  <div class="t in d1" style="top:13%;font-size:22px">23 March 2026</div>
-  <div class="big pop d2" style="top:27%;font-size:150px">💍</div>
-  <div class="t in d3" style="top:55%;font-size:52px">The ring.</div>
-  <div class="t in d5" style="top:66%;font-size:28px"><span class="s">One ring. Two families. One promise.</span></div>
+<section class="slide" id="s7" data-dur="7000">
+  <div class="t in d1" style="top:11%;font-size:20px;color:#8fd3ff">9 March 2026 · her birthday</div>
+  <div class="t in d1" style="top:15%;font-size:44px">Before the ring,<br><span class="s">there was this.</span></div>
+  <div class="ph r18 pop d2" style="--r:-3deg;width:88%;height:27%;left:6%;top:30%"><img src="b/c_gift.jpg" style="object-position:50% 40%"></div>
+  <div class="ph r18 pop d4" style="--r:2deg;width:88%;height:27%;left:6%;top:58%"><img src="b/c_gift2.jpg" style="object-position:50% 45%"></div>
+  <div class="sticker pop d5" style="--r:-8deg;left:8%;top:55%">one box ⌚</div>
+  <div class="sticker pop d6" style="--r:6deg;right:7%;bottom:6%">one very shy smile</div>
 </section>
-
+<section class="slide" id="s2" style="background:#f3eadb;color:#2b1a12" data-dur="8000">
+  <div class="t in d1" style="top:11%;font-size:22px">23 March 2026</div>
+  <div class="t in d1" style="top:15%;font-size:44px">The ring.<br><span class="s">One promise.</span></div>
+  <div class="pol pop d2" style="--r:-7deg;width:46%;height:32%;left:5%;top:35%"><div><img src="b/c_nikahwalk.jpg"></div><span>walking in</span></div>
+  <div class="pol pop d4" style="--r:6deg;width:46%;height:32%;right:5%;top:40%"><div><img src="b/c_ring.jpg"></div><span>the ring</span></div>
+  <div class="pol pop d6" style="--r:-2deg;width:50%;height:33%;left:25%;top:62%"><div><img src="b/c_nikahlaugh.jpg"></div><span>that smile</span></div></section>
 <section class="slide" id="s3" data-dur="7000">
   <div class="t in d1" style="top:13%;font-size:28px">From <span class="s">Salam</span> to <span class="s">Qubool hai</span></div>
   <div class="big" id="cnt" style="top:28%;font-size:190px">0</div>
   <div class="t in d2" style="top:55%;font-size:44px;text-align:center">days.</div>
   <div class="t in d5" style="bottom:12%;font-size:26px;text-align:center"><span class="s">Not that anyone was counting.</span><br>(He was.)</div>
 </section>
-
-<section class="slide" id="s4" data-dur="8000">
-  <div class="t in d1" style="top:11%;font-size:22px">23 September 2026</div>
+<section class="slide" id="s4" style="background:#3a1f12;color:#fff" data-dur="8000">
+  <div class="t in d1" style="top:11%;font-size:22px;color:#e9c77b">23 September 2026</div>
   <div class="t in d1" style="top:15%;font-size:44px">Qubool hai.<br><span class="s">Three times.</span></div>
-  <div class="pol pop d2" style="--r:-7deg;width:46%;height:32%;left:5%;top:35%"><div><img src="b/c_nikahwalk.jpg"></div><span>walking in</span></div>
-  <div class="pol pop d4" style="--r:6deg;width:46%;height:32%;right:5%;top:40%"><div><img src="b/c_ring.jpg"></div><span>the hands</span></div>
-  <div class="pol pop d6" style="--r:-2deg;width:50%;height:33%;left:25%;top:62%"><div><img src="b/c_nikahlaugh.jpg"></div><span>that smile</span></div>
-</section>
-
+  <div class="pol pop d2" style="--r:-6deg;width:52%;height:30%;left:4%;top:35%"><div><img src="b/n_sher1.jpg"></div><span>the sherwani</span></div>
+  <div class="pol pop d4" style="--r:5deg;width:52%;height:28%;right:4%;top:47%"><div><img src="b/n_sher2.jpg"></div><span>husband & wife</span></div>
+  <div class="pol pop d6" style="--r:-3deg;width:52%;height:26%;left:10%;top:66%"><div><img src="b/n_sher3.jpg"></div><span>officially</span></div></section>
 <section class="slide" id="s5" data-dur="8500">
-  <div class="t in d1" style="top:11%;font-size:20px;color:#ffb84f">24 September · the next evening</div>
-  <div class="t in d1" style="top:15%;font-size:40px">First evening<br>as <span class="s">Mr &amp; Mrs.</span></div>
+  <div class="t in d1" style="top:11%;font-size:20px;color:#ffb84f">24 September 2026</div>
+  <div class="t in d1" style="top:15%;font-size:40px">First date<br><span class="s">as Mr &amp; Mrs.</span></div>
   <div class="ph r18 pop d2" style="--r:-3deg;width:50%;height:46%;left:5%;top:34%"><img src="b/c_night.jpg"></div>
   <div class="ph r18 pop d3" style="--r:4deg;width:42%;height:36%;right:5%;top:31%"><video src="b/eating.mp4" muted loop playsinline></video></div>
   <div class="ph r18 pop d4" style="--r:3deg;width:42%;height:20%;right:5%;top:70%"><img src="b/c_bouquet.jpg"></div>
   <div class="t in d6" style="bottom:4.5%;font-size:21px;right:50%"><span class="s">Flowers in her hands. Pizza on his plate.</span></div>
 </section>
-
 <section class="slide" id="s6" data-dur="7500">
-  <div class="t in d1" style="top:11%;font-size:20px">26 September · lunch</div>
-  <div class="t in d1" style="top:15%;font-size:40px">First lunch out,<br><span class="s">just married.</span></div>
+  <div class="t in d1" style="top:11%;font-size:20px">26 September 2026</div>
+  <div class="t in d1" style="top:15%;font-size:40px">Second date.<br><span class="s">Daylight this time.</span></div>
   <div class="ph r18 pop d2" style="--r:-4deg;width:48%;height:44%;left:5%;top:34%"><img src="b/c_mintgarden.jpg"></div>
   <div class="ph r18 pop d3" style="--r:3deg;width:46%;height:26%;right:4%;top:33%"><img src="b/c_mintselfie.jpg"></div>
   <div class="ph r18 pop d4" style="--r:-2deg;width:40%;height:32%;right:7%;top:61%"><img src="b/c_mintrest.jpg"></div>
   <div class="t in d6" style="bottom:4.5%;font-size:21px;right:50%"><span class="s">Mint, mehndi, and one very proud husband.</span></div>
 </section>
-
-<section class="slide" id="s7" data-dur="7000">
-  <div class="t in d1" style="top:11%;font-size:20px;color:#8fd3ff">Nikah week</div>
-  <div class="t in d1" style="top:15%;font-size:44px">The first <span class="s">gift.</span></div>
-  <div class="ph r18 pop d2" style="--r:-3deg;width:88%;height:27%;left:6%;top:27%"><img src="b/c_gift.jpg" style="object-position:50% 40%"></div>
-  <div class="ph r18 pop d4" style="--r:2deg;width:88%;height:27%;left:6%;top:58%"><img src="b/c_gift2.jpg" style="object-position:50% 45%"></div>
-  <div class="sticker pop d5" style="--r:-8deg;left:8%;top:52%">one box ⌚</div>
-  <div class="sticker pop d6" style="--r:6deg;right:7%;bottom:6%">one very shy smile</div>
-</section>
-
 <section class="slide" id="s8" data-dur="7000">
   <div class="t in d1" style="top:12%;font-size:24px">And then…</div>
   <div class="t in d1" style="top:17%;font-size:50px">~2,050 km.</div>
@@ -172,28 +205,17 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
     <text id="plane" font-size="24" text-anchor="middle" x="260" y="128">✈️</text></svg></div>
   <div class="t in d5" style="bottom:11%;font-size:27px"><span class="s">Married on paper. Apart on the map.</span><br>Still texting like neighbours.</div>
 </section>
-
 <section class="slide" id="s9" data-dur="7000">
-  <div class="t in d1" style="top:11%;font-size:20px;color:#c6f432">October onwards</div>
-  <div class="t in d1" style="top:15%;font-size:38px">Same week.<br><span class="s">Two cities.</span></div>
+  <div class="t in d1" style="top:11%;font-size:20px;color:#c6f432">After the nikah</div>
+  <div class="t in d1" style="top:15%;font-size:38px">Her days.<br><span class="s">His days.</span></div>
   <div class="split" style="top:33%">
-    <div class="ph pop d2" style="--r:-2deg"><video src="b/carselfie.mp4" muted loop playsinline></video><span class="lab">Karachi · white coat</span></div>
-    <div class="ph pop d3" style="--r:2deg"><img src="b/h_office.jpg"><span class="lab">Riyadh · blue shirt</span></div>
+    <div class="ph pop d2" style="--r:-2deg"><img src="b/s_doc.jpg"><span class="lab">Karachi · on duty</span></div>
+    <div class="ph pop d3" style="--r:2deg"><img src="b/h_office.jpg"><span class="lab">Riyadh · at the office</span></div>
   </div>
   <div class="t in d5" style="bottom:7%;font-size:28px;text-align:center">Doctor sahiba. <span class="s">Finance sahab.</span></div>
 </section>
-
-<section class="slide" id="s10" data-dur="9500">
-  <div class="t in d1" style="top:10%;font-size:30px">Your top 5<br><span class="s">same-energy moments</span></div>
-  <div class="list">
-    <div class="row" style="animation-delay:.6s"><span class="n">1</span><span class="pair"><span><img src="b/s_cheek.jpg"></span><span><img src="b/h_cheek.jpg"></span></span><span class="nm">Hand on cheek<span>thinking about each other, probably</span></span></div>
-    <div class="row" style="animation-delay:1.1s"><span class="n">2</span><span class="pair"><span><img src="b/s_pout.jpg"></span><span><img src="b/h_pout.jpg"></span></span><span class="nm">The pout<span>both guilty</span></span></div>
-    <div class="row" style="animation-delay:1.6s"><span class="n">3</span><span class="pair"><span><img src="b/s_maroon.jpg"></span><span><img src="b/h_black.jpg"></span></span><span class="nm">Mirror check<span>outfit approved</span></span></div>
-    <div class="row" style="animation-delay:2.1s"><span class="n">4</span><span class="pair"><span><img src="b/s_eyeliner.jpg"></span><span><img src="b/h_car.jpg"></span></span><span class="nm">The soft look<span>eyes doing all the talking</span></span></div>
-    <div class="row" style="animation-delay:2.6s"><span class="n">5</span><span class="pair"><span><img src="b/s_redtee.jpg"></span><span><img src="b/h_riyadh.jpg"></span></span><span class="nm">Off-duty smile<span>no filter needed</span></span></div>
-  </div>
-</section>
-
+<section class="slide" id="s10" data-dur="9000"><div class="t in d1" style="top:10%;font-size:30px">Your top 10<br><span class="s">same-pose moments</span></div><div class="list"><div class="row" style="animation-delay:0.6s"><span class="n">10</span><span class="pair"><span><img src="b/p10h.jpg"></span><span><img src="b/p10m.jpg"></span></span><span class="nm">Out and about<span>one has mountains, one has Riyadh</span></span></div><div class="row" style="animation-delay:1.1s"><span class="n">9</span><span class="pair"><span><img src="b/p9h.jpg"></span><span><img src="b/p9m.jpg"></span></span><span class="nm">The soft look<span>eyes doing the talking</span></span></div><div class="row" style="animation-delay:1.6s"><span class="n">8</span><span class="pair"><span><img src="b/p8h.jpg"></span><span><img src="b/p8m.jpg"></span></span><span class="nm">The pout<span>both guilty</span></span></div><div class="row" style="animation-delay:2.1s"><span class="n">7</span><span class="pair"><span><img src="b/p7h.jpg"></span><span><img src="b/p7m.jpg"></span></span><span class="nm">Mirror, phone up<span>eyes on the screen</span></span></div><div class="row" style="animation-delay:2.6s"><span class="n">6</span><span class="pair"><span><img src="b/p6h.jpg"></span><span><img src="b/p6m.jpg"></span></span><span class="nm">Mirror in dark tones<span>outfit approved</span></span></div></div></section>
+<section class="slide" id="s10b" style="background:#ffd6e5;color:#3a0f22" data-dur="9500"><div class="t in d1" style="top:10%;font-size:30px">…and your top 5.<br><span class="s">Separated at birth?</span></div><div class="list"><div class="row" style="animation-delay:0.6s"><span class="n">5</span><span class="pair"><span><img src="b/p5h.jpg"></span><span><img src="b/p5m.jpg"></span></span><span class="nm">Lying-down selfie<span>bedtime, same angle</span></span></div><div class="row" style="animation-delay:1.1s"><span class="n">4</span><span class="pair"><span><img src="b/p4h.jpg"></span><span><img src="b/p4m.jpg"></span></span><span class="nm">Car selfie<span>parked, not driving. promise</span></span></div><div class="row" style="animation-delay:1.6s"><span class="n">3</span><span class="pair"><span><img src="b/p3h.jpg"></span><span><img src="b/p3m.jpg"></span></span><span class="nm">Flex check<span>who is stronger? (her)</span></span></div><div class="row" style="animation-delay:2.1s"><span class="n">2</span><span class="pair"><span><img src="b/p2h.jpg"></span><span><img src="b/p2m.jpg"></span></span><span class="nm">Hand on chin<span>the thinker pose</span></span></div><div class="row" style="animation-delay:2.6s"><span class="n">1</span><span class="pair"><span><img src="b/p1h.jpg"></span><span><img src="b/p1m.jpg"></span></span><span class="nm">Hand on cheek<span>thinking about each other, probably</span></span></div></div></section>
 <section class="slide" id="s11" data-dur="0">
   <div class="t in d1" style="top:10%;font-size:34px">Mirror selfie<br>battle. <span class="s">You judge.</span></div>
   <div class="vote in d2" id="vote">
@@ -202,17 +224,17 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
   </div>
   <div class="verdict" id="verdict"></div>
 </section>
-
-<section class="slide" id="s12" data-dur="8000">
+<section class="slide" id="s12" style="background:#170b2e" data-dur="9000">
   <div class="t in d1" style="top:10%;font-size:20px;color:#ff6a3d">You joined a club this year</div>
   <div class="t in d1" style="top:14%;font-size:40px">The Hair Flip Club</div>
-  <div class="ph r18 pop d2" style="--r:-4deg;width:30%;height:34%;left:4%;top:27%"><video src="b/flip1.mp4" muted loop playsinline></video></div>
-  <div class="ph r18 pop d3" style="--r:2deg;width:30%;height:34%;left:35%;top:25%"><video src="b/flip2.mp4" muted loop playsinline></video></div>
-  <div class="ph r18 pop d4" style="--r:5deg;width:30%;height:34%;right:4%;top:28%"><video src="b/flip3.mp4" muted loop playsinline></video></div>
-  <div class="ph r18 pop d6" style="--r:-3deg;width:34%;height:24%;left:6%;top:67%"><img src="b/h_buzz.jpg"></div>
-  <div class="t in d7" style="left:46%;top:68%;font-size:20px;color:#ff6a3d">His application:<br><span style="font-size:34px;color:#fff">rejected.</span><br><span class="s" style="color:#ccc">No hair to flip.</span></div>
-</section>
-
+  <div class="ph r18 pop d2" style="--r:-4deg;width:30%;height:24%;left:4%;top:24%"><video src="b/flip1.mp4" muted loop playsinline></video></div>
+  <div class="ph r18 pop d2" style="--r:2deg;width:30%;height:24%;left:35%;top:23%"><video src="b/flip2.mp4" muted loop playsinline></video></div>
+  <div class="ph r18 pop d3" style="--r:5deg;width:30%;height:24%;right:4%;top:25%"><video src="b/flip3.mp4" muted loop playsinline></video></div>
+  <div class="ph r18 pop d3" style="--r:3deg;width:30%;height:24%;left:4%;top:50%"><video src="b/curls.mp4" muted loop playsinline></video></div>
+  <div class="ph r18 pop d4" style="--r:-3deg;width:30%;height:24%;left:35%;top:51%"><video src="b/curllaugh.mp4" muted loop playsinline></video></div>
+  <div class="ph r18 pop d4" style="--r:4deg;width:30%;height:24%;right:4%;top:50%"><video src="b/tuck.mp4" muted loop playsinline></video></div>
+  <div class="ph r18 pop d6" style="--r:-3deg;width:26%;height:15%;left:6%;top:79%"><img src="b/h_buzz.jpg"></div>
+  <div class="t in d7" style="left:38%;top:80%;font-size:18px;color:#ff6a3d">His application: <span style="font-size:30px;color:#fff;display:block">rejected.</span><span class="s" style="color:#ccc">No hair to flip.</span></div></section>
 <section class="slide" id="s13" data-dur="7000">
   <div class="t in d1" style="top:11%;font-size:40px">Same message.<br><span class="s">Two cities.</span></div>
   <div class="split" style="top:30%">
@@ -221,7 +243,6 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
   </div>
   <div class="t in d6" style="bottom:8%;font-size:48px;text-align:center">I miss you.</div>
 </section>
-
 <section class="slide" id="s14" data-dur="0">
   <div class="t in d1" style="top:10%;font-size:30px">Quiz.<br><span class="s">Which moment of 2026 does he replay most?</span></div>
   <div class="quiz in d2">
@@ -231,14 +252,12 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
   </div>
   <div class="verdict" id="qans"></div>
 </section>
-
 <section class="slide" id="s15" data-dur="6500">
   <div class="ph pop d1" style="inset:0;--r:0deg"><img src="b/c_nikahlaugh.jpg" style="object-position:50% 35%"></div>
   <div class="grad"></div>
   <div class="t in d3" style="top:12%;font-size:24px">Your 2026, in one frame.</div>
   <div class="t in d5" style="bottom:10%;font-size:38px">Him, looking at her.<br><span class="s">Her, pretending not to notice.</span></div>
 </section>
-
 <section class="slide" id="s16" data-dur="8000">
   <div class="shape" style="width:280px;height:280px;background:#8a7dff;right:-100px;top:-40px"></div>
   <div class="t in d1" style="top:15%;font-size:24px">Coming soon</div>
@@ -247,8 +266,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
   <div class="t in d4" style="top:62%;font-size:32px"><span id="left">—</span> days to go.</div>
   <div class="t in d5" style="bottom:9%;font-size:23px"><span class="s">Married <span id="mar">—</span> days so far. Still counting.</span></div>
 </section>
-
-<section class="slide" id="s17" data-dur="0">
+<section class="slide" id="s17" data-dur="9000">
   <div class="card in d1">
     <div class="top"><div><img src="b/s_side.jpg"></div><div><img src="b/h_greece.jpg"></div><span class="ttl">Sushi + Mohammad · Wrapped 2026</span></div>
     <div class="body">
@@ -256,14 +274,24 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
       <div><div class="kk">The ring</div><div class="v">23 Mar</div></div>
       <div><div class="kk">Qubool hai</div><div class="v">23 Sep · ×3</div></div>
       <div><div class="kk">Days married</div><div class="v" id="mar2">—</div></div>
+      <div><div class="kk">First date</div><div class="v">24 Sep</div></div>
       <div><div class="kk">Club</div><div class="v">Hair Flip (her only)</div></div>
-      <div><div class="kk">Distance</div><div class="v">~2,050 km, for now</div></div>
-      <div class="foot">Next release: 2 April 2027 ♥</div>
+      <div class="foot">Up next: 9 March. Then 2 April ♥</div>
     </div>
   </div>
-  <div class="btns"><button class="alt" id="replay">Replay</button><button id="shot">Screenshot this ♥</button></div>
+  <div class="btns"><button id="shot">Screenshot this ♥</button></div>
 </section>
-
+<section class="slide" id="s18" style="background:#1a0b1f" data-dur="0">
+  <div class="shape" style="width:240px;height:240px;background:#ffb84f;opacity:.35;right:-120px;bottom:-80px"></div>
+  <div class="t in d1" style="top:10%;font-size:20px;color:#ffd36b">One more thing · 9 March 2027</div>
+  <div class="t in d1" style="top:14.5%;font-size:38px">Your birthday.<br><span class="s">I won't be there.</span></div>
+  <div class="t in d2" style="top:29%;font-size:16px;font-weight:600;line-height:1.3">But it's already planned. Every detail. Months ago. Because I'm obsessed with you, obviously. You know it's jewellery. You don't know which. Guess.</div>
+  <div class="guess in d3" id="guess">
+    <button data-g="Ring">💍<b>Ring</b></button><button data-g="Necklace">📿<b>Necklace</b></button><button data-g="Earrings">✨<b>Earrings</b></button>
+    <button data-g="Bracelet">💫<b>Bracelet</b></button><button data-g="Pendant">🔮<b>Pendant</b></button><button data-g="Anklet">🌙<b>Anklet</b></button></div>
+  <div class="reply" id="reply"></div>
+  <div class="vault in d4"><span>🔒 sealed until 9 March</span><b id="bday">—</b><small>days</small></div>
+  <div class="btns"><button class="alt" id="replay">Replay</button></div></section>
 <div class="tap" id="tap"><div id="prev"></div><div id="next"></div></div>
 <canvas id="confetti"></canvas>
 </div></div>
@@ -281,7 +309,7 @@ function go(n){if(n<0)n=0;if(n>=S.length)return;clearTimeout(timer);extra.forEac
   if(cur>=0){S[cur].classList.remove('on');vids(S[cur],false)}cur=n;const sl=S[n];void sl.offsetWidth;sl.classList.add('on');vids(sl,true);
   B.forEach((b,i)=>{b.style.transition='none';b.style.width=i<n?'100%':'0%'});const d=+sl.dataset.dur;
   if(d){requestAnimationFrame(()=>requestAnimationFrame(()=>{B[n].style.transition=`width ${d}ms linear`;B[n].style.width='100%'}));timer=setTimeout(()=>go(n+1),d);t0=performance.now();rem=d}else B[n].style.width='100%';
-  const id=sl.id;if(id==='s3')count();if(id==='s8')fly();if(id==='s11')voteReset();if(id==='s14')quizReset();if(id==='s16')load();if(id==='s4')extra.push(setTimeout(()=>confetti(60),3200));if(id==='s17')confetti(170);
+  const id=sl.id;if(id==='s3')count();if(id==='s8')fly();if(id==='s11')voteReset();if(id==='s14')quizReset();if(id==='s16')load();if(id==='s4')extra.push(setTimeout(()=>confetti(60),3200));if(id==='s17')confetti(170);if(id==='s18'){document.getElementById('reply').textContent='';document.querySelectorAll('#guess button').forEach(x=>x.classList.remove('picked'))}
   document.getElementById('hint').style.display=n?'none':''}
 function count(){const el=document.getElementById('cnt'),st=performance.now();el.textContent=0;(function f(t){const k=Math.min(1,(t-st-500)/1800);const e=1-Math.pow(1-Math.max(0,k),3);el.textContent=Math.round(span*e);if(k<1)extra.push(requestAnimationFrame(f));else confetti(50)})(st)}
 function fly(){const arc=document.getElementById('arc'),pl=document.getElementById('plane'),L=arc.getTotalLength(),st=performance.now();
@@ -312,5 +340,10 @@ function confetti(n){const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.he
   if(P.length===n)loop()}
 function loop(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.8;p.vx*=.98;p.r+=p.vr;p.l-=.008;cx.save();cx.globalAlpha=Math.max(0,p.l);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
   if(p.h){cx.font='28px serif';cx.fillText('♥',-10,10)}else cx.fillRect(-9,-5,18,10);cx.restore()});P=P.filter(p=>p.l>0&&p.y<cv.height+50);if(P.length)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height)}
+
+const BD=D('2027-03-09');document.getElementById('bday').textContent=Math.max(0,Math.round((BD-today)/DAY));
+const RP=['Hmm. Maybe. 😌','Interesting guess. Noted.','Could be. Could be not.','Warm… or am I lying?','Not telling. Not even a little.','You will find out on the 9th.','Nice try, Mrs.','My lips are sealed. 🤐'];let rpi=Math.floor(Math.random()*RP.length);
+document.querySelectorAll('#guess button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('#guess button').forEach(x=>x.classList.remove('picked'));b.classList.add('picked');
+  const r=document.getElementById('reply');r.style.opacity=0;setTimeout(()=>{r.textContent=RP[rpi++%RP.length];r.style.opacity=1},200);confetti(25)}));
 go(0);
 </script></body></html>
