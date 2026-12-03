@@ -101,10 +101,13 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
 .card .note p:first-child{font:italic 26px var(--serif)}.card .note .sign{font:italic 22px var(--serif);text-align:right}.scrollhint{pointer-events:none;position:absolute;left:0;right:0;bottom:8.5%;text-align:center;font-size:12px;font-weight:600;z-index:21;opacity:.9}.card .note .sign{font:italic 22px var(--serif);text-align:right;margin-top:auto}
 .endph img{animation:kb 14s ease-out forwards}@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
 .card .note .sher{font:italic 19px/1.35 var(--serif);text-align:center;padding:10px 0;border-top:1.5px dashed rgba(0,0,0,.18);border-bottom:1.5px dashed rgba(0,0,0,.18)}
+#snd{position:absolute;top:16px;right:12px;z-index:45;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:16px;cursor:pointer;backdrop-filter:blur(6px)}
 </style></head>
 <body><div id="app"><div id="stage">
 <div class="bars" id="bars"></div>
 <div class="brand"><s></s>Us · Wrapped</div>
+<audio id="bgm" src="b/bg.m4a" loop preload="auto" playsinline></audio>
+<button id="snd" aria-label="sound">🔇</button>
 
 
 
@@ -147,7 +150,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
   <div class="half r"><video src="b/hislaugh.mp4" muted loop playsinline></video></div>
   <div class="seam"></div><div class="grad"></div>
   <div class="t in d4" style="bottom:15%;font-size:50px">Sushi +<br>Mohammad.<br><span class="s">2026, wrapped.</span></div>
-  <div id="hint">tap to start →</div>
+  <div id="hint">tap to start (sound on) →</div>
 </section>
 <section class="slide" id="s1" data-dur="6500">
   <div class="shape" style="width:260px;height:260px;background:#8a7dff;right:-90px;top:-60px"></div>
@@ -351,5 +354,11 @@ const BD=D('2027-03-09');document.getElementById('bday').textContent=Math.max(0,
 const RP=['Hmm. Maybe. 😌','Interesting guess. Noted.','Could be. Could be not.','Warm… or am I lying?','Not telling. Not even a little.','You will find out on the 9th.','Nice try, Mrs.','My lips are sealed. 🤐'];let rpi=Math.floor(Math.random()*RP.length);
 document.querySelectorAll('#guess button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('#guess button').forEach(x=>x.classList.remove('picked'));b.classList.add('picked');
   const r=document.getElementById('reply');r.style.opacity=0;setTimeout(()=>{r.textContent=RP[rpi++%RP.length];r.style.opacity=1},200);confetti(25)}));
+
+const bgm=document.getElementById('bgm'),snd=document.getElementById('snd');let muted=false,started=false;bgm.volume=1;
+function startBgm(){if(started||muted)return;const p=bgm.play();if(p)p.then(()=>{started=true;snd.textContent='🔊'}).catch(()=>{})}
+document.getElementById('stage').addEventListener('pointerdown',startBgm,true);
+snd.addEventListener('pointerdown',e=>e.stopPropagation(),true);
+snd.addEventListener('click',e=>{e.stopPropagation();if(bgm.paused){muted=false;bgm.play().then(()=>{started=true;snd.textContent='🔊'}).catch(()=>{})}else{bgm.pause();muted=true;snd.textContent='🔇'}});
 go(0);
 </script></body></html>
