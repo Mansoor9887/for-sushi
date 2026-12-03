@@ -79,7 +79,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
 .load .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#c6f432,#ffb84f,#ff4f8b);transition:width 2.4s cubic-bezier(.2,.8,.2,1) .8s}
 .load .meta{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-top:8px;opacity:.85}
 .card{position:absolute;left:6%;right:6%;top:8%;bottom:14%;background:#fff6ea;color:#111;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
-.card .top{position:absolute;left:0;right:0;top:0;height:44%;display:grid;grid-template-columns:1fr 1fr}
+.card .top{position:absolute;left:0;right:0;top:0;height:36%;display:grid;grid-template-columns:1fr 1fr}
 .card .top div{position:relative;overflow:hidden}.card .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .card .ttl{position:absolute;left:14px;top:12px;color:#fff;font-weight:800;font-size:14px;text-shadow:0 2px 8px rgba(0,0,0,.6);z-index:2}
 .card .body{position:absolute;left:16px;right:16px;top:47%;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;align-content:start}
@@ -97,6 +97,8 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
 .vault{position:absolute;left:50%;transform:translateX(-50%);bottom:11%;text-align:center;display:flex;flex-direction:column;align-items:center}
 .vault span{font-size:12px;font-weight:600;opacity:.8}.vault b{font-size:56px;line-height:1;letter-spacing:-.04em;color:#ffd36b}.vault small{font-size:12px;opacity:.8}
 .on .vault.in{animation:up2 .7s 1.6s forwards}@keyframes up2{to{opacity:1;transform:translateX(-50%)}}
+.card .note{position:absolute;left:18px;right:18px;top:39%;bottom:14px;font:400 15.5px/1.38 var(--disp);color:#2b1a12;display:flex;flex-direction:column;gap:7px;overflow:auto}
+.card .note p:first-child{font:italic 24px var(--serif)}.card .note .sign{font:italic 22px var(--serif);text-align:right;margin-top:auto}
 </style></head>
 <body><div id="app"><div id="stage">
 <div class="bars" id="bars"></div>
@@ -235,23 +237,25 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
   <div class="ph r18 pop d4" style="--r:4deg;width:30%;height:24%;right:4%;top:50%"><video src="b/tuck.mp4" muted loop playsinline></video></div>
   <div class="ph r18 pop d6" style="--r:-3deg;width:26%;height:15%;left:6%;top:79%"><img src="b/h_buzz.jpg"></div>
   <div class="t in d7" style="left:38%;top:80%;font-size:18px;color:#ff6a3d">His application: <span style="font-size:30px;color:#fff;display:block">rejected.</span><span class="s" style="color:#ccc">No hair to flip.</span></div></section>
-<section class="slide" id="s13" data-dur="7000">
-  <div class="t in d1" style="top:11%;font-size:40px">Same message.<br><span class="s">Two cities.</span></div>
-  <div class="split" style="top:30%">
-    <div class="ph pop d2" style="--r:-3deg"><img src="b/s_heart.jpg"><span class="lab">her</span></div>
-    <div class="ph pop d4" style="--r:3deg"><img src="b/h_croissant.jpg"><span class="lab">him (+ croissant)</span></div>
-  </div>
-  <div class="t in d6" style="bottom:8%;font-size:48px;text-align:center">I miss you.</div>
+<section class="slide" id="s13" data-dur="8000">
+  <div class="t in d1" style="top:10%;font-size:40px">Hand-made hearts.<br><span class="s">Both of us.</span></div>
+  <div class="ph r18 pop d2" style="--r:-4deg;width:43%;height:27%;left:5%;top:31%"><img src="b/heart_her_arm.jpg"></div>
+  <div class="ph r18 pop d3" style="--r:4deg;width:43%;height:27%;right:5%;top:32%"><img src="b/heart_him_arm.jpg"></div>
+  <div class="ph r18 pop d4" style="--r:3deg;width:43%;height:27%;left:5%;top:62%"><img src="b/s_heart.jpg"></div>
+  <div class="ph r18 pop d5" style="--r:-3deg;width:43%;height:27%;right:5%;top:63%"><img src="b/h_croissant.jpg"></div>
+  <div class="sticker pop d6" style="--r:-6deg;left:30%;top:58%">his + hers ♥</div>
 </section>
-<section class="slide" id="s14" data-dur="0">
-  <div class="t in d1" style="top:10%;font-size:30px">Quiz.<br><span class="s">Which moment of 2026 does he replay most?</span></div>
-  <div class="quiz in d2">
-    <div class="q" data-k="0"><video src="b/eating.mp4" muted loop playsinline></video></div>
-    <div class="q" data-k="1"><video src="b/sofa.mp4" muted loop playsinline></video></div>
-    <div class="q" data-k="2"><video src="b/hearthands.mp4" muted loop playsinline></video></div>
-  </div>
-  <div class="verdict" id="qans"></div>
+<section class="slide" id="s14" data-dur="8000">
+  <div class="ph" style="inset:0;border-radius:0"><video src="b/hearthands.mp4" muted loop playsinline></video></div>
+  <div class="grad"></div>
+  <div class="t in d1" style="top:11%;font-size:22px">Special report:</div>
+  <div class="t in d2" style="top:15%;font-size:44px">How are you<br><span class="s">this cute?</span></div>
+  <div class="sticker pop d3" style="--r:-8deg;left:5%;top:31%;background:#ff4f8b;color:#fff;font-size:12px">illegal levels of cute 🚨</div>
+  <div class="sticker pop d4" style="--r:6deg;right:5%;top:37%;font-size:12px">replayed: too many times</div>
+  <div class="sticker pop d5" style="--r:-4deg;left:6%;top:67%;background:#c6f432;font-size:12px">obsessed. clinically. 🫠</div>
+  <div class="t in d6" style="bottom:9%;font-size:30px">Your heart hands<br><span class="s">vs. my whole heart.</span><br><span style="font-size:20px">Mine lost. Happily.</span></div>
 </section>
+
 <section class="slide" id="s15" data-dur="6500">
   <div class="ph pop d1" style="inset:0;--r:0deg"><img src="b/c_nikahlaugh.jpg" style="object-position:50% 35%"></div>
   <div class="grad"></div>
@@ -269,14 +273,13 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
 <section class="slide" id="s17" data-dur="9000">
   <div class="card in d1">
     <div class="top"><div><img src="b/s_side.jpg"></div><div><img src="b/h_greece.jpg"></div><span class="ttl">Sushi + Mohammad · Wrapped 2026</span></div>
-    <div class="body">
-      <div><div class="kk">First word</div><div class="v">Salam · 18 Feb</div></div>
-      <div><div class="kk">The ring</div><div class="v">23 Mar</div></div>
-      <div><div class="kk">Qubool hai</div><div class="v">23 Sep · ×3</div></div>
-      <div><div class="kk">Days married</div><div class="v" id="mar2">—</div></div>
-      <div><div class="kk">First date</div><div class="v">24 Sep</div></div>
-      <div><div class="kk">Club</div><div class="v">Hair Flip (her only)</div></div>
-      <div class="foot">Up next: 9 March. Then 2 April ♥</div>
+    <div class="note">
+      <p>Sushi,</p>
+      <p>Saal ka sab se acha hissa? Aap. Har din.</p>
+      <p>One “Salam” and I was gone. Your laugh, your hair flips, the way you look at me when you think I’m not looking. I still replay your videos like it’s the first time.</p>
+      <p>2,050 km and you still feel like the next room. I’m obsessed with you, and I love you more than I will ever manage to type.</p>
+      <p>Bas ab April jaldi aa jaye.</p>
+      <p class="sign">— Mohammad ♥</p>
     </div>
   </div>
   <div class="btns"><button id="shot">Screenshot this ♥</button></div>
@@ -301,7 +304,7 @@ const today=(()=>{const n=new Date(Date.now()+5*36e5);return Date.UTC(n.getUTCFu
 const NIK=D('2026-09-23'),APR=D('2027-04-02'),SAL=D('2026-02-18');
 const married=Math.max(0,Math.round((today-NIK)/DAY)),left=Math.max(0,Math.round((APR-today)/DAY)),span=Math.round((NIK-SAL)/DAY);
 const prog=Math.min(100,Math.max(0,Math.round((today-NIK)/(APR-NIK)*100)));
-document.getElementById('mar').textContent=married;document.getElementById('mar2').textContent=married;document.getElementById('left').textContent=left;
+document.getElementById('mar').textContent=married;document.getElementById('left').textContent=left;
 const S=[...document.querySelectorAll('.slide')],bars=document.getElementById('bars');let cur=-1,timer=null,t0=0,rem=0,paused=false,extra=[];
 S.forEach(()=>{const i=document.createElement('i');i.innerHTML='<b></b>';bars.appendChild(i)});const B=[...bars.querySelectorAll('b')];
 function vids(sl,on){sl.querySelectorAll('video').forEach(v=>{if(on){v.currentTime=0;const p=v.play();p&&p.catch(()=>{})}else v.pause()})}
@@ -309,7 +312,7 @@ function go(n){if(n<0)n=0;if(n>=S.length)return;clearTimeout(timer);extra.forEac
   if(cur>=0){S[cur].classList.remove('on');vids(S[cur],false)}cur=n;const sl=S[n];void sl.offsetWidth;sl.classList.add('on');vids(sl,true);
   B.forEach((b,i)=>{b.style.transition='none';b.style.width=i<n?'100%':'0%'});const d=+sl.dataset.dur;
   if(d){requestAnimationFrame(()=>requestAnimationFrame(()=>{B[n].style.transition=`width ${d}ms linear`;B[n].style.width='100%'}));timer=setTimeout(()=>go(n+1),d);t0=performance.now();rem=d}else B[n].style.width='100%';
-  const id=sl.id;if(id==='s3')count();if(id==='s8')fly();if(id==='s11')voteReset();if(id==='s14')quizReset();if(id==='s16')load();if(id==='s4')extra.push(setTimeout(()=>confetti(60),3200));if(id==='s17')confetti(170);if(id==='s18'){document.getElementById('reply').textContent='';document.querySelectorAll('#guess button').forEach(x=>x.classList.remove('picked'))}
+  const id=sl.id;if(id==='s3')count();if(id==='s8')fly();if(id==='s11')voteReset();if(id==='s16')load();if(id==='s4')extra.push(setTimeout(()=>confetti(60),3200));if(id==='s17')confetti(170);if(id==='s18'){document.getElementById('reply').textContent='';document.querySelectorAll('#guess button').forEach(x=>x.classList.remove('picked'))}
   document.getElementById('hint').style.display=n?'none':''}
 function count(){const el=document.getElementById('cnt'),st=performance.now();el.textContent=0;(function f(t){const k=Math.min(1,(t-st-500)/1800);const e=1-Math.pow(1-Math.max(0,k),3);el.textContent=Math.round(span*e);if(k<1)extra.push(requestAnimationFrame(f));else confetti(50)})(st)}
 function fly(){const arc=document.getElementById('arc'),pl=document.getElementById('plane'),L=arc.getTotalLength(),st=performance.now();
@@ -327,7 +330,7 @@ document.querySelectorAll('.q').forEach(q=>q.addEventListener('click',e=>{e.stop
   document.querySelectorAll('.q').forEach(x=>x.classList.add(+x.dataset.k===1?'win':'dim'));
   qans.innerHTML=(k===1?'Correct.':'Close. It was this one.')+'<span class="s">24 September. Laughing on that sofa like nobody was watching. Everybody was.</span>';qans.classList.add('show');if(k===1)confetti(70);
   timer=setTimeout(()=>go(cur+1),4500)}));
-document.getElementById('next').addEventListener('click',()=>{const id=S[cur].id;if((id==='s11'&&!voted)||(id==='s14'&&!answered))return;go(cur+1)});
+document.getElementById('next').addEventListener('click',()=>{const id=S[cur].id;if(id==='s11'&&!voted)return;go(cur+1)});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
 const tap=document.getElementById('tap');let hold=null;
 tap.addEventListener('pointerdown',()=>{hold=setTimeout(()=>{const d=+S[cur].dataset.dur;if(!d)return;paused=true;clearTimeout(timer);rem=Math.max(0,rem-(performance.now()-t0));const w=getComputedStyle(B[cur]).width;B[cur].style.transition='none';B[cur].style.width=w;S[cur].querySelectorAll('video').forEach(v=>v.pause())},250)});
