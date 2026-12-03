@@ -78,8 +78,8 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
 .load .track{height:22px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
 .load .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#c6f432,#ffb84f,#ff4f8b);transition:width 2.4s cubic-bezier(.2,.8,.2,1) .8s}
 .load .meta{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-top:8px;opacity:.85}
-.card{position:absolute;left:6%;right:6%;top:8%;bottom:14%;background:#fff6ea;color:#111;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
-.card .top{position:absolute;left:0;right:0;top:0;height:36%;display:grid;grid-template-columns:1fr 1fr}
+.card{z-index:25;position:absolute;left:5%;right:5%;top:7%;bottom:12%;background:#fff6ea;color:#111;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.card .top{position:absolute;left:0;right:0;top:0;height:24%;display:grid;grid-template-columns:1fr 1fr}
 .card .top div{position:relative;overflow:hidden}.card .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .card .ttl{position:absolute;left:14px;top:12px;color:#fff;font-weight:800;font-size:14px;text-shadow:0 2px 8px rgba(0,0,0,.6);z-index:2}
 .card .body{position:absolute;left:16px;right:16px;top:47%;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;align-content:start}
@@ -97,8 +97,8 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
 .vault{position:absolute;left:50%;transform:translateX(-50%);bottom:11%;text-align:center;display:flex;flex-direction:column;align-items:center}
 .vault span{font-size:12px;font-weight:600;opacity:.8}.vault b{font-size:56px;line-height:1;letter-spacing:-.04em;color:#ffd36b}.vault small{font-size:12px;opacity:.8}
 .on .vault.in{animation:up2 .7s 1.6s forwards}@keyframes up2{to{opacity:1;transform:translateX(-50%)}}
-.card .note{position:absolute;left:18px;right:18px;top:39%;bottom:14px;font:400 15.5px/1.38 var(--disp);color:#2b1a12;display:flex;flex-direction:column;gap:7px;overflow:auto}
-.card .note p:first-child{font:italic 24px var(--serif)}.card .note .sign{font:italic 22px var(--serif);text-align:right;margin-top:auto}
+.card .note{position:absolute;left:18px;right:18px;top:26.5%;bottom:0;padding-bottom:18px;font:400 15px/1.42 var(--disp);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:#2b1a12;display:flex;flex-direction:column;gap:7px;overflow:auto}
+.card .note p:first-child{font:italic 26px var(--serif)}.card .note .sign{font:italic 22px var(--serif);text-align:right}.scrollhint{pointer-events:none;position:absolute;left:0;right:0;bottom:8.5%;text-align:center;font-size:12px;font-weight:600;z-index:21;opacity:.9}.card .note .sign{font:italic 22px var(--serif);text-align:right;margin-top:auto}
 </style></head>
 <body><div id="app"><div id="stage">
 <div class="bars" id="bars"></div>
@@ -270,19 +270,13 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
   <div class="t in d4" style="top:62%;font-size:32px"><span id="left">—</span> days to go.</div>
   <div class="t in d5" style="bottom:9%;font-size:23px"><span class="s">Married <span id="mar">—</span> days so far. Still counting.</span></div>
 </section>
-<section class="slide" id="s17" data-dur="9000">
+<section class="slide" id="s17" data-dur="0">
   <div class="card in d1">
     <div class="top"><div><img src="b/s_side.jpg"></div><div><img src="b/h_greece.jpg"></div><span class="ttl">Sushi + Mohammad · Wrapped 2026</span></div>
-    <div class="note">
-      <p>Sushi,</p>
-      <p>Saal ka sab se acha hissa? Aap. Har din.</p>
-      <p>One “Salam” and I was gone. Your laugh, your hair flips, the way you look at me when you think I’m not looking. I still replay your videos like it’s the first time.</p>
-      <p>2,050 km and you still feel like the next room. I’m obsessed with you, and I love you more than I will ever manage to type.</p>
-      <p>Bas ab April jaldi aa jaye.</p>
-      <p class="sign">— Mohammad ♥</p>
+    <div class="note"><p>Sushi, ❤️</p><p>Saal ka sab se acha hissa? Aap. Har din. Every single day.</p><p>Ek “Salam” se shuru hua tha, aur ab aap meri poori duniya ho.</p><p>I don’t think you realise how obsessed I am with you. MashaAllah, meri Suhaira, what a beautiful, perfect, stunning woman you are. An angel in human form, a total patakha, and the most beautiful person I’ve ever laid my eyes on.</p><p>Wohi zulfein, wohi muskurahat, wohi noor, wohi husn, wohi qaatil nigahein. I could look at you a thousand times and still find something new to fall for. Aapki aankhon mein ek alag hi nasha hai; dil baar baar wahin ruk jaata hai. And that smile? Don’t even get me started.</p><p>I replay your videos like it’s the first time. Your little expressions, your hair flips, the way you look at me when you think I’m not looking. I notice all of it. I miss the smallest things about you, and there isn’t a single part of my day where you’re not somewhere in my thoughts.</p><p>2,050 km apart, and you’re still the closest person to my heart. Nahi raha jaata aapke baghair. I want all of you: the random talks, the silly laughter, the endless teasing, the hugs, the kisses, and every ordinary moment I know I’ll never get tired of.</p><p>I’m not just in love with you, Sushi. I’m completely obsessed with you, and I can’t imagine a single day without you now. And I hope I keep falling for you harder, every single day.</p><p>Bas ab April jaldi aa jaye. Bohat saara pyaar, bohat saari kisses, aur meri saari mohabbat aapka intezaar kar rahi hai.</p><p>MashaAllah, you’re my favourite woman in this entire world. I love you, endlessly. ❤️</p><p class="sign">— Mohammad ♥</p>
     </div>
   </div>
-  <div class="btns"><button id="shot">Screenshot this ♥</button></div>
+  <div class="scrollhint">scroll the note · tap outside it to continue →</div>
 </section>
 <section class="slide" id="s18" style="background:#1a0b1f" data-dur="0">
   <div class="shape" style="width:240px;height:240px;background:#ffb84f;opacity:.35;right:-120px;bottom:-80px"></div>
@@ -336,7 +330,6 @@ const tap=document.getElementById('tap');let hold=null;
 tap.addEventListener('pointerdown',()=>{hold=setTimeout(()=>{const d=+S[cur].dataset.dur;if(!d)return;paused=true;clearTimeout(timer);rem=Math.max(0,rem-(performance.now()-t0));const w=getComputedStyle(B[cur]).width;B[cur].style.transition='none';B[cur].style.width=w;S[cur].querySelectorAll('video').forEach(v=>v.pause())},250)});
 tap.addEventListener('pointerup',()=>{clearTimeout(hold);if(paused){paused=false;t0=performance.now();B[cur].style.transition=`width ${rem}ms linear`;B[cur].style.width='100%';timer=setTimeout(()=>go(cur+1),rem);S[cur].querySelectorAll('video').forEach(v=>{const p=v.play();p&&p.catch(()=>{})})}});
 document.getElementById('replay').addEventListener('click',e=>{e.stopPropagation();go(0)});
-document.getElementById('shot').addEventListener('click',e=>{e.stopPropagation();e.target.textContent='Take a screenshot now 📸'});
 const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let P=[];
 function confetti(n){const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;const C=['#ff4f8b','#ffb84f','#c6f432','#8a7dff','#fff'];
   for(let i=0;i<n;i++)P.push({x:cv.width/2+(Math.random()-.5)*cv.width*.5,y:cv.height*.4,vx:(Math.random()-.5)*26,vy:-Math.random()*26-8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:C[i%5],h:Math.random()<.35,l:1});
