@@ -106,7 +106,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:var(--disp);overflo
 <body><div id="app"><div id="stage">
 <div class="bars" id="bars"></div>
 <div class="brand"><s></s>Us · Wrapped</div>
-<audio id="bgm" src="b/bg.m4a" loop preload="auto" playsinline></audio>
+<audio id="bgm" src="b/bg.m4a" preload="auto" playsinline></audio><audio id="pno" src="b/piano.m4a" loop preload="auto" playsinline></audio>
 <button id="snd" aria-label="sound">🔇</button>
 
 
@@ -356,9 +356,11 @@ document.querySelectorAll('#guess button').forEach(b=>b.addEventListener('click'
   const r=document.getElementById('reply');r.style.opacity=0;setTimeout(()=>{r.textContent=RP[rpi++%RP.length];r.style.opacity=1},200);confetti(25)}));
 
 const bgm=document.getElementById('bgm'),snd=document.getElementById('snd');let muted=false,started=false;bgm.volume=1;
-function startBgm(){if(started||muted)return;const p=bgm.play();if(p)p.then(()=>{started=true;snd.textContent='🔊'}).catch(()=>{})}
+const pno=document.getElementById('pno');let cur_a=bgm;
+bgm.addEventListener('ended',()=>{cur_a=pno;if(!muted){pno.currentTime=0;pno.play().catch(()=>{})}});
+function startBgm(){if(started||muted)return;const p=bgm.play();if(p)p.then(()=>{started=true;snd.textContent='🔊';pno.load()}).catch(()=>{})}
 document.getElementById('stage').addEventListener('pointerdown',startBgm,true);
 snd.addEventListener('pointerdown',e=>e.stopPropagation(),true);
-snd.addEventListener('click',e=>{e.stopPropagation();if(bgm.paused){muted=false;bgm.play().then(()=>{started=true;snd.textContent='🔊'}).catch(()=>{})}else{bgm.pause();muted=true;snd.textContent='🔇'}});
+snd.addEventListener('click',e=>{e.stopPropagation();if(cur_a.paused){muted=false;cur_a.play().then(()=>{started=true;snd.textContent='🔊'}).catch(()=>{})}else{cur_a.pause();muted=true;snd.textContent='🔇'}});
 go(0);
 </script></body></html>
