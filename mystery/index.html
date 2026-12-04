@@ -177,6 +177,7 @@ h1,h2,.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-h
 <div class="objfx" id="objfx"><b>OBJECTION!</b></div>
 <div class="wait" id="wait"><b id="waitH">Waiting for your partner…</b><span id="waitP">Ask them to open this same link and pick their name.</span></div>
 <canvas id="fx"></canvas>
+<button id="swap" style="display:none;position:absolute;z-index:80;left:50%;transform:translateX(-50%);top:58px;font:800 12px var(--disp);background:#fff;color:#1b1020;border:0;border-radius:999px;padding:6px 12px;box-shadow:0 4px 12px #0008">🔁 Test mode: switch phone</button>
 </div></div>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -295,10 +296,10 @@ const WHY=[{k:'loans',em:'💸',t:'His loans were being called in'},{k:'fired',e
 const $=i=>document.getElementById(i);
 let me=null,isHost=false,conn=null,peer=null,bc=null,online=false;
 let S={phase:'lobby',roles:{},intro:{},found:{her:[],him:[]},pen:0,t0:0,a2:{i:0,obj:{},bel:{},done:false,msg:''},picks:{her:{},him:{},lock:{}},wrong:0,chaos:null,endT:0,seq:0};
-const ROOM='lastgulab-sm-2309';
+const ROOM='lastgulab-sm-2309';const SOLO=location.search.includes('solo');
 function send(o){o.from=me;try{if(bc)bc.postMessage(o);else if(conn&&conn.open)conn.send(o)}catch(e){}}
-function act(a){a.t='act';if(isHost)hostAct(a,me);else send(a)}
-function push(){S.seq++;if(isHost){S.now=Date.now();send({t:'state',S});render()}}
+function act(a){a.t='act';if(SOLO){if(['role','introDone','obj','bel','accuse','pick'].includes(a.a)){hostAct(Object.assign({},a),'her');hostAct(Object.assign({},a),'him')}else hostAct(a,me);return}if(isHost)hostAct(a,me);else send(a)}
+function push(){S.seq++;if(isHost){S.now=Date.now();if(!SOLO)send({t:'state',S});render()}}
 function onMsg(o){if(!o)return;online=true;$('net').classList.add('on');
  if(o.t==='state'&&!isHost){S=o.S;S.skew=Date.now()-o.S.now;render()}
  if(o.t==='act'&&isHost)hostAct(o,o.from);
@@ -476,7 +477,9 @@ function buildEnd(){const used=Math.floor((S.endT-S.t0)/1000)+S.pen,mm=Math.floo
  confetti(200)}
 $('again').addEventListener('click',()=>{shown='';lastMsg='';act({a:'again'})});
 /* lobby */
-function pick(r){me=r;$('lobby').querySelector('.row').style.display='none';net();setTimeout(()=>act({a:'role'}),isHost?0:900);setInterval(()=>{if(S.phase==='lobby')act({a:'role'})},2500);render()}
+function pick(r){me=r;$('lobby').querySelector('.row').style.display='none';if(SOLO){isHost=true;online=true;$('net').classList.add('on');$('swap').style.display='block';act({a:'role'});render();return}net();setTimeout(()=>act({a:'role'}),isHost?0:900);setInterval(()=>{if(S.phase==='lobby')act({a:'role'})},2500);render()}
+$('swap').addEventListener('click',e=>{e.stopPropagation();me=other(me);shown='';updSuspect.k=null;updScene.p=undefined;$('swap').textContent='🔁 Now: '+(me==='her'?'Sushi':'Mohammad')+'’s phone · switch';closeCard();render()});
+if(SOLO){$('lobby').querySelector('.sub').innerHTML='<b style="color:var(--gold)">TEST MODE</b>: one phone plays both detectives. Use the switch button at the top to see the other phone.'}
 $('pickHer').addEventListener('click',()=>pick('her'));$('pickHim').addEventListener('click',()=>pick('him'));
 /* fx */
 const cv=$('fx'),cx=cv.getContext('2d');let PP=[];
