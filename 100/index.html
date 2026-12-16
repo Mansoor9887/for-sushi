@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A hundred words</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Caveat:wght@500;700&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--paper:#f7f1e8;--card:#fffaf3;--ink:#2b1a1f;--soft:#8a6f72;--wine:#6b2238;--blush:#efcfc6;--rose:#d98c8c;--gold:#c49a4a;--gold2:#e7c983;--line:#e6d9ca;
+--serif:"Fraunces",Georgia,serif;--hand:"Caveat","Segoe Print",cursive;--body:"Jost","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse 120% 50% at 50% -10%,#f6dcd3 0,transparent 60%),radial-gradient(ellipse 100% 40% at 50% 110%,#f3e2c3 0,transparent 60%),var(--paper);min-height:100vh}
+.wrap{max-width:460px;margin:0 auto;padding:22px 16px 48px}
+.kick{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);text-align:center;font-weight:500}
+h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:42px;line-height:1;margin:6px 0 0;text-align:center;color:var(--wine)}
+.sub{text-align:center;font-family:var(--hand);font-size:22px;color:var(--soft);margin-top:6px}
+.count{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:12px 0 14px}
+.count b{font-family:var(--serif);font-weight:600;font-size:64px;line-height:.9;letter-spacing:-.03em}
+.count span{font-family:var(--hand);font-size:24px;color:var(--soft);line-height:1.05}
+.frame{position:relative;width:100%;aspect-ratio:7/10;border-radius:14px;overflow:hidden;background:#e9dfd2 url(us.jpg) center/cover;box-shadow:0 18px 40px -18px rgba(107,34,56,.45),0 0 0 6px var(--card),0 0 0 7px var(--line)}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr)}
+.t{position:relative;border:0;margin:0;padding:0;background:var(--card);box-shadow:inset 0 0 0 .5px var(--line);font:500 9px var(--body);color:#cdbcaa;transition:opacity .9s ease,transform .9s ease,background .3s;cursor:default;display:flex;align-items:center;justify-content:center}
+.t.open{opacity:0;transform:scale(.6) rotate(8deg);pointer-events:auto}
+.t.open.keep{opacity:0}
+.t.ready{background:linear-gradient(135deg,#f6e3b8,#e7c983);color:var(--wine);cursor:pointer;animation:pulse 1.6s ease-in-out infinite;z-index:2}
+.t.ready.gold{background:linear-gradient(135deg,#e7c983,#c49a4a);color:#fff}
+.t.gold:not(.ready):not(.open){color:var(--gold)}
+@keyframes pulse{0%,100%{box-shadow:inset 0 0 0 1px var(--gold),0 0 0 0 rgba(196,154,74,.6)}50%{box-shadow:inset 0 0 0 1px var(--gold),0 0 14px 3px rgba(196,154,74,.7)}}
+.hint{text-align:center;font-size:12px;color:var(--soft);margin:14px 0 0;letter-spacing:.04em}
+h2{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--wine);font-size:24px;margin:30px 0 10px;text-align:center}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;font-family:var(--serif);font-size:17px;line-height:1.85;color:var(--ink)}
+.letter .w{display:inline}
+.letter .w.new{color:var(--wine);font-weight:600}
+.letter .b{display:inline-block;height:.9em;vertical-align:-2px;border-bottom:1.5px dotted #cdbcaa;margin:0 1px}
+.letter .sig{display:block;text-align:right;font-family:var(--hand);font-size:26px;color:var(--wine);margin-top:8px}
+.guess{margin-top:18px;background:rgba(255,255,255,.55);border:1px dashed var(--gold);border-radius:14px;padding:14px;text-align:center}
+.guess p{margin:0 0 10px;font-size:13px;color:var(--soft)}
+.guess p b{font-family:var(--hand);font-size:22px;color:var(--wine);font-weight:700;display:block}
+.guess .row{display:flex;gap:8px}
+.guess input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 16px var(--body);background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--wine);color:#fff;font:500 13px var(--body);letter-spacing:.06em;cursor:pointer}
+.foot{text-align:center;font-family:var(--hand);font-size:20px;color:var(--soft);margin-top:30px}
+.peek{position:fixed;top:0;left:0;right:0;background:var(--wine);color:#fff;font-size:11px;text-align:center;padding:4px;letter-spacing:.1em;z-index:20}
+.modal{position:fixed;inset:0;background:rgba(43,26,31,.5);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:10;padding:24px}
+.modal.on{display:flex}
+.card{background:var(--card);border-radius:18px;max-width:360px;width:100%;padding:26px 22px 22px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7) rotateY(70deg);opacity:0}to{transform:none;opacity:1}}
+.card small{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.card .word{font-family:var(--serif);font-style:italic;font-size:46px;color:var(--wine);margin:12px 0 6px;line-height:1.1;word-break:break-word}
+.card .note{font-family:var(--hand);font-size:22px;line-height:1.25;color:var(--ink);margin:12px 0 4px}
+.card .btn{margin-top:16px;width:100%}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:15}
+</style></head><body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+<div class="kick">For Sushi · from Mohammad</div>
+<h1>a hundred words</h1>
+<div class="sub" id="sub">one tile, one word, every day until 2 April</div>
+<div class="count" id="count"><b id="num">100</b><span id="numTxt">days to<br>shaadi</span></div>
+<div class="frame"><div class="grid" id="grid"></div></div>
+<div class="hint" id="hint"></div>
+<h2 id="lh">the letter so far</h2>
+<div class="letter" id="letter"></div>
+<div class="guess" id="guess"><p><b>Guess tomorrow's word</b>The blanks show how long each word is. Send me your guess.</p>
+<div class="row"><input id="gIn" placeholder="your guess" autocomplete="off" maxlength="30"><button class="btn" id="gBtn">Send</button></div></div>
+<div class="foot">one word closer, every day ♥</div>
+</div>
+<div class="modal" id="modal"><div class="card"><small id="mDate"></small><div class="word" id="mWord"></div><div class="note" id="mNote"></div><button class="btn" id="mClose">close</button></div></div>
+<script>
+const D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyJ3IjogWyJTdXNoaSwiLCAiYSIsICJodW5kcmVkIiwgImRheXMiLCAiYWdvIiwgIkkiLCAid2FzIiwgImFscmVhZHkiLCAieW91cnMiLCAib24iLCAicGFwZXIuIiwgIlRvZGF5LCIsICJpbiIsICJmcm9udCIsICJvZiIsICJldmVyeW9uZSwiLCAiSSIsICJmaW5hbGx5IiwgImdldCIsICJ0byIsICJob2xkIiwgInlvdXIiLCAiaGFuZCIsICJhbmQiLCAibmV2ZXIsIiwgImV2ZXIiLCAibGV0IiwgImdvLiIsICJFdmVyeSIsICJ3b3JkIiwgImhlcmUiLCAid2FpdGVkIiwgIm9uZSIsICJ3aG9sZSIsICJkYXkiLCAiZm9yIiwgInlvdSwiLCAidGhlIiwgIndheSIsICJJIiwgIndhaXRlZCIsICJmb3IiLCAieW91LiIsICJJIiwgImxvdmVkIiwgInlvdSIsICJ0aHJvdWdoIiwgInNjcmVlbnMsIiwgInRocm91Z2giLCAiMiwwNTAiLCAia20sIiwgInRocm91Z2giLCAiZXZlcnkiLCAiZ29vZG5pZ2h0IiwgInRleHQiLCAiYW5kIiwgImV2ZXJ5IiwgIlwieWFhcnJyXCIuIiwgIk5vdyIsICJubyIsICJtb3JlIiwgImRpc3RhbmNlLCIsICJubyIsICJtb3JlIiwgImNvdW50aW5nIiwgImRheXMuIiwgIkp1c3QiLCAieW91LCIsICJtZSwiLCAiY2hhaSIsICJpbiIsICJ0aGUiLCAibW9ybmluZ3MsIiwgImFuZCIsICJmb3JldmVyLiIsICJRdWJvb2wiLCAidGhhLCIsICJxdWJvb2wiLCAiaGFpLCIsICJoYW1lc2hhIiwgInF1Ym9vbCIsICJyYWhlZ2EuIiwgIlRoYW5rIiwgInlvdSIsICJmb3IiLCAiY2hvb3NpbmciLCAibWUiLCAiYmFjaywiLCAibWVyaSIsICJqYWFuLiIsICJTZWUiLCAieW91IiwgInRvZGF5LCIsICJteSIsICJiZWF1dGlmdWwiLCAiZHVsaGFuLiIsICJJIiwgImxvdmUiLCAieW91LCIsICJlbmRsZXNzbHkuIl0sICJuIjogeyIwIjogIlRocmVlIG1vbnRocyBzaW5jZSBxdWJvb2wgaGFpLCBhbmQgZXhhY3RseSAxMDAgZGF5cyB0byBzaGFhZGkuIEV2ZXJ5IGRheSwgb25lIHRpbGUgb3BlbnMgYW5kIGdpdmVzIHlvdSBvbmUgd29yZC4gQnkgMiBBcHJpbCB5b3UnbGwgaGF2ZSB0aGUgd2hvbGUgcGljdHVyZSBhbmQgdGhlIHdob2xlIGxldHRlci4gVGhpbmsgeW91IGNhbiBndWVzcyB0b21vcnJvdydzIHdvcmQ/IFNlbmQgbWUgeW91ciBndWVzcy4gR2V0IGl0IHJpZ2h0IGFuZCBJIG93ZSB5b3Ugc29tZXRoaW5nIHN3ZWV0IPCfjaoiLCAiOCI6ICJMYXN0IHdvcmQgb2YgMjAyNi4gVGhlIHllYXIgdGhhdCBzdGFydGVkIHdpdGggYSBTYWxhbSBhbmQgZW5kZWQgd2l0aCB5b3UgYXMgbXkgd2lmZS4iLCAiOSI6ICJGaXJzdCB3b3JkIG9mIDIwMjcuIFRoZSB5ZWFyIHdlIHN0b3AgY291bnRpbmcuIiwgIjMxIjogIkZvdXIgbW9udGhzIG1hcnJpZWQuIFN0aWxsIGNhbid0IGJlbGlldmUgbXkgbHVjay4iLCAiNTciOiAiT25lIHllYXIgYWdvIHRvZGF5LCB5b3UgZ290IGEgU2FsYW0uIExvb2sgd2hhdCBpdCB0dXJuZWQgaW50by4iLCAiNjIiOiAiRml2ZSBtb250aHMgbWFycmllZC4gRml2ZSB3ZWVrcyB0byBnby4iLCAiNzYiOiAiSGFwcHkgYmlydGhkYXksIFN1c2hpIPCfjoIgVG9kYXkncyB0aWxlIGlzIGdvbGQsIGJlY2F1c2UgeW91IGFyZS4iLCAiOTAiOiAiT25lIHllYXIgc2luY2UgdGhlIHJpbmcuIFNpeCBtb250aHMgc2luY2UgbmlrYWguIFRlbiBkYXlzIGxlZnQuIiwgIjk5IjogIkxhc3QgdGlsZS4gVG9tb3Jyb3cgeW91IHNlZSB0aGUgd2hvbGUgcGljdHVyZS4ifSwgIm8iOiBbOTksIDkxLCA5MCwgOTgsIDk3LCA5NCwgMCwgNzEsIDEsIDkzLCA4NCwgODUsIDcwLCA5MiwgOTUsIDk2LCA4MCwgNzgsIDIsIDg4LCA4MiwgNzIsIDczLCA2MSwgNzUsIDIwLCA2MCwgODksIDgxLCA0MCwgNjksIDksIDc5LCA3NiwgODMsIDYzLCA4NiwgMTAsIDQsIDg3LCAxMSwgNzQsIDYsIDYyLCA2NSwgMjEsIDUwLCAyOSwgNzcsIDUsIDgsIDE3LCA1MiwgMzAsIDU4LCAxNCwgMjIsIDMsIDcsIDUxLCAxOCwgMjQsIDE5LCAyOCwgNjcsIDE2LCA1OSwgNDksIDIzLCA1NywgMTUsIDM5LCA0MSwgMTIsIDUzLCAzMiwgNTYsIDI2LCA2OCwgMzMsIDMxLCA0NywgMTMsIDY0LCAyNywgNDgsIDY2LCA0MiwgMzgsIDI1LCA1NCwgMzQsIDM2LCA0NiwgNDMsIDM3LCA1NSwgMzUsIDQ1LCA0NF0sICJmIjogIlNoYWFkaSBNdWJhcmFrLCBNcnMgTW9oYW1tYWQuIFRoZSBwaWN0dXJlIGlzIGNvbXBsZXRlLCBhbmQgc28gYW0gSS4g4pmlIn0="),c=>c.charCodeAt(0))));
+const START=Date.UTC(2026,11,23), DAY=864e5;
+const qs=new URLSearchParams(location.search);
+const peek=qs.get('d');
+function todayIdx(){
+  if(peek&&/^\d{4}-\d{2}-\d{2}$/.test(peek)){const [y,m,d]=peek.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-START)/DAY)}
+  const k=new Date(Date.now()+5*36e5); // Karachi time
+  return Math.floor((Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate())-START)/DAY);
+}
+const T=todayIdx();
+const avail=Math.max(0,Math.min(100,T+1)); // tiles 0..avail-1 can be opened
+const done=T>=100;
+const KEY='sushi100';
+let opened=new Set(JSON.parse((!peek&&localStorage.getItem(KEY))||'[]'));
+if(done)for(let i=0;i<100;i++)opened.add(i);
+function save(){if(!peek)localStorage.setItem(KEY,JSON.stringify([...opened]))}
+const fmt=i=>new Date(START+i*DAY).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});
+const notes=D.n, words=D.w;
+if(peek){const p=document.createElement('div');p.className='peek';p.textContent='PREVIEW · '+fmt(T)+' · nothing is saved';document.body.appendChild(p)}
+
+// header
+const left=Math.max(0,100-T);
+const numEl=document.getElementById('num'),numTxt=document.getElementById('numTxt');
+if(T<0){numEl.textContent=-T;numTxt.innerHTML=(-T===1?'day':'days')+' until<br>it begins'}
+else if(done){numEl.textContent='0';numTxt.innerHTML='days.<br>Shaadi Mubarak'}
+else{numEl.textContent=left;numTxt.innerHTML=(left===1?'day':'days')+' to<br>shaadi'}
+
+// grid
+const grid=document.getElementById('grid');const tiles=[];
+const cellDay={};D.o.forEach((cell,i)=>cellDay[cell]=i);
+for(let c=0;c<100;c++){
+  const i=cellDay[c];const b=document.createElement('button');b.className='t';b.dataset.i=i;
+  b.textContent=100-i; if(notes[i])b.classList.add('gold');
+  b.onclick=()=>tap(i);grid.appendChild(b);tiles[i]=b;
+}
+function paint(){
+  for(let i=0;i<100;i++){const b=tiles[i];
+    b.classList.toggle('open',opened.has(i));
+    b.classList.toggle('ready',i<avail&&!opened.has(i));
+    b.setAttribute('aria-label',opened.has(i)?words[i]:(i<avail?'open me':'locked'));}
+  const ready=[...Array(avail).keys()].filter(i=>!opened.has(i)).length;
+  const h=document.getElementById('hint');
+  if(T<0)h.textContent='The first tile opens on 23 December.';
+  else if(done)h.textContent='All one hundred. The whole picture.';
+  else if(ready)h.textContent=ready===1?'Tap the glowing tile.':`${ready} tiles are waiting. Tap the glowing ones.`;
+  else h.textContent=`That's today's word. The next tile opens at midnight.`;
+  letter();
+}
+function letter(){
+  const L=document.getElementById('letter');let out='';
+  const newest=Math.max(-1,...[...opened]);
+  for(let i=0;i<100;i++){
+    if(opened.has(i))out+=`<span class="w${i===newest&&!done?' new':''}">${esc(words[i])}</span> `;
+    else out+=`<span class="b" style="width:${(words[i].replace(/[^\p{L}\p{N}]/gu,'').length||1)*.55}em"></span> `;
+  }
+  if(done)out+=`<span class="sig">— Mohammad ♥</span>`;
+  L.innerHTML=out;
+  document.getElementById('lh').textContent=done?'your letter':'the letter so far';
+  document.getElementById('guess').style.display=(T<0||T>=99)?'none':'block';
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tap(i){
+  if(i>=avail&&!opened.has(i)){return}
+  const first=!opened.has(i);
+  opened.add(i);save();
+  show(i,first);paint();
+}
+function show(i,first){
+  document.getElementById('mDate').textContent=fmt(i)+' · word '+(i+1)+' of 100';
+  document.getElementById('mWord').textContent=words[i];
+  const n=notes[i]||'';document.getElementById('mNote').textContent=n;
+  document.getElementById('mNote').style.display=n?'block':'none';
+  document.getElementById('modal').classList.add('on');
+  if(first)burst(notes[i]?70:26);
+}
+document.getElementById('mClose').onclick=()=>document.getElementById('modal').classList.remove('on');
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.target.classList.remove('on')};
+
+// guess
+document.getElementById('gBtn').onclick=async()=>{
+  const g=document.getElementById('gIn').value.trim();if(!g){document.getElementById('gIn').focus();return}
+  const text=`My guess for word ${Math.min(100,T+2)} of the letter: "${g}" 🤞`;
+  try{if(navigator.share){await navigator.share({text});return}}catch(e){return}
+  location.href='https://wa.me/?text='+encodeURIComponent(text);
+};
+
+// hearts
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let P=[];
+function rs(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+function burst(n){const W=cv.width,H=cv.height,dp=devicePixelRatio;
+  for(let k=0;k<n;k++)P.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*9*dp,vy:(-Math.random()*9-3)*dp,s:(6+Math.random()*8)*dp,r:Math.random()*6,c:['#6b2238','#d98c8c','#c49a4a','#efcfc6'][k%4],l:1});
+  if(P.length===n)requestAnimationFrame(step)}
+function heart(x,y,s,c){cx.fillStyle=c;cx.beginPath();cx.moveTo(x,y+s*.3);cx.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);cx.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);cx.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);cx.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);cx.fill()}
+function step(){cx.clearRect(0,0,cv.width,cv.height);
+  P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.25*devicePixelRatio;p.l-=.008;cx.globalAlpha=Math.max(0,p.l);heart(p.x,p.y,p.s,p.c)});
+  P=P.filter(p=>p.l>0&&p.y<cv.height+40);cx.globalAlpha=1;if(P.length)requestAnimationFrame(step)}
+
+paint();
+if(done){document.getElementById('sub').textContent=D.f;setTimeout(()=>burst(120),400)}
+</script>
+</body></html>
