@@ -378,7 +378,7 @@ if(!peek){catchUp().then(live);here();setInterval(here,60e3);document.addEventLi
 
 // ===== daily mini-games =====
 const GAMES=[
- {id:'m3',name:'Meetha Match',em:'🍬',desc:'Swap two sweets that are next to each other to make 3 in a row. Swipe one onto the other, or tap one and then the other. You get 20 moves. One try!',unit:'points'},
+ {id:'mehndi',name:'Mehndi Rush',em:'🌿',desc:'Trace each mehndi design with your finger, starting from the green dot. Finish as many as you can in 45 seconds. Neat lines score extra, and the hand starts shaking as you go. One try!',unit:'points'},
  {id:'sort',name:'Colour Sort',em:'🧪',desc:'Tap a tube, then another to pour. Get each colour into its own tube. As many levels as you can in 2 minutes. One try!',unit:'levels'},
  {id:'arrow',name:'Arrow Escape',em:'➡️',desc:'Tap an arrow to fly it off the board, but only if its path is clear. Wrong taps cost 3 seconds. Clear boards in 90 seconds. One try!',unit:'boards'},
  {id:'tiles',name:'Triple Match',em:'🀄',desc:'Tap free tiles to drop them in the tray. Three of a kind clear. If the tray fills up with 7, it is over. One try!',unit:'triples'},
@@ -425,105 +425,55 @@ function gameMsg(who,day,score,live){
 function timer(sec,show,done){let t=sec;show(t);const iv=setInterval(()=>{t--;show(t);if(t<=0){clearInterval(iv);done()}},1000);return{stop:()=>clearInterval(iv),add:d=>{t=Math.max(0,t+d);show(t)},get:()=>t}}
 const COLS=['#e58fa7','#8a2a4b','#c99a52','#7fb3d5','#9ccc65','#b39ddb','#ffb74d','#4db6ac'];
 const IMPL={
- // ---- Match-3 ----
- m3(a,ui){
-  const N=7,K=['🍪','🧁','🍓','🍩','🍫','🍬'],W=a.clientWidth,H=a.clientHeight,cs=Math.floor(Math.min(W-20,H-20)/N);
-  const bd=document.createElement('div');bd.className='m3b';bd.style.cssText=`left:${(W-cs*N)/2}px;top:${(H-cs*N)/2}px;width:${cs*N}px;height:${cs*N}px`;a.appendChild(bd);
-  let g=[],moves=20,score=0,busy=false,dead=false,hintT=null;
-  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-  const place=(t,r,c)=>{t.el.style.transform=`translate(${c*cs}px,${r*cs}px)`};
-  const paintT=t=>{t.el.textContent=t.sp==='b'?'🌈':K[t.k];t.el.className='m3'+(t.sp?' s'+t.sp:'')};
-  function mk(r,c,k,sp,fromR){const el=document.createElement('div');el.style.width=el.style.height=cs+'px';el.style.fontSize=cs*.62+'px';
-    const t={k,sp:sp||null,el};paintT(t);place(t,fromR,c);bd.appendChild(el);if(fromR!==r){el.getBoundingClientRect();place(t,r,c)}return t}
-  function findRuns(){const out=[];const same=(p,q)=>p&&q&&p.k>=0&&p.k===q.k;
-    for(let r=0;r<N;r++){let s=0;for(let c=1;c<=N;c++){if(c<N&&same(g[r][c],g[r][s]))continue;if(c-s>=3)out.push({dir:'h',cells:Array.from({length:c-s},(_,i)=>[r,s+i])});s=c}}
-    for(let c=0;c<N;c++){let s=0;for(let r=1;r<=N;r++){if(r<N&&same(g[r][c],g[s][c]))continue;if(r-s>=3)out.push({dir:'v',cells:Array.from({length:r-s},(_,i)=>[s+i,c])});s=r}}
-    return out}
-  function init(){for(let r=0;r<N;r++){g[r]=[];for(let c=0;c<N;c++){let k;do{k=Math.floor(rnd()*K.length)}while((c>1&&g[r][c-1].k===k&&g[r][c-2].k===k)||(r>1&&g[r-1][c].k===k&&g[r-2][c].k===k));g[r][c]=mk(r,c,k,null,r)}}}
-  function say(s){const e=document.createElement('div');e.className='m3f';e.textContent=s;a.appendChild(e);setTimeout(()=>e.remove(),900)}
-  const upd=()=>{ui.score(score);ui.show(`Score ${score} · Moves ${Math.max(0,moves)}`)};
-  const each=f=>{for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(g[r][c])f(g[r][c],r,c)};
-  const colour=(k,set)=>each((t,r,c)=>{if(t.k===k)set.add(r*N+c)});
-  const randK=()=>{const ks=[];each(t=>{if(t.k>=0)ks.push(t.k)});return ks[Math.floor(rnd()*ks.length)]};
-  async function clear(kill,makes,casc){const q=[...kill],dn=new Set(),keep=new Set();
-    const add=(rr,cc)=>{if(rr>=0&&rr<N&&cc>=0&&cc<N){const k2=rr*N+cc;if(!kill.has(k2)){kill.add(k2);q.push(k2)}}};
-    while(q.length){const key=q.pop(),r=Math.floor(key/N),c=key%N,t=g[r][c];if(!t||dn.has(key))continue;dn.add(key);
-      if(t.sp==='h')for(let i=0;i<N;i++)add(r,i);
-      else if(t.sp==='v')for(let i=0;i<N;i++)add(i,c);
-      else if(t.sp==='w'||t.sp==='w2'){for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)add(r+i,c+j);if(t.sp==='w')keep.add(key)}
-      else if(t.sp==='b'){const s=new Set();colour(randK(),s);s.forEach(k2=>add(Math.floor(k2/N),k2%N))}
-      if(t.sp)buzz([20,20,40])}
-    keep.forEach(key=>{kill.delete(key);const t=g[Math.floor(key/N)][key%N];t.sp='w2';paintT(t)});
-    score+=kill.size*10*casc;upd();buzz(10);
-    kill.forEach(key=>{const t=g[Math.floor(key/N)][key%N];if(t)t.el.classList.add('pop')});await sleep(190);
-    kill.forEach(key=>{const r=Math.floor(key/N),c=key%N,t=g[r][c];if(t){t.el.remove();g[r][c]=null}});
-    const mm=new Map();makes.forEach(m=>mm.set(m.pos[0]*N+m.pos[1],m));
-    mm.forEach(m=>{const [r,c]=m.pos;if(!g[r][c])g[r][c]=mk(r,c,m.sp==='b'?-1:m.k,m.sp,r)})}
-  async function fall(){for(let c=0;c<N;c++){let w=N-1;for(let r=N-1;r>=0;r--){const t=g[r][c];if(t){if(w!==r){g[w][c]=t;g[r][c]=null;place(t,w,c)}w--}}
-      for(let r=w;r>=0;r--)g[r][c]=mk(r,c,Math.floor(rnd()*K.length),null,r-w-1)}
-    await sleep(250)}
-  async function resolve(swapPos,swDir,casc){casc=casc||0;
-    while(true){const w2=new Set();each((t,r,c)=>{if(t.sp==='w2')w2.add(r*N+c)});
-      if(w2.size){casc++;await clear(w2,[],casc);await fall();continue}
-      const runs=findRuns();if(!runs.length)break;casc++;const kill=new Set(),makes=[],cnt={};
-      runs.forEach(run=>run.cells.forEach(([r,c])=>{cnt[r*N+c]=(cnt[r*N+c]||0)+1}));
-      runs.forEach(run=>{run.cells.forEach(([r,c])=>kill.add(r*N+c));const L=run.cells.length;
-        const cross=run.cells.find(([r,c])=>cnt[r*N+c]>1);
-        const sp=L>=5?'b':cross?'w':L===4?(swapPos?swDir:run.dir):null;
-        if(sp){const pos=(sp==='w'&&cross)||(swapPos&&run.cells.find(([r,c])=>swapPos.some(p=>p[0]===r&&p[1]===c)))||run.cells[1];makes.push({pos,sp,k:g[pos[0]][pos[1]].k})}});
-      if(casc>=2)say(['','','Sweet!','Tasty!','Wah wah!','MashaAllah!','Patakha! 💥'][Math.min(casc,6)]);
-      await clear(kill,makes,casc);await fall();swapPos=null}}
-  const canSwap=(A,B)=>(A.sp&&B.sp)||A.sp==='b'||B.sp==='b';
-  function hasMove(){for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(const [dr,dc] of [[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(r2>=N||c2>=N)continue;const A=g[r][c],B=g[r2][c2];
-      if(canSwap(A,B))return[r,c,dr,dc];g[r][c]=B;g[r2][c2]=A;const ok=findRuns().length>0;g[r][c]=A;g[r2][c2]=B;if(ok)return[r,c,dr,dc]}return null}
-  async function shuffle(){say('Shuffle!');for(let n=0;n<80;n++){const all=g.flat().sort(()=>rnd()-.5);for(let r=0;r<N;r++)for(let c=0;c<N;c++)g[r][c]=all[r*N+c];if(!findRuns().length&&hasMove())break}
-    each((t,r,c)=>place(t,r,c));await sleep(260)}
-  const box=(set,r,c,rad)=>{for(let i=-rad;i<=rad;i++)for(let j=-rad;j<=rad;j++)if(r+i>=0&&r+i<N&&c+j>=0&&c+j<N)set.add((r+i)*N+c+j)};
-  async function combo(A,B,r,c){const sa=A.sp,sb=B.sp,st=x=>x==='h'||x==='v',ks=new Set(),isW=x=>x==='w'||x==='w2';
-    const other=sa==='b'?B:A;
-    if(sa==='b'&&sb==='b'){A.sp=B.sp=null;say('Sugar rush! 🌈');each((t,rr,cc)=>ks.add(rr*N+cc));await clear(ks,[],3);await fall();return}
-    if(sa==='b'||sb==='b'){const bomb=sa==='b'?A:B,k=other.k,osp=other.sp;bomb.sp=null;each((t,rr,cc)=>{if(t===bomb)ks.add(rr*N+cc)});colour(k,ks);
-      if(st(osp))each(t=>{if(t.k===k){t.sp=rnd()<.5?'h':'v';paintT(t)}});
-      else if(isW(osp))other.sp=null;
-      await clear(ks,[],2);await fall();
-      if(isW(osp)){const k2=new Set();colour(randK(),k2);await clear(k2,[],2);await fall()}return}
-    A.sp=B.sp=null;
-    if(st(sa)&&st(sb)){for(let i=0;i<N;i++){ks.add(r*N+i);ks.add(i*N+c)}await clear(ks,[],2);await fall();return}
-    if(isW(sa)&&isW(sb)){box(ks,r,c,2);await clear(ks,[],2);await fall();const k2=new Set();box(k2,Math.min(N-1,r+1),c,2);await clear(k2,[],2);await fall();return}
-    for(let d=-1;d<=1;d++)for(let i=0;i<N;i++){if(r+d>=0&&r+d<N)ks.add((r+d)*N+i);if(c+d>=0&&c+d<N)ks.add(i*N+c+d)}
-    each((t,rr,cc)=>{if(t===A||t===B)ks.add(rr*N+cc)});await clear(ks,[],2);await fall()}
-  const lg=document.createElement('div');lg.className='m3l';lg.innerHTML='<b>Make 3 in a row</b> by swapping two sweets next to each other<br>4 in a row = line blast · L or T shape = bomb · 5 in a row = 🌈';a.appendChild(lg);
-  const capE=document.createElement('div');capE.className='m3c';a.appendChild(capE);const cap=s=>{capE.textContent=s};
-  let fing=null,fingI=null;
-  function unhint(){clearTimeout(hintT);clearInterval(fingI);if(fing){fing.remove();fing=null}bd.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'))}
-  function guide(){unhint();if(busy&&false)return;const m=hasMove();if(!m)return;const A=[m[0],m[1]],B=[m[0]+m[2],m[1]+m[3]];
-    g[A[0]][A[1]].el.classList.add('hint');g[B[0]][B[1]].el.classList.add('hint');
-    fing=document.createElement('div');fing.className='m3h';fing.textContent='👆';fing.style.fontSize=cs*.7+'px';bd.appendChild(fing);
-    const at=p=>{if(fing)fing.style.transform=`translate(${p[1]*cs+cs*.2}px,${p[0]*cs+cs*.4}px)`};at(A);let f=0;fingI=setInterval(()=>{f^=1;at(f?B:A)},900)}
-  function armHint(){unhint();hintT=setTimeout(()=>{if(!busy&&!dead)guide()},3500)}
-  async function trySwap(r,c,dr,dc){const r2=r+dr,c2=c+dc;if(busy||dead||r2<0||c2<0||r2>=N||c2>=N)return;busy=true;unhint();let bad=false;
-    const A=g[r][c],B=g[r2][c2];g[r][c]=B;g[r2][c2]=A;place(A,r2,c2);place(B,r,c);await sleep(190);
-    if(canSwap(A,B)){moves--;upd();await combo(A,B,r2,c2);await resolve(null,null,1)}
-    else if(findRuns().length){moves--;upd();await resolve([[r,c],[r2,c2]],dr?'v':'h')}
-    else{g[r][c]=A;g[r2][c2]=B;place(A,r,c);place(B,r2,c2);buzz(30);await sleep(190);bad=true}
-    upd();if(dead)return;
-    if(moves<=0){dead=true;setTimeout(()=>ui.end(score),500)}else{if(!hasMove())await shuffle();if(bad){cap('That swap makes no match. Try the glowing ones 👆');guide()}else{cap('Nice! Keep making 3 in a row.');armHint()}}
-    busy=false}
-  let st=null,sel=null;
-  const cell=e=>{const b=bd.getBoundingClientRect();return{r:Math.floor((e.clientY-b.top)/cs),c:Math.floor((e.clientX-b.left)/cs)}};
-  const unsel=()=>{if(sel){const t=g[sel.r]&&g[sel.r][sel.c];if(t)t.el.classList.remove('sel');sel=null}};
-  bd.addEventListener('pointerdown',e=>{e.preventDefault();const q=cell(e);if(q.r<0||q.c<0||q.r>=N||q.c>=N)return;st={x:e.clientX,y:e.clientY,r:q.r,c:q.c}});
-  bd.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-  const mv=e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.hypot(dx,dy)<cs*.28)return;const s=st;st=null;unsel();
-    if(Math.abs(dx)>Math.abs(dy))trySwap(s.r,s.c,0,dx>0?1:-1);else trySwap(s.r,s.c,dy>0?1:-1,0)};
-  const up=()=>{if(st&&!busy&&!dead){const s=st;
-      if(sel&&Math.abs(sel.r-s.r)+Math.abs(sel.c-s.c)===1){const o=sel;unsel();trySwap(o.r,o.c,s.r-o.r,s.c-o.c)}
-      else{const same=sel&&sel.r===s.r&&sel.c===s.c;unsel();if(!same){sel={r:s.r,c:s.c};g[s.r][s.c].el.classList.add('sel');cap('Now tap the sweet next to it to swap them')}}}
-    st=null};
-  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  init();if(!hasMove())shuffle();upd();guide();cap('Swipe the glowing sweet onto the other glowing one 👆');
-  if(peek){window.__m3=()=>busy||dead?null:hasMove();window.__m3set=(r,c,sp)=>{const t=g[r][c];t.sp=sp;if(sp==='b')t.k=-1;paintT(t)}}
-  return()=>{dead=true;unhint();removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)}
+ // ---- Mehndi Rush ----
+ mehndi(a,ui){
+  const c=document.createElement('canvas');a.appendChild(c);const dp=devicePixelRatio||1,W=a.clientWidth,H=a.clientHeight;
+  c.width=W*dp;c.height=H*dp;c.style.cssText='width:100%;height:100%;touch-action:none;display:block';const x=c.getContext('2d');x.scale(dp,dp);
+  const capE=document.createElement('div');capE.className='m3c';a.appendChild(capE);
+  const say=s=>{const e=document.createElement('div');e.className='m3f';e.textContent=s;a.appendChild(e);setTimeout(()=>e.remove(),900)};
+  const cx=W/2,cy=H*.54,R=Math.min(W*.33,H*.26),TOL=26,{sin,cos,PI,hypot}=Math;
+  const sm=(f,n,t0,t1)=>Array.from({length:n},(_,k)=>f(t0+(t1-t0)*k/(n-1)));
+  const star=()=>{const v=[0,1,2,3,4,5].map(k=>{const an=-PI/2+k*4*PI/5;return[cos(an)*.95,sin(an)*.95]}),o=[];for(let k=0;k<5;k++)for(let j=0;j<14;j++)o.push([v[k][0]+(v[k+1][0]-v[k][0])*j/14,v[k][1]+(v[k+1][1]-v[k][1])*j/14]);o.push(v[5]);return o};
+  const SH=[
+   ['Dil',sm(t=>[16*sin(t)**3/17,-(13*cos(t)-5*cos(2*t)-2*cos(3*t)-cos(4*t))/17-.1],70,0,2*PI)],
+   ['Lehar',sm(t=>[t,.45*sin(3*PI*t)],60,-1,1)],
+   ['Jalebi',sm(t=>[t/(5*PI)*cos(t)*.98,t/(5*PI)*sin(t)*.98],90,0,5*PI)],
+   ['Infinity',sm(t=>[1.05*cos(t)/(1+sin(t)**2),1.4*sin(t)*cos(t)/(1+sin(t)**2)],70,PI/2,PI/2+2*PI)],
+   ['Paisley',sm(t=>[1.25*sin(t)*sin(t/2)**2,-cos(t)*.9],64,0,2*PI)],
+   ['Sitara',star()],
+   ['Phool',sm(t=>{const r=.55+.4*cos(5*t);return[r*cos(t),r*sin(t)]},120,0,2*PI)]];
+  const order=[0,1,...[2,3,4,5,6].sort(()=>rnd()-.5)];
+  let idx=0,pts,name,i=0,score=0,done=0,down=false,sumD=0,nD=0,over=false,raf,now=0,trail=[],tl=45;
+  const amp=()=>Math.min(11,Math.max(0,done-1)*2.5);
+  const pos=k=>{const A=amp(),p=pts[Math.min(k,pts.length-1)];return[cx+p[0]*R+A*sin(now/170),cy+p[1]*R+A*cos(now/230)]};
+  const show=()=>ui.show(`${done} designs · ${score} points · ${tl}s`);
+  function load(){[name,pts]=SH[order[idx%order.length]];i=0;sumD=nD=0;trail=[];
+    capE.textContent=done===0?'Put your finger on the green dot and trace the design':amp()>0?'Haath hil raha hai! Hold on 😂':'Next one. Faster!'}
+  function touch(e){const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;trail.push([px,py]);if(trail.length>400)trail.shift();
+    let moved=false;while(i<pts.length){const q=pos(i);if(hypot(px-q[0],py-q[1])<TOL){i++;moved=true}else break}
+    if(i>0&&i<pts.length){let m=99;for(let k=Math.max(0,i-4);k<=i;k++){const q=pos(k);m=Math.min(m,hypot(px-q[0],py-q[1]))}sumD+=m;nD++}
+    if(moved)buzz(4);
+    if(i>=pts.length){const bonus=Math.round(10*Math.max(0,Math.min(1,1.25-(nD?sumD/nD:0)/16)));score+=10+bonus;done++;ui.score(score);show();buzz([20,30,20]);petals(22);
+      say(bonus>=8?'Perfect! ✨':bonus>=5?'Wah wah!':'Thori tedhi 😅');idx++;load()}}
+  c.addEventListener('pointerdown',e=>{e.preventDefault();down=true;trail=[];touch(e)});
+  c.addEventListener('pointermove',e=>{if(down)touch(e)});
+  const up=()=>{down=false};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  c.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+  function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);x.fill()}
+  function f(ts){if(over)return;now=ts;x.clearRect(0,0,W,H);
+   const A=amp(),ox=A*sin(now/170),oy=A*cos(now/230),PR=R*1.27;
+   x.fillStyle='#f5d6bd';x.beginPath();x.arc(cx+ox,cy+oy,PR,0,7);x.fill();
+   for(let k=0;k<4;k++)rr(cx+ox-PR*.82+k*PR*.43,cy+oy-PR*1.55-(k===1||k===2?PR*.16:0),PR*.36,PR*.95,PR*.18);
+   rr(cx+ox-PR*.5,cy+oy+PR*.8,PR,PR*.9,PR*.2);
+   x.lineCap='round';x.lineJoin='round';
+   x.setLineDash([3,7]);x.strokeStyle='rgba(122,59,18,.45)';x.lineWidth=3;x.beginPath();pts.forEach((_,k)=>{const q=pos(k);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke();x.setLineDash([]);
+   if(i>0){x.strokeStyle='#7a3b12';x.lineWidth=7;x.beginPath();for(let k=0;k<i;k++){const q=pos(k);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.stroke()}
+   const q=pos(i),pu=5*sin(now/140);x.fillStyle='rgba(60,180,110,.25)';x.beginPath();x.arc(q[0],q[1],17+pu,0,7);x.fill();x.fillStyle='#3cb46e';x.beginPath();x.arc(q[0],q[1],8,0,7);x.fill();
+   x.fillStyle='#8a2a4b';x.font='italic 600 20px Georgia,serif';x.textAlign='center';x.fillText(name,cx,34);
+   raf=requestAnimationFrame(f)}
+  load();const tm=timer(45,t=>{tl=t;show()},()=>{over=true;ui.end(score)});raf=requestAnimationFrame(f);
+  if(peek)window.__mh=()=>{const r=c.getBoundingClientRect(),q=pos(i);return[r.left+q[0],r.top+q[1]]};
+  return()=>{over=true;tm.stop();cancelAnimationFrame(raf);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)}
  },
  // ---- Magic Sort style ----
  sort(a,ui){
