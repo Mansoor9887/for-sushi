@@ -1,0 +1,1 @@
+{"name": "Us", "short_name": "Us", "start_url": "./?me=m", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#0d0408", "theme_color": "#0d0408", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}, {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}]}
