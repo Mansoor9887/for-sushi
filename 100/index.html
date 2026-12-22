@@ -174,7 +174,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 <h1>100 love notes</h1>
 <div class="sub" id="sub">one sealed note a day, until I'm finally there</div>
 <div class="stats"><div class="stat"><b id="num">100</b><span id="numTxt">days to shaadi</span></div><div class="stat"><b id="got">0</b><span>notes collected</span></div></div>
-<div class="frame"><div class="grid" id="grid"></div></div>
+<button class="btn" id="openBtn" style="display:none;margin:0 auto 14px;padding:14px 26px;font-size:15px;flex:none">Open today's note 💌</button><div class="frame"><div class="grid" id="grid"></div></div>
 <div class="hint" id="hint"></div>
 <div class="miss" id="miss"><h3>missing each other</h3><div class="pres" id="pres"></div>
 <button class="hb" id="hb"><span>♥</span><em id="hbTxt" style="font-style:normal">I miss you</em></button>
@@ -247,6 +247,7 @@ function paint(){
   else if(ready)h.innerHTML=ready===1?'<b>A new note is waiting.</b> Tap the glowing tile 💌':`<b>${ready} notes are waiting for you.</b> Tap the glowing tiles 💌`;
   else if(T>=0&&!N[T]&&!opened.has(T))h.innerHTML='Today\'s note is still being written ✍️ Check back a little later.';
   else h.innerHTML='You opened today\'s note. A new one arrives at midnight 🌙';
+  {const first=[...Array(avail).keys()].find(i=>!opened.has(i)&&N[i]);const ob=$('openBtn');ob.style.display=first==null?'none':'block';ob.textContent=ready>1?`Open a waiting note 💌 (${ready})`:"Open today's note 💌";ob.onclick=()=>tap(first)}
   jar();
   if(done&&D.l){const L=$('letter');L.style.display='block';L.innerHTML=D.l.split(/\n\s*\n/).map(p=>'<p style="margin:0 0 12px">'+p.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</p>').join('')+'<span class="sig">— Mohammad ♥</span>'}
 }
