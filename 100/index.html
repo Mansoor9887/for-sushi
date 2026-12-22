@@ -169,6 +169,14 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:40px;lin
 .m3f{position:absolute;left:0;right:0;top:38%;text-align:center;font:italic 600 36px var(--serif);color:var(--wine);pointer-events:none;animation:m3f .9s forwards;z-index:4;text-shadow:0 2px 0 #fff,0 0 12px #fff}
 @keyframes m3f{from{opacity:0;transform:translateY(20px) scale(.7)}30%{opacity:1;transform:none}to{opacity:0;transform:translateY(-40px)}}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+.cat{margin-top:26px}
+.cat h3{margin:0 0 10px;text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;color:var(--wine);font-size:22px}
+.cat .row{overflow-x:auto;overflow-y:hidden;margin:0 -16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cat .row::-webkit-scrollbar{display:none}
+.cat .trk{display:flex;gap:8px;width:max-content;padding:0 4px}
+.cat img{height:150px;width:auto;border-radius:12px;display:block;flex:none;box-shadow:0 3px 10px rgba(90,35,56,.18);background:#f3dfe5}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(30,8,18,.92);display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}#lb img{max-width:94vw;max-height:88vh;border-radius:14px}
 </style></head><body>
 <canvas id="fx"></canvas>
 <div class="wrap">
@@ -187,7 +195,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 <div class="tally" style="margin-top:10px"><div>your score <b id="gMe">–</b></div><div><span id="gOtL">his best</span> <b id="gOt">–</b></div></div>
 <button class="btn" id="gPlay">Play</button><p id="gFoot" style="margin-top:8px;font-size:11.5px">You get one try a day 🎀</p></div>
 <div class="jarbox" id="jarbox"><svg viewBox="0 0 100 120" id="jar"></svg><div><h3>your love jar</h3><p id="jarTxt">Every note you open goes in here. Tap to reread them.</p></div></div>
-<div class="letter" id="letter"></div>
+<div class="cat"><h3>us, so far 🤍</h3><div class="row" id="cat1"><div class="trk"></div></div><div class="row" id="cat2"><div class="trk"></div></div></div>
+<div class="letter" id="letter"></div><div id="lb"><img alt=""></div>
 <div class="foot">one note closer, every day ♥</div>
 </div>
 <div class="modal" id="modal"><div>
@@ -598,5 +607,14 @@ gcard();
 
 paint();
 if(done){$('sub').textContent=D.f;setTimeout(()=>petals(160,true),400)}
+
+(function(){const PH=["c_bouquet", "c_end", "c_gift", "c_gift2", "c_mintgarden", "c_mintrest", "c_mintselfie", "c_night", "c_nikahlaugh", "c_ring", "h_black", "h_blanket", "h_buzz", "h_car", "h_cheek", "h_croissant", "h_goldmirror", "h_greece", "h_office", "h_pout", "h_riyadh", "heart_her_arm", "heart_him_arm", "n_sher1", "n_sher2", "n_sher3", "s_cafe", "s_carself", "s_cheek", "s_coat", "s_eyeliner", "s_heart", "s_kurta", "s_maroon", "s_pout", "s_redtee", "s_side", "s_yellow", "p10h", "p1h", "p3h", "p3m", "p4m", "p5h", "p7h", "p7m", "p8m_v2", "p9h"];const h=Math.ceil(PH.length/2);
+  [[PH.slice(0,h),'cat1',1],[PH.slice(h),'cat2',-1]].forEach(([list,id,dir])=>{const row=$(id),trk=row.firstChild;
+    list.concat(list).forEach(n=>{const im=new Image();im.loading='lazy';im.alt='';im.src='ph/'+n+'.jpg';im.onclick=()=>{$('lb').firstChild.src='../wrapped/b/'+n+'.jpg';$('lb').classList.add('on')};trk.appendChild(im)});
+    let hold=0,x=null;const stop=()=>{hold=Date.now()+2500};['touchstart','touchmove','pointerdown','wheel'].forEach(e=>row.addEventListener(e,stop,{passive:true}));
+    (function step(){const half=trk.scrollWidth/2;if(half>0){if(x===null){x=dir>0?0:half;row.scrollLeft=x}
+      if(hold&&Date.now()>hold){hold=0;x=row.scrollLeft}if(!hold&&!document.hidden){x+=dir*.5;if(x>=half)x-=half;if(x<=0)x+=half;row.scrollLeft=x}}
+      requestAnimationFrame(step)})()});
+  $('lb').onclick=()=>$('lb').classList.remove('on')})();
 </script>
 </body></html>
