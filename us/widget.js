@@ -11,12 +11,12 @@ const readIdx = () => { try { return JSON.parse(fm.readString(idxPath)) || []; }
 async function loadPhotos(count) {
   const wv = new WebView();
   await wv.loadURL(BASE + 'w.html');
-  const total = await wv.evaluateJavaScript('init(' + JSON.stringify(String(PW)) + ').then(n=>completion(n)).catch(e=>completion(-1))', true);
+  const total = await wv.evaluateJavaScript('init(' + JSON.stringify(String(PW)) + ').then(n=>completion(n)).catch(e=>completion(-1));0', true);
   if (!(total > 0)) throw new Error('Could not open the photos. Check the password in the first line.');
   const idx = [];
   for (let i = 0; i < Math.min(count, total); i++) {
     let r = null;
-    try { r = await wv.evaluateJavaScript('card(' + i + ').then(r=>completion(r)).catch(e=>completion(null))', true); } catch (e) {}
+    try { r = await wv.evaluateJavaScript('card(' + i + ').then(r=>completion(r)).catch(e=>completion(null));0', true); } catch (e) {}
     if (!r || !r.b64) continue;
     const f = 'p' + idx.length + '.jpg';
     fm.write(fm.joinPath(dir, f), Data.fromBase64String(r.b64));
