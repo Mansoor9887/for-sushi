@@ -175,7 +175,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 <div class="sub" id="sub">one sealed note a day, until I'm finally there</div>
 <div class="stats"><div class="stat"><b id="num">100</b><span id="numTxt">days to shaadi</span></div><div class="stat"><b id="got">0</b><span>notes collected</span></div></div>
 <button class="btn" id="openBtn" style="display:none;margin:0 auto 14px;padding:14px 26px;font-size:15px;flex:none">Open today's note 💌</button><div class="frame"><div class="grid" id="grid"></div></div>
-<div class="hint" id="hint"></div>
+<div class="hint" id="hint"></div><div class="hint" id="readSt" style="margin-top:6px"></div>
 <div class="miss" id="miss"><h3>missing each other</h3><div class="pres" id="pres"></div>
 <button class="hb" id="hb"><span>♥</span><em id="hbTxt" style="font-style:normal">I miss you</em></button>
 <div class="tally"><div>today: you <b id="tMe">0</b></div><div id="tOtherL">him <b id="tOther">0</b></div><div>in sync <b id="tSync">0</b> 🩷</div></div>
@@ -335,7 +335,10 @@ function pres(){
   else p.textContent='';
 }
 function ago(ms){const m=Math.round((Date.now()-ms)/6e4);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+(h===1?' hour':' hours')+' ago';return Math.round(h/24)+' days ago'}
-function post(topic,body,tags,nocache){if(peek)return Promise.resolve();
+function readSt(){const e=$('readSt');if(!e||ME!=='m')return;const r=S.read||{},ks=Object.keys(r).map(Number).sort((x,y)=>r[y]-r[x]);
+  if(!ks.length){e.textContent='She has not opened a note yet.';return}
+  const d=new Date(r[ks[0]]*1e3);e.innerHTML=`<b>She has read ${ks.length} ${ks.length===1?'note':'notes'}.</b> Last: note ${ks[0]+1}, ${d.toLocaleString([], {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}`}
+function post(topic,body,tags,nocache){if(peek)return Promise.resolve();if(ME==='s'&&topic===TOPIC)fetch(NT+TOPIC+'-m?title='+encodeURIComponent('100 love notes')+'&tags=love_letter',{method:'POST',body}).catch(()=>{});
   return fetch(NT+topic+'?tags='+encodeURIComponent(tags)+(nocache?'&cache=no':''),{method:'POST',body}).catch(()=>{})}
 function inSync(){S.sync++;sv();tally();petals(140,true);buzz([40,60,40,60,80]);toast('In sync 🩷 you both missed each other at the same moment')}
 $('hb').onclick=()=>{
@@ -360,7 +363,9 @@ function handle(m,live){
       if(Date.now()-S.lastMe<60e3&&(S.syncedAt||0)<S.lastMe){S.syncedAt=Date.now();inSync()}}
     return}
   if(k==='game'){gameMsg(who,arg,m.tags[3],live);return}
-  if(k==='note'&&live){toast(`${NAME[OT]} just opened love note ${(+arg||0)+1} 💌`);floatHearts(8)}
+  if(k==='note'){S.read=S.read||{};const first=!S.read[arg];if(first)S.read[arg]=m.time;sv();readSt();
+    if(live){toast(`${NAME[OT]} just opened love note ${(+arg||0)+1} 💌`);floatHearts(8);buzz([30,50,30])}
+    else if(first)setTimeout(()=>toast(`${NAME[OT]} read love note ${(+arg||0)+1} while you were away 💌`),2600);return}
   sv();
 }
 async function catchUp(){
@@ -374,7 +379,7 @@ async function catchUp(){
 function live(){try{const es=new EventSource(NT+TOPIC+','+TOPIC+'-p/sse');es.onmessage=e=>{try{handle(JSON.parse(e.data),true)}catch(x){}}}catch(e){}}
 function here(){if(document.visibilityState==='visible')post(TOPIC+'-p','.','here,'+ME,true)}
 function floatHearts(n){const W=fx.width,H=fx.height,dp=devicePixelRatio;for(let k=0;k<n;k++)P.push({h:true,x:W*(.2+Math.random()*.6),y:H+20*dp,vx:(Math.random()-.5)*2*dp,vy:-(4+Math.random()*4)*dp,s:(10+Math.random()*10)*dp,r:(Math.random()-.5)*.6,vr:0,c:['#e58fa7','#c0466b','#f7c9d4'][k%3],l:1.2,up:true});if(!run){run=true;requestAnimationFrame(step)}}
-tally();pres();setInterval(pres,20e3);
+tally();pres();setInterval(pres,20e3);readSt();
 if(!peek){catchUp().then(live);here();setInterval(here,60e3);document.addEventListener('visibilitychange',here)}
 
 // ===== daily mini-games =====
