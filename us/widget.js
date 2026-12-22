@@ -8,21 +8,40 @@ if (!fm.fileExists(dir)) fm.createDirectory(dir);
 const idxPath = fm.joinPath(dir, 'index.json');
 const readIdx = () => { try { return JSON.parse(fm.readString(idxPath)) || []; } catch (e) { return []; } };
 
+const VER = 'v3';
+const sleep = ms => new Promise(r => Timer.schedule(ms, false, r));
+// Ask the helper page for something and wait for its answer. Only plain strings cross over.
+async function ask(wv, expr, timeout) {
+  await wv.evaluateJavaScript('window.__r=null;try{(' + expr + ').then(function(v){window.__r=JSON.stringify({ok:v})}).catch(function(e){window.__r=JSON.stringify({err:String(e)})})}catch(e){window.__r=JSON.stringify({err:String(e)})};"go"');
+  const t0 = Date.now();
+  while (Date.now() - t0 < timeout) {
+    const r = await wv.evaluateJavaScript('String(window.__r||"")');
+    if (r) { const o = JSON.parse(r); if (o.err) throw new Error(o.err); return o.ok; }
+    await sleep(250);
+  }
+  throw new Error('timed out');
+}
 async function loadPhotos(count) {
   const wv = new WebView();
-  await wv.loadURL(BASE + 'w.html');
-  const total = await wv.evaluateJavaScript('init(' + JSON.stringify(String(PW)) + ').then(n=>completion(n)).catch(e=>completion(-1));0', true);
-  if (!(total > 0)) throw new Error('Could not open the photos. Check the password in the first line.');
+  await wv.loadURL(BASE + 'w.html?' + Date.now());
+  let ready = '';
+  for (let i = 0; i < 40 && ready !== 'function'; i++) { ready = await wv.evaluateJavaScript('String(typeof init)'); if (ready !== 'function') await sleep(250); }
+  if (ready !== 'function') throw new Error('The helper page did not load (' + ready + ').');
+  let total;
+  try { total = await ask(wv, 'init(' + JSON.stringify(String(PW)) + ')', 60000); }
+  catch (e) { throw new Error('Could not unlock the photos: ' + e.message); }
+  if (!(total > 0)) throw new Error('No photos found.');
   const idx = [];
+  let lastErr = '';
   for (let i = 0; i < Math.min(count, total); i++) {
     let r = null;
-    try { r = await wv.evaluateJavaScript('card(' + i + ').then(r=>completion(r)).catch(e=>completion(null));0', true); } catch (e) {}
+    try { r = await ask(wv, 'card(' + i + ')', 30000); } catch (e) { lastErr = e.message; }
     if (!r || !r.b64) continue;
     const f = 'p' + idx.length + '.jpg';
     fm.write(fm.joinPath(dir, f), Data.fromBase64String(r.b64));
     idx.push({ f, caps: r.caps });
   }
-  if (!idx.length) throw new Error('No photos could be loaded.');
+  if (!idx.length) throw new Error('No photo could be loaded: ' + lastErr);
   fm.writeString(idxPath, JSON.stringify(idx));
   return idx.length;
 }
@@ -114,7 +133,7 @@ if (config.runsInWidget) {
   } catch (e) {
     msg = readIdx().length ? 'Could not refresh the photos right now, keeping the old ones.' : String(e.message || e);
   }
-  const a = new Alert(); a.title = 'Us widget 🩷'; a.message = msg; a.addAction('Preview');
+  const a = new Alert(); a.title = 'Us widget 🩷 ' + VER; a.message = msg; a.addAction('Preview');
   await a.presentAlert();
   const w = await build();
   await w.presentLarge();
