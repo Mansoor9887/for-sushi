@@ -1,6 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>100 love notes</title>
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Love notes"><meta name="theme-color" content="#8a2a4b">
+<script>(function(){var m=/[?&]me=m/.test(location.search)||(function(){try{return localStorage.getItem('who')==='m'}catch(e){}})();var l=document.createElement('link');l.rel='manifest';l.href=m?'manifest-m.webmanifest':'manifest.webmanifest';document.head.appendChild(l)})()</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Caveat:wght@500;700&family=Jost:wght@300;400;500&display=swap">
 <style>
@@ -175,7 +177,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 <div class="sub" id="sub">one sealed note a day, until I'm finally there</div>
 <div class="stats"><div class="stat"><b id="num">100</b><span id="numTxt">days to shaadi</span></div><div class="stat"><b id="got">0</b><span>notes collected</span></div></div>
 <button class="btn" id="openBtn" style="display:none;margin:0 auto 14px;padding:14px 26px;font-size:15px;flex:none">Open today's note 💌</button><div class="frame"><div class="grid" id="grid"></div></div>
-<div class="hint" id="hint"></div><div class="hint" id="readSt" style="margin-top:6px"></div><div class="hint" id="bell" style="margin-top:6px;display:none"><a target="_blank" rel="noopener" style="color:inherit">🔔 Ring my phone when he misses me</a></div>
+<div class="hint" id="hint"></div><div class="hint" id="readSt" style="margin-top:6px"></div><div class="hint" id="bell" style="margin-top:8px;display:none"><button id="bellB" style="border:0;border-radius:999px;padding:10px 18px;background:#8a2a4b;color:#fff;font:inherit;font-weight:600;box-shadow:0 4px 14px rgba(138,42,75,.35)"></button>
+<div id="bellS" style="display:none;text-align:left;max-width:330px;margin:10px auto 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.94);color:#5a2338;font-size:14px;line-height:1.55"></div></div>
 <div class="miss" id="miss"><h3>missing each other</h3><div class="pres" id="pres"></div>
 <button class="hb" id="hb"><span>♥</span><em id="hbTxt" style="font-style:normal">I miss you</em></button>
 <div class="tally"><div>today: you <b id="tMe">0</b></div><div id="tOtherL">him <b id="tOther">0</b></div><div>in sync <b id="tSync">0</b> 🩷</div></div>
@@ -339,7 +342,7 @@ function readSt(){const e=$('readSt');if(!e||ME!=='m')return;const r=S.read||{},
   if(!ks.length){e.textContent='She has not opened a note yet.';return}
   const d=new Date(r[ks[0]]*1e3);e.innerHTML=`<b>She has read ${ks.length} ${ks.length===1?'note':'notes'}.</b> Last: note ${ks[0]+1}, ${d.toLocaleString([], {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}`}
 function post(topic,body,tags,nocache){if(peek)return Promise.resolve();if(ME==='s'&&topic===TOPIC)fetch(NT+TOPIC+'-m?title='+encodeURIComponent('100 love notes')+'&tags=love_letter',{method:'POST',body}).catch(()=>{});
-  if(ME==='m'&&topic===TOPIC&&tags.indexOf('miss')===0)fetch(NT+TOPIC+'-s?title='+encodeURIComponent('Mohammad misses you 🩷')+'&priority=high&tags=heart&click='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:'Right now, this very second. Tap to miss him back.'}).catch(()=>{});
+  if(ME==='m'&&topic===TOPIC&&tags.indexOf('miss')===0)fetch(NT+'missyou-sushi-8346?title='+encodeURIComponent('Mohammad misses you 🩷')+'&priority=high&tags=heart&click='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:'Right now, this very second. Tap to miss him back.'}).catch(()=>{});
   return fetch(NT+topic+'?tags='+encodeURIComponent(tags)+(nocache?'&cache=no':''),{method:'POST',body}).catch(()=>{})}
 function inSync(){S.sync++;sv();tally();petals(140,true);buzz([40,60,40,60,80]);toast('In sync 🩷 you both missed each other at the same moment')}
 $('hb').onclick=()=>{
@@ -380,7 +383,29 @@ async function catchUp(){
 function live(){try{const es=new EventSource(NT+TOPIC+','+TOPIC+'-p/sse');es.onmessage=e=>{try{handle(JSON.parse(e.data),true)}catch(x){}}}catch(e){}}
 function here(){if(document.visibilityState==='visible')post(TOPIC+'-p','.','here,'+ME,true)}
 function floatHearts(n){const W=fx.width,H=fx.height,dp=devicePixelRatio;for(let k=0;k<n;k++)P.push({h:true,x:W*(.2+Math.random()*.6),y:H+20*dp,vx:(Math.random()-.5)*2*dp,vy:-(4+Math.random()*4)*dp,s:(10+Math.random()*10)*dp,r:(Math.random()-.5)*.6,vr:0,c:['#e58fa7','#c0466b','#f7c9d4'][k%3],l:1.2,up:true});if(!run){run=true;requestAnimationFrame(step)}}
-tally();pres();setInterval(pres,20e3);readSt();if(ME==='s'){const b=$('bell');b.style.display='';b.firstChild.href=NT+TOPIC+'-s'}
+tally();pres();setInterval(pres,20e3);readSt();(function(){
+  const VK='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc', MYT=ME==='s'?'missyou-sushi-8346':TOPIC+'-m';
+  const box=$('bell'),btn=$('bellB'),tip=$('bellS');if(peek||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
+  const ask=ME==='s'?'🔔 Ring my phone when he misses me':'🔔 Ring my phone when she misses me or reads a note';
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent), home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  const can='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+  const key=()=>Uint8Array.from(atob(VK.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const say=h=>{tip.innerHTML=h;tip.style.display=''};
+  async function arm(){const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key()});
+    const j=JSON.parse(JSON.stringify(sub));
+    const r=await fetch(NT+'v1/webpush',{method:'POST',body:JSON.stringify({endpoint:j.endpoint,auth:j.keys.auth,p256dh:j.keys.p256dh,topics:[MYT]})});
+    if(!r.ok)throw new Error('server '+r.status)}
+  const on=()=>{btn.textContent='🔔 Phone alerts are on ✓';btn.disabled=true;btn.style.opacity=.6;tip.style.display='none'};
+  box.style.display='';btn.textContent=ask;
+  if(can&&Notification.permission==='granted'){arm().then(on).catch(()=>{});}
+  btn.onclick=async()=>{
+    if(!can){say(ios&&!home?'<b>One step first (iPhone rule):</b><br>1. Tap the <b>Share</b> button at the bottom of Safari.<br>2. Tap <b>Add to Home Screen</b>, then <b>Add</b>.<br>3. Open <b>Love notes</b> from your Home Screen and tap this button again. Then just press <b>Allow</b> 🩷':'This browser cannot ring your phone. Open this page in Safari or Chrome and try again.');return}
+    try{const p=await Notification.requestPermission();
+      if(p!=='granted'){say('Notifications are blocked for this page. Turn them on in your phone Settings, then tap again.');return}
+      btn.textContent='Setting up…';await arm();on();toast('Done 🩷 your phone will ring')}
+    catch(e){btn.textContent=ask;say('That did not work ('+(e&&e.message||e)+'). Please try once more.')}};
+})();
 if(!peek){catchUp().then(live);here();setInterval(here,60e3);document.addEventListener('visibilitychange',here)}
 
 // ===== daily mini-games =====
