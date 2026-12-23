@@ -8,7 +8,7 @@ if (!fm.fileExists(dir)) fm.createDirectory(dir);
 const idxPath = fm.joinPath(dir, 'index.json');
 const readIdx = () => { try { return JSON.parse(fm.readString(idxPath)) || []; } catch (e) { return []; } };
 
-const VER = 'v7';
+const VER = 'v8';
 const KEYNAME = 'us-widget-key';
 const sleep = ms => new Promise(r => Timer.schedule(ms, false, r));
 // AES-256-GCM decrypt without the tag check (CTR part only). Input: bytes = iv(12) + ciphertext + tag(16).
@@ -195,14 +195,14 @@ async function build() {
   }
   const d = daysLeft();
   const row = w.addStack(); row.bottomAlignContent();
-  const l1 = row.addText(d > 0 ? String(d) : '🤍');
+  const l1 = row.addText('∞');
   l1.font = Font.boldRoundedSystemFont(small ? 34 : big ? 58 : 40); l1.textColor = Color.white();
   l1.shadowColor = new Color('#ff2d78', 0.9); l1.shadowRadius = 10;
   row.addSpacer(8);
   const col = row.addStack(); col.layoutVertically();
-  const l2 = col.addText(d > 0 ? (d === 1 ? 'day until' : 'days until') : 'Finally.');
+  const l2 = col.addText("days I'm");
   l2.font = Font.semiboldSystemFont(small ? 11 : big ? 15 : 13); l2.textColor = SOFT;
-  const l2b = col.addText(d > 0 ? "I'm finally there" : 'No more countdowns');
+  const l2b = col.addText('all yours');
   l2b.font = Font.semiboldSystemFont(small ? 11 : big ? 15 : 13); l2b.textColor = SOFT;
   col.addSpacer(small ? 6 : big ? 10 : 7);
   if (!small) {
