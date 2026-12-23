@@ -8,8 +8,95 @@ if (!fm.fileExists(dir)) fm.createDirectory(dir);
 const idxPath = fm.joinPath(dir, 'index.json');
 const readIdx = () => { try { return JSON.parse(fm.readString(idxPath)) || []; } catch (e) { return []; } };
 
-const VER = 'v3';
+const VER = 'v4';
+const KEYNAME = 'us-widget-key';
 const sleep = ms => new Promise(r => Timer.schedule(ms, false, r));
+// AES-256-GCM decrypt without the tag check (CTR part only). Input: bytes = iv(12) + ciphertext + tag(16).
+function makeAes(key) {
+  const S = new Uint8Array(256), T0 = new Uint32Array(256), T1 = new Uint32Array(256), T2 = new Uint32Array(256), T3 = new Uint32Array(256);
+  let p = 1, q = 1;
+  do {
+    p = p ^ ((p << 1) & 255) ^ ((p & 128) ? 0x1b : 0);
+    q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 255; if (q & 128) q ^= 0x09;
+    const x = q ^ ((q << 1) | (q >> 7)) ^ ((q << 2) | (q >> 6)) ^ ((q << 3) | (q >> 5)) ^ ((q << 4) | (q >> 4));
+    S[p] = (x ^ 0x63) & 255;
+  } while (p !== 1);
+  S[0] = 0x63;
+  for (let i = 0; i < 256; i++) {
+    const s = S[i], s2 = ((s << 1) ^ ((s & 128) ? 0x11b : 0)) & 255, s3 = s2 ^ s;
+    T0[i] = ((s2 << 24) | (s << 16) | (s << 8) | s3) >>> 0;
+    T1[i] = ((s3 << 24) | (s2 << 16) | (s << 8) | s) >>> 0;
+    T2[i] = ((s << 24) | (s3 << 16) | (s2 << 8) | s) >>> 0;
+    T3[i] = ((s << 24) | (s << 16) | (s3 << 8) | s2) >>> 0;
+  }
+  const W = new Uint32Array(60);
+  for (let i = 0; i < 8; i++) W[i] = ((key[4 * i] << 24) | (key[4 * i + 1] << 16) | (key[4 * i + 2] << 8) | key[4 * i + 3]) >>> 0;
+  let rc = 1;
+  for (let i = 8; i < 60; i++) {
+    let t = W[i - 1];
+    if (i % 8 === 0) { t = ((S[(t >>> 16) & 255] << 24) | (S[(t >>> 8) & 255] << 16) | (S[t & 255] << 8) | S[t >>> 24]) ^ (rc << 24); rc = ((rc << 1) ^ ((rc & 128) ? 0x11b : 0)) & 255; }
+    else if (i % 8 === 4) t = (S[t >>> 24] << 24) | (S[(t >>> 16) & 255] << 16) | (S[(t >>> 8) & 255] << 8) | S[t & 255];
+    W[i] = (W[i - 8] ^ t) >>> 0;
+  }
+  return function (a, b, c, d, out, o) {
+    let s0 = a ^ W[0], s1 = b ^ W[1], s2 = c ^ W[2], s3 = d ^ W[3], t0, t1, t2, t3, k = 4;
+    for (let r = 1; r < 14; r++) {
+      t0 = T0[s0 >>> 24] ^ T1[(s1 >>> 16) & 255] ^ T2[(s2 >>> 8) & 255] ^ T3[s3 & 255] ^ W[k++];
+      t1 = T0[s1 >>> 24] ^ T1[(s2 >>> 16) & 255] ^ T2[(s3 >>> 8) & 255] ^ T3[s0 & 255] ^ W[k++];
+      t2 = T0[s2 >>> 24] ^ T1[(s3 >>> 16) & 255] ^ T2[(s0 >>> 8) & 255] ^ T3[s1 & 255] ^ W[k++];
+      t3 = T0[s3 >>> 24] ^ T1[(s0 >>> 16) & 255] ^ T2[(s1 >>> 8) & 255] ^ T3[s2 & 255] ^ W[k++];
+      s0 = t0; s1 = t1; s2 = t2; s3 = t3;
+    }
+    t0 = ((S[s0 >>> 24] << 24) | (S[(s1 >>> 16) & 255] << 16) | (S[(s2 >>> 8) & 255] << 8) | S[s3 & 255]) ^ W[k++];
+    t1 = ((S[s1 >>> 24] << 24) | (S[(s2 >>> 16) & 255] << 16) | (S[(s3 >>> 8) & 255] << 8) | S[s0 & 255]) ^ W[k++];
+    t2 = ((S[s2 >>> 24] << 24) | (S[(s3 >>> 16) & 255] << 16) | (S[(s0 >>> 8) & 255] << 8) | S[s1 & 255]) ^ W[k++];
+    t3 = ((S[s3 >>> 24] << 24) | (S[(s0 >>> 16) & 255] << 16) | (S[(s1 >>> 8) & 255] << 8) | S[s2 & 255]) ^ W[k++];
+    out[o] = t0 >>> 24; out[o + 1] = (t0 >>> 16) & 255; out[o + 2] = (t0 >>> 8) & 255; out[o + 3] = t0 & 255;
+    out[o + 4] = t1 >>> 24; out[o + 5] = (t1 >>> 16) & 255; out[o + 6] = (t1 >>> 8) & 255; out[o + 7] = t1 & 255;
+    out[o + 8] = t2 >>> 24; out[o + 9] = (t2 >>> 16) & 255; out[o + 10] = (t2 >>> 8) & 255; out[o + 11] = t2 & 255;
+    out[o + 12] = t3 >>> 24; out[o + 13] = (t3 >>> 16) & 255; out[o + 14] = (t3 >>> 8) & 255; out[o + 15] = t3 & 255;
+  };
+}
+function gcmDecrypt(key, bytes) {
+  const blk = makeAes(key), n = bytes.length - 28, out = new Uint8Array(n), ks = new Uint8Array(16);
+  const a = ((bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3]) >>> 0, b = ((bytes[4] << 24) | (bytes[5] << 16) | (bytes[6] << 8) | bytes[7]) >>> 0, c = ((bytes[8] << 24) | (bytes[9] << 16) | (bytes[10] << 8) | bytes[11]) >>> 0;
+  let ctr = 2;
+  for (let i = 0; i < n; i += 16) {
+    blk(a, b, c, ctr++, ks, 0);
+    const m = Math.min(16, n - i);
+    for (let j = 0; j < m; j++) out[i + j] = bytes[12 + i + j] ^ ks[j];
+  }
+  return out;
+}
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+function toB64(u) {
+  const parts = [];
+  for (let i = 0; i < u.length; i += 3000) {
+    let s = '';
+    const e = Math.min(u.length, i + 3000);
+    for (let j = i; j < e; j += 3) {
+      const x = u[j], y = j + 1 < u.length ? u[j + 1] : 0, z = j + 2 < u.length ? u[j + 2] : 0;
+      s += B64[x >> 2] + B64[((x & 3) << 4) | (y >> 4)] + (j + 1 < u.length ? B64[((y & 15) << 2) | (z >> 6)] : '=') + (j + 2 < u.length ? B64[z & 63] : '=');
+    }
+    parts.push(s);
+  }
+  return parts.join('');
+}
+function fromB64(s) {
+  const m = {}; for (let i = 0; i < 64; i++) m[B64[i]] = i;
+  s = s.replace(/[^A-Za-z0-9+/]/g, '');
+  const out = new Uint8Array(Math.floor(s.length * 3 / 4));
+  let o = 0;
+  for (let i = 0; i < s.length; i += 4) {
+    const a = m[s[i]], b = m[s[i + 1]], c = s[i + 2] === undefined ? -1 : m[s[i + 2]], d = s[i + 3] === undefined ? -1 : m[s[i + 3]];
+    out[o++] = (a << 2) | (b >> 4);
+    if (c >= 0) out[o++] = ((b & 15) << 4) | (c >> 2);
+    if (d >= 0) out[o++] = ((c & 3) << 6) | d;
+  }
+  return out.subarray(0, o);
+}
+function utf8(u) { let s = ''; for (let i = 0; i < u.length; i += 4096) s += String.fromCharCode.apply(null, u.subarray(i, i + 4096)); return decodeURIComponent(escape(s)); }
+
 // Ask the helper page for something and wait for its answer. Only plain strings cross over.
 async function ask(wv, expr, timeout) {
   await wv.evaluateJavaScript('window.__r=null;try{(' + expr + ').then(function(v){window.__r=JSON.stringify({ok:v})}).catch(function(e){window.__r=JSON.stringify({err:String(e)})})}catch(e){window.__r=JSON.stringify({err:String(e)})};"go"');
@@ -21,29 +108,49 @@ async function ask(wv, expr, timeout) {
   }
   throw new Error('timed out');
 }
-async function loadPhotos(count) {
+// One time, inside the app: turn the password into the photo key and keep it in the phone's Keychain.
+async function fetchKey() {
   const wv = new WebView();
   await wv.loadURL(BASE + 'w.html?' + Date.now());
   let ready = '';
   for (let i = 0; i < 40 && ready !== 'function'; i++) { ready = await wv.evaluateJavaScript('String(typeof init)'); if (ready !== 'function') await sleep(250); }
   if (ready !== 'function') throw new Error('The helper page did not load (' + ready + ').');
-  let total;
-  try { total = await ask(wv, 'init(' + JSON.stringify(String(PW)) + ')', 60000); }
+  try { await ask(wv, 'init(' + JSON.stringify(String(PW)) + ')', 60000); }
   catch (e) { throw new Error('Could not unlock the photos: ' + e.message); }
-  if (!(total > 0)) throw new Error('No photos found.');
-  const idx = [];
-  let lastErr = '';
-  for (let i = 0; i < Math.min(count, total); i++) {
-    let r = null;
-    try { r = await ask(wv, 'card(' + i + ')', 30000); } catch (e) { lastErr = e.message; }
-    if (!r || !r.b64) continue;
-    const f = 'p' + idx.length + '.jpg';
-    fm.write(fm.joinPath(dir, f), Data.fromBase64String(r.b64));
-    idx.push({ f, caps: r.caps });
+  const k = await ask(wv, 'Promise.resolve(window.RAWB64)', 5000);
+  if (!k) throw new Error('No key came back.');
+  Keychain.set(KEYNAME, k);
+  return k;
+}
+const getKey = () => { try { return Keychain.contains(KEYNAME) ? fromB64(Keychain.get(KEYNAME)) : null; } catch (e) { return null; } };
+async function getBin(url) {
+  const r = new Request(url); r.timeoutInterval = 12;
+  const d = await r.load();
+  return fromB64(d.toBase64String());
+}
+// Picks a photo from the whole catalogue, fresh from the site, and returns {img, cap}.
+async function livePhoto(key) {
+  const listPath = fm.joinPath(dir, 'list.json'), lastPath = fm.joinPath(dir, 'last.jpg'), lastCap = fm.joinPath(dir, 'last.txt');
+  let list = null;
+  try {
+    const raw = gcmDecrypt(key, await getBin(BASE + 'd.bin?' + Math.floor(Date.now() / 36e5)));
+    list = JSON.parse(utf8(raw)).w; fm.writeString(listPath, JSON.stringify(list));
+  } catch (e) { try { list = JSON.parse(fm.readString(listPath)); } catch (e2) {} }
+  if (list && list.length) {
+    const slot = Math.floor(Date.now() / (15 * 60e3)), i = ((slot * 2654435761) >>> 0) % list.length, it = list[i];
+    try {
+      const jpg = gcmDecrypt(key, await getBin(BASE + '../100/enc/' + it[0] + '.bin'));
+      const data = Data.fromBase64String(toB64(jpg));
+      const img = Image.fromData(data);
+      if (img) {
+        const cs = it[1] || [], cap = cs.length ? cs[(kDayNum() + i) % cs.length] : '';
+        fm.write(lastPath, data); fm.writeString(lastCap, cap);
+        return { img, cap };
+      }
+    } catch (e) {}
   }
-  if (!idx.length) throw new Error('No photo could be loaded: ' + lastErr);
-  fm.writeString(idxPath, JSON.stringify(idx));
-  return idx.length;
+  if (fm.fileExists(lastPath)) return { img: fm.readImage(lastPath), cap: fm.fileExists(lastCap) ? fm.readString(lastCap) : '' };
+  return null;
 }
 async function missesToday() {
   try {
@@ -78,14 +185,20 @@ async function build() {
   w.url = BASE + (WHO === 'm' ? '?me=m' : '');
   w.setPadding(14, 16, 14, 16);
   w.backgroundColor = new Color('#0d0408');
-  const idx = readIdx();
   let cap = '';
-  if (idx.length) {
-    const i = Math.floor(Date.now() / (15 * 60e3)) % idx.length, it = idx[i];
-    const p = fm.joinPath(dir, it.f);
-    if (fm.fileExists(p)) w.backgroundImage = fm.readImage(p);
-    const cs = it.caps || [];
-    if (cs.length) cap = cs[(kDayNum() + i) % cs.length];
+  const key = getKey();
+  let live = null;
+  if (key) { try { live = await livePhoto(key); } catch (e) {} }
+  if (live) { w.backgroundImage = live.img; cap = live.cap; }
+  else {
+    const idx = readIdx();
+    if (idx.length) {
+      const i = Math.floor(Date.now() / (15 * 60e3)) % idx.length, it = idx[i];
+      const p = fm.joinPath(dir, it.f);
+      if (fm.fileExists(p)) w.backgroundImage = fm.readImage(p);
+      const cs = it.caps || [];
+      if (cs.length) cap = cs[(kDayNum() + i) % cs.length];
+    }
   }
   const top = w.addText('MOHAMMAD ♥ SUSHI');
   top.font = Font.boldSystemFont(small ? 9 : 11); top.textColor = PINK;
@@ -128,10 +241,10 @@ if (config.runsInWidget) {
 } else {
   let msg = '';
   try {
-    const n = await loadPhotos(36);
-    msg = n + ' photos loaded. Now add the large Scriptable widget to your Home Screen and choose this script.';
+    await fetchKey();
+    msg = 'All set. The widget now picks a fresh photo from the whole collection by itself, about every 15 minutes.';
   } catch (e) {
-    msg = readIdx().length ? 'Could not refresh the photos right now, keeping the old ones.' : String(e.message || e);
+    msg = getKey() ? 'Already set up. The widget keeps picking fresh photos by itself.' : String(e.message || e);
   }
   const a = new Alert(); a.title = 'Us widget 🩷 ' + VER; a.message = msg; a.addAction('Preview');
   await a.presentAlert();
