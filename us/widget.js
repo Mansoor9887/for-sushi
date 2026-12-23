@@ -8,7 +8,7 @@ if (!fm.fileExists(dir)) fm.createDirectory(dir);
 const idxPath = fm.joinPath(dir, 'index.json');
 const readIdx = () => { try { return JSON.parse(fm.readString(idxPath)) || []; } catch (e) { return []; } };
 
-const VER = 'v4';
+const VER = 'v5';
 const KEYNAME = 'us-widget-key';
 const sleep = ms => new Promise(r => Timer.schedule(ms, false, r));
 // AES-256-GCM decrypt without the tag check (CTR part only). Input: bytes = iv(12) + ciphertext + tag(16).
@@ -152,22 +152,29 @@ async function livePhoto(key) {
   if (fm.fileExists(lastPath)) return { img: fm.readImage(lastPath), cap: fm.fileExists(lastCap) ? fm.readString(lastCap) : '' };
   return null;
 }
+// Counts today's miss-you taps of both. ntfy keeps 12 hours, so taps already seen are remembered on the phone for the rest of the day.
 async function missesToday() {
+  const k = new Date(Date.now() + 5 * 36e5);
+  const start = (Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) - 5 * 36e5) / 1000;
+  const tp = fm.joinPath(dir, 'miss.json');
+  let st = { d: start, ids: {} }, live = false;
+  try { const o = JSON.parse(fm.readString(tp)); if (o.d === start) st = o; } catch (e) {}
   try {
     const r = new Request('https://ntfy.sh/' + TOPIC + '/json?poll=1&since=12h');
     r.timeoutInterval = 8;
     const txt = await r.loadString();
-    const k = new Date(Date.now() + 5 * 36e5);
-    const start = (Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) - 5 * 36e5) / 1000;
-    let n = 0, last = 0;
     for (const line of txt.split('\n')) {
       if (!line.trim()) continue;
       let m; try { m = JSON.parse(line); } catch (e) { continue; }
       const t = m.tags || [];
-      if (t[0] === 'miss' && t[1] === OT && m.time >= start) { n++; if (m.time > last) last = m.time; }
+      if (m.event === 'message' && t[0] === 'miss' && (t[1] === 'm' || t[1] === 's') && m.time >= start) st.ids[m.id] = [t[1], m.time];
     }
-    return { n, last };
-  } catch (e) { return null; }
+    live = true;
+    try { fm.writeString(tp, JSON.stringify(st)); } catch (e) {}
+  } catch (e) {}
+  const out = { n: 0, last: 0, mine: 0, live };
+  for (const id in st.ids) { const v = st.ids[id]; if (v[0] === OT) { out.n++; if (v[1] > out.last) out.last = v[1]; } else out.mine++; }
+  return out;
 }
 const kDayNum = () => Math.floor((Date.now() + 5 * 36e5) / 864e5);
 function daysLeft() {
@@ -226,14 +233,15 @@ async function build() {
     w.addSpacer(big ? 8 : 5);
     const ms = await missesToday();
     const he = OT === 'm' ? 'He' : 'She', hus = OT === 'm' ? 'Your husband' : 'Your wife';
-    let s = hus + ' is thinking of you 🩷';
-    if (ms && ms.n > 0) s = he + ' missed you ' + ms.n + (ms.n === 1 ? ' time' : ' times') + ' today 🩷 last ' + ago(ms.last);
+    let s = he + ' missed you ' + ms.n + '× today';
+    if (ms.n > 0) s += ' (' + ago(ms.last) + ')';
+    s += ' · you ' + ms.mine + '× 🩷';
     const pill = w.addStack();
     pill.backgroundColor = new Color('#ff3d81', 0.92); pill.cornerRadius = 12; pill.setPadding(6, 10, 6, 10);
     const l3 = pill.addText(s);
     l3.font = Font.boldSystemFont(big ? 14 : 12); l3.textColor = Color.white(); l3.lineLimit = 1; l3.minimumScaleFactor = 0.7;
   }
-  w.refreshAfterDate = new Date(Date.now() + 15 * 60e3);
+  w.refreshAfterDate = new Date(Date.now() + 5 * 60e3);
   return w;
 }
 if (config.runsInWidget) {
