@@ -637,7 +637,7 @@ function yaad(){
   let bag=(S.bag||[]).filter(x=>all.includes(x));
   if(!bag.length){bag=all.slice();for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}
   const [c,k]=bag.pop().split(".").map(Number),m=CHS[c][k];S.bag=bag;store.set(S);
-  V.innerHTML=`<div class="navrow"><button class="ghost" id="bk">← Chapters</button><span class="eyebrow">Chapter ${c} · ${esc(CHAPTERS[c-1].t)}</span></div>
+  V.innerHTML=`<div class="navrow"><button class="ghost" id="bk">← Chapters</button><span class="eyebrow">Chapter ${c}</span></div>
    <div class="ydl fade">${YL[yl++%YL.length]}</div>${cardHTML(m)}
    <div class="navrow"><span></span><button class="btn" id="nx">Ek aur 😘</button></div>`;
   $("#bk").onclick=()=>go(cover);$("#nx").onclick=()=>go(yaad);cardLive(m);
