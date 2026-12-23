@@ -2,17 +2,17 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>The Last Gulab Jamun</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<meta name="theme-color" content="#0d0408">
 <style>
-:root{--ink:#1b1020;--plum:#2a1533;--plum2:#3b1e47;--gold:#ffc94d;--coral:#ff6b5b;--mint:#5fe3c0;--cream:#fff4e3;--pink:#ff8fb1;--disp:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;--ui:"Bricolage Grotesque",system-ui,sans-serif}
+:root{--ink:#fbe9ee;--plum:#1b0911;--plum2:#2b0d19;--gold:#ff3d81;--coral:#d4145a;--mint:#e8c27a;--cream:#fbe9ee;--soft:#d9aebb;--pink:#ff7aa8;--disp:Georgia,"Times New Roman",serif;--ui:-apple-system,"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#120a16;color:var(--cream);font-family:var(--ui);overflow:hidden;-webkit-user-select:none;user-select:none}
+html,body{height:100%;background:#0d0408;color:var(--cream);font-family:var(--ui);overflow:hidden;-webkit-user-select:none;user-select:none}
 #app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #stage{position:relative;width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*16/9));overflow:hidden;background:var(--plum)}
 @media(min-width:600px){#stage{border-radius:20px;height:min(94dvh,calc(100vw*16/9));width:calc(min(94dvh,calc(100vw*16/9))*9/16)}}
 .screen{position:absolute;inset:0;display:none;flex-direction:column}.screen.on{display:flex}
 h1,h2,.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-height:.95}
-.hud{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:30;background:linear-gradient(#120a16e6,#120a1600)}
+.hud{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:30;background:linear-gradient(#0d0408e6,#0d040800)}
 .hud .case{font:800 13px var(--disp);color:var(--gold);letter-spacing:.06em}
 .hud .timer{font:800 22px var(--disp);font-variant-numeric:tabular-nums;background:#0008;padding:2px 12px;border-radius:999px;border:2px solid var(--gold)}
 .hud .timer.low{color:var(--coral);border-color:var(--coral);animation:pulse 1s infinite}
@@ -45,7 +45,7 @@ h1,h2,.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-h
 .hot.found{opacity:.55}
 .hot .spark{opacity:0}.hints .hot:not(.found) .spark{opacity:1;animation:sp 1.2s infinite}
 @keyframes sp{50%{opacity:.2}}
-.tray{position:absolute;left:0;right:0;bottom:0;padding:10px 12px 14px;background:linear-gradient(#120a1600,#120a16f2 35%);z-index:20}
+.tray{position:absolute;left:0;right:0;bottom:0;padding:10px 12px 14px;background:linear-gradient(#0d040800,#0d0408f2 35%);z-index:20}
 .tray .lbl{display:flex;justify-content:space-between;font-size:12px;opacity:.9;margin-bottom:6px}
 .tray .slots{display:flex;gap:6px}
 .slot{flex:1;aspect-ratio:1;border-radius:12px;background:#ffffff14;border:2px dashed #ffffff30;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
@@ -114,8 +114,40 @@ h1,h2,.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-h
 #end p{font-size:15px;line-height:1.45;max-width:32ch}
 #end svg{width:170px;height:190px}
 #fx{position:absolute;inset:0;z-index:60;pointer-events:none}
-.wait{position:absolute;inset:0;z-index:70;background:#120a16e8;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:30px}
+.wait{position:absolute;inset:0;z-index:70;background:#0d0408e8;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:30px}
 .wait.on{display:flex}.wait b{font:800 24px var(--disp);color:var(--gold)}
+
+/* ===== black wine + hot pink, to match the Us app ===== */
+h1,h2{font-style:italic;letter-spacing:0;line-height:1.02}
+.big{color:#fff;border-radius:16px;font-size:18px;background:linear-gradient(135deg,#ff3d81,#d4145a);box-shadow:0 10px 26px -8px rgba(255,61,129,.8)}
+.big:active{transform:scale(.97);box-shadow:0 4px 12px -4px rgba(255,61,129,.8)}
+.big.coral{background:linear-gradient(135deg,#e01e4f,#8f0b2f);box-shadow:0 10px 26px -8px rgba(224,30,79,.8)}
+.big.mint,.big.ghost{background:rgba(13,4,8,.6);color:#fbe9ee;box-shadow:inset 0 0 0 1.5px rgba(255,61,129,.6)}
+#lobby,#act3,#end{background:radial-gradient(ellipse 120% 60% at 50% 0,#6b0f31 0,transparent 65%),#0d0408}
+#lobby h1{text-shadow:0 0 28px rgba(255,61,129,.6)}#intro{background:radial-gradient(ellipse at 50% 30%,#4a0d24,#0d0408 70%)}
+#act2{background:#0d0408}
+.hud{padding:0 10px;gap:8px}.hud .case{font-size:13px;letter-spacing:0;white-space:nowrap;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hud .case.file{cursor:pointer;color:#fff;overflow:visible}.hud .case.file b{display:inline-block;background:rgba(255,61,129,.25);border:1px solid var(--gold);border-radius:999px;padding:6px 10px}
+.hud .timer{font-size:20px}.hud .side{flex:1 1 0;display:flex;justify-content:flex-end;min-width:0}.pill{white-space:nowrap}
+.dot.on{background:#ff3d81;box-shadow:0 0 8px #ff3d81}
+.cast div{background:rgba(27,9,17,.72);border:1px solid rgba(255,61,129,.3)}
+.slot{border-color:rgba(255,61,129,.45);background:rgba(27,9,17,.7)}.slot.f{background:#3d0d20;box-shadow:0 0 0 1.5px #ff3d81,0 0 14px rgba(255,61,129,.5)}
+.card,.suspect .say{background:#1b0911;color:#fbe9ee;border:1px solid var(--gold);box-shadow:0 0 40px rgba(255,61,129,.45)}
+.card h3{font-style:italic;color:var(--gold)}.card p b{color:#ff9cbd}.card .tell{background:rgba(255,61,129,.16);color:#ffd3e0}
+.card .x{background:linear-gradient(135deg,#ff3d81,#d4145a);color:#fff}
+.card .li{display:block;text-align:left;font-size:14px;padding:7px 0;border-bottom:1px solid rgba(255,61,129,.2)}
+.suspect .say{font-weight:600;font-style:italic}.suspect .say:before{border-bottom-color:var(--gold)}
+.toast{background:rgba(27,9,17,.96);border:1px solid var(--gold);color:#fff;font:600 14px var(--ui);white-space:normal;width:max-content;text-align:center;border-radius:18px;box-shadow:0 0 30px rgba(255,61,129,.5)}
+#act2~.toast.on{top:64px}
+.cctv{background:#12060c;border-color:#4a1629}.cctv .ts{color:#ff9cbd;text-shadow:0 0 6px #ff3d81}
+.cctv .line{position:absolute;left:12px;right:12px;bottom:30px;font:600 13px/1.3 monospace;color:#ffd3e0;text-align:center;text-shadow:0 1px 4px #000,0 0 6px #000}
+.story{border:1px solid rgba(255,61,129,.4)}.objfx b{font-style:italic;-webkit-text-stroke:0;color:#fff;text-shadow:0 0 12px #ff3d81,0 0 34px #ff3d81;font-size:50px}
+.opt{background:rgba(27,9,17,.72);border-color:rgba(255,61,129,.25)}.opt.me{border-color:var(--gold);background:rgba(255,61,129,.18)}.opt .her,.opt .him{color:#1b0911}
+#end svg{width:130px;height:146px;flex:none}#end h1{font-size:36px}#end p{font-size:14px}#end{gap:9px}#end .rank{font-size:18px}
+#love{font:italic 600 17px/1.4 var(--disp);color:#fff;background:rgba(27,9,17,.72);border:1px solid rgba(255,61,129,.5);border-radius:20px;padding:12px 14px;box-shadow:0 0 34px -6px rgba(255,61,129,.6)}
+.card{max-height:78%;overflow:auto}#act2~.card{top:12%}
+#end{overflow:auto;justify-content:flex-start}#end>:first-child{margin-top:auto}#end>:last-child{margin-bottom:auto;flex:none}
+@media(max-height:680px){#end svg{width:80px;height:90px}#end{padding:12px 18px;gap:7px}#end h1{font-size:30px}#love{font-size:15px;padding:9px 10px}#end .big{padding:12px 18px}}
 </style></head>
 <body><div id="app"><div id="stage">
 
@@ -125,7 +157,7 @@ h1,h2,.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-h
   <h1>The Last<br>Gulab Jamun</h1>
   <p class="sub">A murder mystery for two detectives, on two phones. You'll each see different clues. Talk to each other.</p>
   <p class="sub" style="opacity:.7;font-size:13px">Who's holding this phone?</p>
-  <div class="row"><button class="big" style="background:var(--pink);box-shadow:0 5px 0 #b6587a" id="pickHer">I'm Sushi</button><button class="big mint" id="pickHim">I'm Mohammad</button></div>
+  <div class="row"><button class="big" id="pickHer">I'm Sushi</button><button class="big mint" id="pickHim">I'm Mohammad</button></div>
 </section>
 
 <!-- INTRO COMIC -->
@@ -155,7 +187,7 @@ h1,h2,.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-h
   <div class="q">WHO DID IT?</div><div class="opts" id="oWho"></div>
   <div class="q">HOW?</div><div class="opts o3" id="oHow"></div>
   <div class="q">WHY?</div><div class="opts o3" id="oWhy"></div>
-  <div class="agree" id="agree">Pick together. Pink dot = Sushi, green dot = Mohammad.</div>
+  <div class="agree" id="agree">Pick together. Pink dot = Sushi, gold dot = Mohammad.</div>
   <button class="big coral" id="accuse" style="opacity:.4">ACCUSE!</button>
 </section>
 
@@ -165,10 +197,11 @@ h1,h2,.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-h
   <h1>Case closed.</h1>
   <div class="rank" id="rank"></div>
   <p id="endTxt"></p>
+  <div id="love"></div>
   <button class="big" id="again">Play again</button>
 </section>
 
-<div class="hud" id="hud" style="display:none"><span class="case" id="hudCase">THE LAST GULAB JAMUN</span><span class="timer" id="timer">20:00</span><span class="pill"><span class="dot" id="net"></span><span id="hudWho"></span></span></div>
+<div class="hud" id="hud" style="display:none"><span class="case" id="hudCase">The Last Gulab Jamun</span><span class="timer" id="timer">20:00</span><span class="side"><span class="pill"><span class="dot" id="net"></span><span id="hudWho"></span></span></span></div>
 <div class="card" id="card"><div class="ic" id="cIc"></div><h3 id="cH"></h3><p id="cP"></p><div class="tell" id="cTell"></div><button class="x" id="cX">Got it</button></div>
 <div class="toast" id="toast"></div>
 <div id="dark"></div>
@@ -235,34 +268,33 @@ const face=(k,ex={})=>`<svg viewBox="20 0 160 250">${chibi(Object.assign({},PEOP
 /* scenes: 360x640 viewBox */
 const SC={
 dining:`<svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
- <rect width="360" height="640" fill="#4a2340"/><rect y="0" width="360" height="330" fill="#5a2a4c"/>
- <g opacity=".25" fill="#ffc94d">${Array.from({length:8},(_,i)=>`<path d="M${i*48} 0 l24 40 l24 -40 v330 l-24 -40 l-24 40Z"/>`).join('')}</g>
- <rect y="320" width="360" height="320" fill="#3a1a2e"/><path d="M0 330 H360" stroke="#c9a36a" stroke-width="6"/>
- <rect x="236" y="90" width="96" height="150" rx="48" fill="#1b2a44"/><rect x="242" y="96" width="84" height="138" rx="42" fill="#24365a"/><circle cx="296" cy="128" r="12" fill="#ffe9b8" opacity=".8"/><path d="M284 96 V234 M242 170 H326" stroke="#c9a36a" stroke-width="4"/>
+ <rect width="360" height="640" fill="#1d0810"/><rect y="0" width="360" height="330" fill="#3d0d20"/>
+ <g opacity=".07" fill="#ff7aa8">${Array.from({length:8},(_,i)=>`<path d="M${i*48} 0 l24 40 l24 -40 v330 l-24 -40 l-24 40Z"/>`).join('')}</g>
+ <rect y="320" width="360" height="320" fill="#1a070e"/><path d="M0 330 H360" stroke="#c9a36a" stroke-width="6"/>
+ <rect x="236" y="90" width="96" height="150" rx="48" fill="#12060c"/><rect x="242" y="96" width="84" height="138" rx="42" fill="#2a0b18"/><circle cx="296" cy="128" r="12" fill="#ffe9b8" opacity=".8"/><path d="M284 96 V234 M242 170 H326" stroke="#c9a36a" stroke-width="4"/>
  <g stroke="#c9a36a" stroke-width="3"><path d="M180 0 V60"/></g><path d="M130 60 Q180 100 230 60 Z" fill="#ffc94d"/><g fill="#fff6c9">${[140,160,180,200,220].map(x=>`<circle cx="${x}" cy="78" r="5"/>`).join('')}</g><circle cx="180" cy="70" r="70" fill="#ffc94d" opacity=".08"/>
- <g class="hot" data-c="clock"><circle cx="76" cy="130" r="34" fill="#f3e4c8" stroke="#8a5a2a" stroke-width="7"/><path d="M76 130 V106 M76 130 L94 130" stroke="#1b1020" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="130" r="4" fill="#1b1020"/><text x="76" y="182" text-anchor="middle" font-size="11" fill="#ffc94d" font-family="Baloo 2" font-weight="800">STOPPED</text><circle class="spark" cx="104" cy="104" r="8" fill="#fff"/></g>
- <path d="M10 360 H350 L330 470 H30Z" fill="#7a3a22"/><path d="M10 360 H350 L346 378 H14Z" fill="#fff4e3"/>
- <rect x="40" y="470" width="14" height="70" fill="#5a2a18"/><rect x="306" y="470" width="14" height="70" fill="#5a2a18"/>
+ <g class="hot" data-c="clock"><circle cx="76" cy="130" r="34" fill="#f3e4c8" stroke="#8a5a2a" stroke-width="7"/><path d="M76 130 L61 128 M76 130 H100" stroke="#1b1020" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="130" r="4" fill="#1b1020"/><text x="76" y="182" text-anchor="middle" font-size="11" fill="#ffc94d" font-family="Georgia" font-weight="800">9:15</text><circle class="spark" cx="104" cy="104" r="8" fill="#fff"/></g>
+ <path d="M10 360 H350 L330 470 H30Z" fill="#5a1626"/><path d="M10 360 H350 L346 378 H14Z" fill="#fff4e3"/>
+ <rect x="40" y="470" width="14" height="70" fill="#3a0d18"/><rect x="306" y="470" width="14" height="70" fill="#3a0d18"/>
  <g class="hot" data-c="plate"><ellipse cx="180" cy="392" rx="46" ry="14" fill="#fff"/><ellipse cx="180" cy="390" rx="34" ry="9" fill="#eef"/><circle cx="170" cy="384" r="12" fill="#8a3a1e"/><path d="M158 380 Q170 370 182 380" fill="#e8ecf2"/><circle cx="194" cy="386" r="10" fill="#8a3a1e" opacity=".7"/><circle class="spark" cx="214" cy="372" r="8" fill="#fff"/></g>
  <g class="hot" data-c="napkin"><path d="M72 382 l40 -6 l8 20 l-44 8Z" fill="#fff"/><path d="M86 386 q6 -6 12 0 q-6 6 -12 0" fill="#c0265a"/><circle class="spark" cx="122" cy="376" r="8" fill="#fff"/></g>
  <g class="hot" data-c="glass"><path d="M262 352 h22 l-3 34 h-16Z" fill="#cfe8ff" opacity=".7"/><rect x="266" y="366" width="14" height="18" fill="#ff8fb1" opacity=".7"/><circle class="spark" cx="292" cy="350" r="7" fill="#fff"/></g>
- <g class="hot" data-c="ring"><path d="M318 230 V460 M318 460 l-20 60 M318 460 l20 60 M318 460 v60" stroke="#222" stroke-width="5"/><circle cx="318" cy="220" r="26" fill="none" stroke="#fff" stroke-width="9"/><circle cx="318" cy="220" r="26" fill="none" stroke="#ffe" stroke-width="3" opacity=".6"/><rect x="308" y="212" width="20" height="16" rx="3" fill="#333"/><circle class="spark" cx="346" cy="196" r="8" fill="#fff"/></g>
- <g class="hot" data-c="bag" transform="translate(44 -64)"><rect x="56" y="540" width="80" height="54" rx="10" fill="#3a2418"/><path d="M76 540 Q96 518 116 540" stroke="#3a2418" stroke-width="7" fill="none"/><rect x="64" y="548" width="64" height="10" fill="#2a180f"/><path d="M90 560 h12 v-6 h6 v6 h12 v6 h-12 v6 h-6 v-6 h-12Z" fill="#c43"/><circle class="spark" cx="140" cy="536" r="8" fill="#fff"/></g>
- <g class="hot" data-c="seth_d"><ellipse cx="180" cy="610" rx="70" ry="14" fill="#0004"/><path d="M220 590 q20 -10 40 4" stroke="#1f3a4d" stroke-width="16" stroke-linecap="round" fill="none"/><text x="180" y="604" text-anchor="middle" font-size="12" fill="#fff" opacity=".7" font-family="Baloo 2" font-weight="700">(the body has been moved)</text></g>
- <g class="hot" data-c="joke_d"><path d="M250 540 q10 -40 40 -30 q20 -40 50 -10 v90 h-90Z" fill="#2f6b3f"/><path d="M262 600 h66 l-8 30 h-50Z" fill="#a4553a"/><circle class="spark" cx="292" cy="516" r="7" fill="#fff"/></g>
+ <g class="hot" data-c="ring"><path d="M318 230 V460 M318 460 l-20 60 M318 460 l20 60 M318 460 v60" stroke="#3a1a24" stroke-width="5"/><circle cx="318" cy="220" r="26" fill="none" stroke="#fff" stroke-width="9"/><circle cx="318" cy="220" r="26" fill="none" stroke="#ffe" stroke-width="3" opacity=".6"/><rect x="308" y="212" width="20" height="16" rx="3" fill="#333"/><circle class="spark" cx="346" cy="196" r="8" fill="#fff"/></g>
+ <g class="hot" data-c="bag" transform="translate(44 -64)"><rect x="56" y="540" width="80" height="54" rx="10" fill="#5b2a30"/><path d="M76 540 Q96 518 116 540" stroke="#5b2a30" stroke-width="7" fill="none"/><rect x="64" y="548" width="64" height="10" fill="#34141a"/><path d="M90 560 h12 v-6 h6 v6 h12 v6 h-12 v6 h-6 v-6 h-12Z" fill="#c43"/><circle class="spark" cx="140" cy="536" r="8" fill="#fff"/></g>
+ <g class="hot" data-c="joke_d"><path d="M250 540 q10 -40 40 -30 q20 -40 50 -10 v90 h-90Z" fill="#4a0f22"/><path d="M262 600 h66 l-8 30 h-50Z" fill="#7a1f36"/><circle class="spark" cx="292" cy="516" r="7" fill="#fff"/></g>
 </svg>`,
 kitchen:`<svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
- <rect width="360" height="640" fill="#2d3f3a"/><g fill="#355048">${Array.from({length:60},(_,i)=>`<rect x="${(i%10)*36+(Math.floor(i/10)%2?18:0)}" y="${Math.floor(i/10)*30}" width="34" height="28" rx="3"/>`).join('')}</g>
- <rect y="330" width="360" height="310" fill="#5a3a2a"/><g fill="#6a4632">${Array.from({length:12},(_,i)=>`<rect x="${(i%6)*60}" y="${340+Math.floor(i/6)*150}" width="58" height="140" rx="4"/>`).join('')}</g>
- <rect x="0" y="300" width="360" height="40" fill="#c9b79a"/><rect x="0" y="296" width="360" height="8" fill="#e8dcc4"/>
- <g class="hot" data-c="door"><rect x="262" y="70" width="86" height="230" rx="6" fill="#3a2418"/><rect x="272" y="84" width="66" height="80" fill="#9fc8e8" opacity=".5"/><circle cx="276" cy="200" r="6" fill="#ffc94d"/><rect x="300" y="40" width="26" height="16" rx="3" fill="#ddd"/><circle cx="306" cy="48" r="4" fill="#f33"/><circle class="spark" cx="330" cy="36" r="8" fill="#fff"/></g>
- <g><rect x="18" y="210" width="96" height="90" fill="#222"/><g fill="#ff7a2a">${[36,66,96].map(x=>`<ellipse cx="${x}" cy="210" rx="12" ry="4"/>`).join('')}</g><path d="M26 170 h44 v40 h-44Z M80 180 h30 v30 h-30Z" fill="#9aa"/><path d="M40 160 q6 -16 0 -30 M54 160 q6 -16 0 -30 M92 170 q6 -14 0 -26" stroke="#fff" opacity=".4" stroke-width="3" fill="none"/></g>
+ <rect width="360" height="640" fill="#1d0810"/><g fill="#35101d">${Array.from({length:60},(_,i)=>`<rect x="${(i%10)*36+(Math.floor(i/10)%2?18:0)}" y="${Math.floor(i/10)*30}" width="34" height="28" rx="3"/>`).join('')}</g>
+ <rect y="330" width="360" height="310" fill="#2a0c15"/><g fill="#3a1220">${Array.from({length:12},(_,i)=>`<rect x="${(i%6)*60}" y="${340+Math.floor(i/6)*150}" width="58" height="140" rx="4"/>`).join('')}</g>
+ <rect x="0" y="300" width="360" height="40" fill="#6b1c31"/><rect x="0" y="296" width="360" height="8" fill="#e8c27a"/>
+ <g class="hot" data-c="door"><rect x="262" y="70" width="86" height="230" rx="6" fill="#5b2a30"/><rect x="272" y="84" width="66" height="80" fill="#ff7aa8" opacity=".5"/><circle cx="276" cy="200" r="6" fill="#ffc94d"/><rect x="300" y="40" width="26" height="16" rx="3" fill="#ddd"/><circle cx="306" cy="48" r="4" fill="#f33"/><circle class="spark" cx="330" cy="36" r="8" fill="#fff"/></g>
+ <g><rect x="18" y="210" width="96" height="90" fill="#3a1a24"/><g fill="#ff7a2a">${[36,66,96].map(x=>`<ellipse cx="${x}" cy="210" rx="12" ry="4"/>`).join('')}</g><path d="M26 170 h44 v40 h-44Z M80 180 h30 v30 h-30Z" fill="#9aa"/><path d="M40 160 q6 -16 0 -30 M54 160 q6 -16 0 -30 M92 170 q6 -14 0 -26" stroke="#fff" opacity=".4" stroke-width="3" fill="none"/></g>
  <g class="hot" data-c="tray"><rect x="132" y="268" width="110" height="30" rx="6" fill="#c9a36a"/>${[148,170,192,214].map(x=>`<circle cx="${x}" cy="268" r="10" fill="#8a3a1e"/>`).join('')}<rect x="150" y="226" width="56" height="34" rx="3" fill="#fff4e3" transform="rotate(-6 178 243)"/><path d="M158 238 h40 M158 246 h30" stroke="#999" stroke-width="2" transform="rotate(-6 178 243)"/><circle class="spark" cx="246" cy="250" r="8" fill="#fff"/></g>
  <g class="hot" data-c="bin"><path d="M40 470 h70 l-8 100 h-54Z" fill="#555"/><rect x="34" y="460" width="82" height="14" rx="4" fill="#666"/><path d="M58 452 l14 -10 l10 12Z" fill="#e8ecf2"/><path d="M84 452 q6 -14 16 -4" fill="#fff" stroke="#bbb"/><circle class="spark" cx="112" cy="446" r="8" fill="#fff"/></g>
- <g class="hot" data-c="phone"><rect x="262" y="280" width="34" height="20" rx="4" fill="#111" transform="rotate(-8 279 290)"/><rect x="265" y="283" width="28" height="13" fill="#5fe3c0" opacity=".7" transform="rotate(-8 279 290)"/><circle class="spark" cx="300" cy="272" r="7" fill="#fff"/></g>
+ <g class="hot" data-c="phone"><rect x="262" y="280" width="34" height="20" rx="4" fill="#111" transform="rotate(-8 279 290)"/><rect x="265" y="283" width="28" height="13" fill="#ff7aa8" opacity=".7" transform="rotate(-8 279 290)"/><circle class="spark" cx="300" cy="272" r="7" fill="#fff"/></g>
  <g class="hot" data-c="envelope" transform="translate(88 -130)"><path d="M180 584 l60 -8 l6 38 l-60 8Z" fill="#fff4e3"/><path d="M180 584 l34 22 l26 -30" stroke="#c9a36a" stroke-width="3" fill="none"/><rect x="200" y="598" width="16" height="10" fill="#c43" transform="rotate(-8 208 603)"/><circle class="spark" cx="250" cy="574" r="8" fill="#fff"/></g>
- <g class="hot" data-c="joke_k"><rect x="150" y="430" width="40" height="50" rx="4" fill="#ffc94d"/><rect x="194" y="436" width="40" height="44" rx="4" fill="#ffc94d"/><text x="170" y="460" text-anchor="middle" font-size="11" font-weight="800" fill="#7a3a22" font-family="Baloo 2">GHEE</text><text x="214" y="462" text-anchor="middle" font-size="11" font-weight="800" fill="#7a3a22" font-family="Baloo 2">GHEE</text><circle class="spark" cx="238" cy="428" r="7" fill="#fff"/></g>
- <g fill="#9aa"><rect x="140" y="120" width="100" height="10" rx="3"/></g><g>${[150,176,202,226].map((x,i)=>`<circle cx="${x}" cy="${110-i%2*4}" r="11" fill="${['#ff6b5b','#ffc94d','#5fe3c0','#ff8fb1'][i]}"/>`).join('')}</g>
+ <g class="hot" data-c="joke_k"><rect x="150" y="430" width="40" height="50" rx="4" fill="#ffc94d"/><rect x="194" y="436" width="40" height="44" rx="4" fill="#ffc94d"/><text x="170" y="460" text-anchor="middle" font-size="11" font-weight="800" fill="#5a1626" font-family="Georgia">GHEE</text><text x="214" y="462" text-anchor="middle" font-size="11" font-weight="800" fill="#5a1626" font-family="Georgia">GHEE</text><circle class="spark" cx="238" cy="428" r="7" fill="#fff"/></g>
+ <g fill="#9aa"><rect x="140" y="120" width="100" height="10" rx="3"/></g><g>${[150,176,202,226].map((x,i)=>`<circle cx="${x}" cy="${110-i%2*4}" r="11" fill="${['#d4145a','#ffc94d','#ff7aa8','#ff8fb1'][i]}"/>`).join('')}</g>
 </svg>`};
 
 const CLUES={
@@ -279,7 +311,7 @@ const CLUES={
   envelope:{ic:'✉️',t:'Lawyer’s letter',p:'“New will signed at <b>midnight</b>. All <b>loans to Dr. Shamsi</b> to be called in, in full.”',tell:'Someone needed Seth gone before midnight.'},
   door:{ic:'📹',t:'Back-door camera',p:'There’s a <b>CCTV camera</b> on the hallway. The footage is on its way to you.',tell:'You’ll need it for the alibis.'}}
 };
-const JOKES={her:{seth_d:'The body’s gone to the hospital. The smell of rose perfume has not.',joke_d:'A very innocent plant. It saw everything. It’s saying nothing.'},him:{joke_k:'Fourteen tins of ghee. Chef Pappu was fired for “wasting ghee”. Fair, honestly.'}};
+const JOKES={her:{joke_d:'A very innocent plant. It saw everything. It’s saying nothing.'},him:{joke_k:'Fourteen tins of ghee. Chef Pappu was fired for “wasting ghee”. Fair, honestly.'}};
 const KEYS={her:Object.keys(CLUES.her),him:Object.keys(CLUES.him)};
 
 /* act 2 */
@@ -299,19 +331,27 @@ let S={phase:'lobby',roles:{},intro:{},found:{her:[],him:[]},pen:0,t0:0,a2:{i:0,
 const ROOM='lastgulab-sm-2309';const SOLO=location.search.includes('solo');
 function send(o){o.from=me;try{if(bc)bc.postMessage(o);else if(conn&&conn.open)conn.send(o)}catch(e){}}
 function act(a){a.t='act';if(SOLO){if(['role','introDone','obj','bel','accuse','pick'].includes(a.a)){hostAct(Object.assign({},a),'her');hostAct(Object.assign({},a),'him')}else hostAct(a,me);return}if(isHost)hostAct(a,me);else send(a)}
-function push(){S.seq++;if(isHost){S.now=Date.now();if(!SOLO)send({t:'state',S});render()}}
+const SAVE='gulab-save';
+function keep(){if(SOLO)return;try{if(/^act/.test(S.phase))localStorage.setItem(SAVE,JSON.stringify({at:Date.now(),S}));else if(S.phase!=='lobby')localStorage.removeItem(SAVE)}catch(e){}}
+function saved(){try{const v=JSON.parse(localStorage.getItem(SAVE));return v&&Date.now()-v.at<6e5?v.S:null}catch(e){return null}}
+function resume(){const o=S.phase==='lobby'&&saved();if(!o)return;S=o;S.t0=Date.now()-(o.now-o.t0);S.chaos=null;S.a2=Object.assign({},S.a2,{obj:{},bel:{},done:false,msg:''});S.picks.lock={};
+ if(S.phase==='act1'&&KEYS.her.every(k=>S.found.her.includes(k))&&KEYS.him.every(k=>S.found.him.includes(k)))S.phase='act2';
+ toast('Picked up where you two left off 🖤')}
+function push(){S.seq++;if(isHost){S.now=Date.now();keep();if(!SOLO)send({t:'state',S});render()}}
 function onMsg(o){if(!o)return;online=true;$('net').classList.add('on');
- if(o.t==='state'&&!isHost){S=o.S;S.skew=Date.now()-o.S.now;render()}
+ if(o.t==='state'&&!isHost){S=o.S;S.skew=Date.now()-o.S.now;keep();render()}
  if(o.t==='act'&&isHost)hostAct(o,o.from);
  if(o.t==='hello'&&isHost){if(o.from)S.roles[o.from]=1;push()}}
 function hello(){send({t:'hello'})}
-function net(){
- if(location.search.includes('bc')){bc=new BroadcastChannel(ROOM);bc.onmessage=e=>onMsg(e.data);isHost=me==='her';online=true;hello();setInterval(hello,1500);return}
- if(!window.Peer){setTimeout(net,2000);return}
+function renet(ms){clearTimeout(renet.t);renet.t=setTimeout(net,ms)}
+function net(){clearTimeout(renet.t);
+ if(location.search.includes('bc')){bc=new BroadcastChannel(ROOM);bc.onmessage=e=>onMsg(e.data);isHost=me==='her';if(isHost)resume();online=true;hello();setInterval(hello,1500);return}
+ if(!window.Peer){renet(2000);return}
  peer=new Peer(ROOM+'-host');
- peer.on('open',()=>{isHost=true;render()});
+ peer.on('open',()=>{isHost=true;resume();render()});
  peer.on('connection',c=>{conn=c;c.on('open',()=>{online=true;$('net').classList.add('on');push()});c.on('data',onMsg);c.on('close',()=>{online=false;$('net').classList.remove('on')})});
- peer.on('error',e=>{if(e.type==='unavailable-id'){isHost=false;try{peer.destroy()}catch(_){}peer=new Peer();peer.on('open',()=>{conn=peer.connect(ROOM+'-host',{reliable:true});conn.on('open',()=>{online=true;$('net').classList.add('on');hello();setInterval(hello,4000)});conn.on('data',onMsg);conn.on('close',()=>{online=false;$('net').classList.remove('on');setTimeout(()=>location.reload(),1500)})});peer.on('error',()=>setTimeout(net,3000))}});
+ peer.on('error',e=>{if(e.type==='unavailable-id'){isHost=false;try{peer.destroy()}catch(_){}peer=new Peer();peer.on('open',()=>{conn=peer.connect(ROOM+'-host',{reliable:true});const mine=conn;setTimeout(()=>{if(conn===mine&&!mine.open&&!online){try{peer.destroy()}catch(_){}renet(0)}},9000);conn.on('open',()=>{online=true;$('net').classList.add('on');hello();setInterval(hello,4000)});conn.on('data',onMsg);conn.on('close',()=>{online=false;$('net').classList.remove('on');setTimeout(()=>location.reload(),1500)})});peer.on('error',()=>{if(!online){try{peer.destroy()}catch(_){}renet(3000)}})}else if(!isHost){try{peer.destroy()}catch(_){}renet(3000)}});
+ const first=peer;first.on('disconnected',()=>{if(isHost)setTimeout(()=>{try{if(!first.destroyed)first.reconnect()}catch(_){}},1500)});
 }
 const other=r=>r==='her'?'him':'her';
 const remaining=()=>{if(!S.t0)return 1200;const now=isHost?Date.now():Date.now()-(S.skew||0);const end=S.endT||now;return Math.max(0,1200-Math.floor((Math.min(now,end)-S.t0)/1000)-S.pen)};
@@ -345,7 +385,7 @@ function hostAct(a,from){
  push();
 }
 function scheduleChaos(){
- const T=(ms,fn)=>setTimeout(()=>{fn();push()},ms);
+ (scheduleChaos.t||[]).forEach(clearTimeout);scheduleChaos.t=[];const T=(ms,fn)=>scheduleChaos.t.push(setTimeout(()=>{fn();push()},ms));
  T(70000,()=>{if(S.phase==='act1'){S.chaos={k:'dark',who:'her',until:Date.now()+12000};setTimeout(()=>{if(S.chaos&&S.chaos.k==='dark'){S.chaos=null;push()}},12000)}});
  T(150000,()=>{if(S.phase==='act1'){const left=KEYS.him.filter(k=>!S.found.him.includes(k));S.chaos={k:'cat',who:'him',on:left[0]||'tray'}}});
  T(230000,()=>{if(S.phase==='act1'||S.phase==='act2'){S.chaos={k:'bunty',who:'both'};setTimeout(()=>{if(S.chaos&&S.chaos.k==='bunty'){S.chaos=null;push()}},7000)}});
@@ -365,7 +405,8 @@ function render(){
  $('waitH').textContent=online?'Partner connected. Waiting for them to pick…':'Waiting for your partner…';
  $('hud').style.display=(ph==='act1'||ph==='act2'||ph==='act3')?'flex':'none';
  $('hudWho').textContent=me==='her'?'Sushi':'Mohammad';
- if(ph==='intro'&&shown!=='intro'){shown='intro';screen('intro');introP=0;showPanel()}
+ const file=ph==='act2'||ph==='act3',hc=$('hudCase');if(hc.classList.contains('file')!==file){hc.classList.toggle('file',file);hc.innerHTML=file?'<b>🗂️ My clues</b>':'The Last Gulab Jamun'}
+ if(ph==='intro'&&shown!=='intro'){shown='intro';screen('intro');introP=0;$('introNext').textContent='tap to continue →';showPanel()}
  if(ph==='intro'&&S.intro[me]){$('introNext').textContent='waiting for your partner to finish…'}
  if(ph==='act1'){if(shown!=='act1'){shown='act1';screen('act1');buildScene()}updScene()}
  if(ph==='act2'){if(shown!=='act2'){shown='act2';screen('act2');closeCard();buildViewer();toast('🕵️ Act 2: The alibis',2600)}updSuspect()}
@@ -377,31 +418,32 @@ function render(){
 /* intro */
 function showPanel(){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.p===introP));
  if(introP===0)$('introSeth').innerHTML=`<rect x="20" y="150" width="260" height="20" rx="6" fill="#7a3a22"/><g transform="translate(70,-10) scale(.8)">${chibi(PEOPLE.seth)}</g><g transform="translate(190,120)"><circle r="16" fill="#8a3a1e"/><path d="M-12 -6 Q0 -16 12 -6" fill="#e8ecf2"/></g>`;
- if(introP===1)$('introPlant').innerHTML=`<rect x="40" y="120" width="220" height="40" rx="8" fill="#c9a36a"/>${[70,110,150,190,230].map(x=>`<circle cx="${x}" cy="118" r="14" fill="#8a3a1e"/>`).join('')}<g transform="translate(150,96) rotate(78) translate(-100,-120) scale(.7)">${chibi(Object.assign({},PEOPLE.seth,{x:1,mouth:'o'}))}</g><text x="150" y="196" text-anchor="middle" font-size="22" font-family="Baloo 2" font-weight="800" fill="#ffc94d">*splat*</text>`;
+ if(introP===1)$('introPlant').innerHTML=`<rect x="40" y="120" width="220" height="40" rx="8" fill="#c9a36a"/>${[70,110,150,190,230].map(x=>`<circle cx="${x}" cy="118" r="14" fill="#8a3a1e"/>`).join('')}<g transform="translate(150,96) rotate(78) translate(-100,-120) scale(.7)">${chibi(Object.assign({},PEOPLE.seth,{x:1,mouth:'o'}))}</g><text x="150" y="196" text-anchor="middle" font-size="22" font-family="Georgia" font-weight="800" fill="#ffc94d">*splat*</text>`;
  if(introP===2)$('castGrid').innerHTML=[['bunty','Nephew. Influencer. Films everything.'],['begum','Young second wife. Too much perfume.'],['chef','Fired this morning for “wasting ghee”.'],['doc','Family doctor. Quiet gambling debts.']].map(([k,d])=>`<div>${face(k)}<b>${PEOPLE[k].name}</b><span>${d}</span></div>`).join('');
  if(introP===3)$('roleBrief').innerHTML=me==='her'?'<b style="color:var(--pink)">Detective Sushi</b>, you take the <b>dining hall</b>. Mohammad has the kitchen.':'<b style="color:var(--mint)">Detective Mohammad</b>, you take the <b>kitchen</b>. Sushi has the dining hall.';
 }
 $('intro').addEventListener('click',()=>{if(S.intro[me])return;if(introP<3){introP++;showPanel();if(introP===3)$('introNext').textContent='tap to start the clock →'}else{act({a:'introDone'})}});
 /* act 1 */
-function buildScene(){const sc=$('scene');sc.innerHTML=SC[me==='her'?'dining':'kitchen'];
+function buildScene(){const sc=$('scene');sc.classList.remove('hints');clearTimeout(buildScene.h);sc.innerHTML=SC[me==='her'?'dining':'kitchen'];
  $('myLbl').textContent=(me==='her'?'Dining hall':'Kitchen')+' · your clues';
  $('slots').innerHTML=KEYS[me].map(k=>`<div class="slot" data-k="${k}">?</div>`).join('');
  sc.querySelectorAll('.hot').forEach(h=>h.addEventListener('click',e=>{e.stopPropagation();const c=h.dataset.c;
    if(S.chaos&&S.chaos.k==='cat'&&S.chaos.who===me&&S.chaos.on===c){toast('😾 The cat is sitting on it. Shoo it!');return}
    const C=CLUES[me][c];if(C){openCard(C);if(!S.found[me].includes(c))act({a:'found',c});boom(e)}else if(JOKES[me]&&JOKES[me][c]){openCard({ic:'🤷',t:'Hmm.',p:JOKES[me][c],tell:'Not a clue. Probably.'})}}));
  $('slots').querySelectorAll('.slot').forEach(s=>s.addEventListener('click',()=>{const k=s.dataset.k;if(S.found[me].includes(k))openCard(CLUES[me][k])}));
- setTimeout(()=>{if(S.phase==='act1')$('scene').classList.add('hints')},240000);
+ buildScene.h=setTimeout(()=>{if(S.phase==='act1')$('scene').classList.add('hints')},240000);
 }
 function updScene(){
  const f=S.found[me];$('scene').querySelectorAll('.hot').forEach(h=>h.classList.toggle('found',f.includes(h.dataset.c)));
  $('slots').querySelectorAll('.slot').forEach(s=>{const k=s.dataset.k,on=f.includes(k);if(on&&!s.classList.contains('f')){s.classList.add('f');s.textContent=CLUES[me][k].ic}});
  const pf=S.found[other(me)].length;$('ptLbl').textContent=(me==='her'?'Mohammad':'Sushi')+': '+pf+'/5';
- if(pf!==updScene.p){if(updScene.p!==undefined&&pf>updScene.p)toast((me==='her'?'Mohammad':'Sushi')+' found a clue! Ask what it was.');updScene.p=pf}
+ if(pf!==updScene.p){if(updScene.p!==undefined&&pf>updScene.p)toast((me==='her'?'Mohammad':'Sushi')+' found a clue 🔥 Ask what it was.');updScene.p=pf}
  if(S.msg==='both'&&lastMsg!=='both'){lastMsg='both';closeCard();toast('🔎 All 10 clues found! The CCTV and stories are in…',2600);confetti(80)}
 }
 function openCard(C){$('cIc').textContent=C.ic;$('cH').textContent=C.t;$('cP').innerHTML=C.p;$('cTell').textContent=C.tell||'';$('cTell').style.display=C.tell?'':'none';$('card').classList.add('on')}
 function closeCard(){$('card').classList.remove('on')}
 $('cX').addEventListener('click',closeCard);
+$('hudCase').addEventListener('click',()=>{if(!$('hudCase').classList.contains('file'))return;openCard({ic:'🗂️',t:'Your case file',p:KEYS[me].map(k=>`<span class="li">${CLUES[me][k].ic} ${CLUES[me][k].p}</span>`).join('')})});
 /* chaos */
 function chaos(){const c=S.chaos,mine=c&&(c.who===me||c.who==='both');
  $('dark').classList.toggle('on',!!(mine&&c.k==='dark'&&S.phase==='act1'));
@@ -416,8 +458,8 @@ $('cat').addEventListener('click',e=>{e.stopPropagation();const c=$('cat');c.n=(
 $('bunty').addEventListener('click',()=>{act({a:'shoo'})});
 $('buntySvg').innerHTML=chibi(PEOPLE.bunty);
 /* act 2 */
-function buildViewer(){const v=$('viewer');
- if(me==='her'){v.innerHTML=`<div class="cctv"><svg viewBox="0 0 320 200" id="cc"></svg><div class="ts" id="ccT"></div><div class="rec">● REC · HALLWAY CAM</div><div class="scan"></div></div><div class="scrub"><input type="range" min="0" max="${CCTV.length-1}" value="0" step="1" id="ccR"></div>`;
+function buildViewer(){const v=$('viewer');a2View=0;storyI=0;updSuspect.k=null;
+ if(me==='her'){v.innerHTML=`<div class="cctv"><svg viewBox="0 0 320 200" id="cc"></svg><div class="ts" id="ccT"></div><div class="rec">● REC · HALLWAY CAM</div><div class="scan"></div><div class="line" id="ccL"></div></div><div class="scrub"><input type="range" min="0" max="${CCTV.length-1}" value="0" step="1" id="ccR"></div>`;
    $('ccR').addEventListener('input',e=>{a2View=+e.target.value;drawCC()});drawCC()}
  else{v.innerHTML=`<div class="story"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" id="st"></svg><div class="bars">${STORIES.map((_,i)=>`<i data-i="${i}"></i>`).join('')}</div><div class="who"><b></b>bunty.vlogs</div><div class="ts" id="stT"></div><div class="sticker" id="stS"></div><div class="nav"><div id="stP"></div><div id="stN"></div></div></div>`;
    $('stP').addEventListener('click',()=>{storyI=Math.max(0,storyI-1);drawST()});$('stN').addEventListener('click',()=>{storyI=Math.min(STORIES.length-1,storyI+1);drawST()});drawST()}
@@ -425,11 +467,11 @@ function buildViewer(){const v=$('viewer');
 function drawCC(){const c=CCTV[a2View];$('ccT').textContent='HALLWAY · '+c.t;
  const fig=c.who==='seth'?`<g transform="translate(120,40) scale(.55)">${chibi(Object.assign({},PEOPLE.seth,{mouth:'o'}))}</g>`:
   `<g transform="translate(${c.who==='doc'&&a2View===3?40:150},30) scale(.62)">${chibi(PEOPLE[c.who])}</g>`+(c.who==='doc'&&a2View===3?`<path d="M168 150 q10 -8 20 2 q-4 10 -14 8Z" fill="#cde"/>`:'');
- $('cc').innerHTML=`<rect width="320" height="200" fill="#16241a"/><rect x="0" y="150" width="320" height="50" fill="#0f1a12"/><rect x="250" y="30" width="54" height="120" fill="#0f1a12" stroke="#2c3b2f" stroke-width="3"/><text x="277" y="24" text-anchor="middle" font-size="10" fill="#9effa8" font-family="monospace">${c.who==='chef'?'BACK GATE':c.who==='begum'?'POWDER RM':c.who==='seth'?'DINING':'KITCHEN →'}</text><g style="filter:grayscale(1) sepia(.4) hue-rotate(60deg) brightness(.9)">${fig}</g><text x="10" y="190" font-size="11" fill="#9effa8" font-family="monospace">${c.txt}</text>`}
+ $('cc').innerHTML=`<rect width="320" height="200" fill="#2a0b18"/><rect x="0" y="150" width="320" height="50" fill="#16060d"/><rect x="250" y="30" width="54" height="120" fill="#16060d" stroke="#6b1c31" stroke-width="3"/><text x="277" y="24" text-anchor="middle" font-size="10" fill="#ff9cbd" font-family="monospace">${c.who==='chef'?'BACK GATE':c.who==='begum'?'POWDER RM':c.who==='seth'?'DINING':'KITCHEN →'}</text><g style="filter:grayscale(1) sepia(.4) hue-rotate(290deg) brightness(.9)">${fig}</g>`;$('ccL').textContent=c.txt}
 function drawST(){const s=STORIES[storyI];document.querySelectorAll('.story .bars i').forEach((b,i)=>b.classList.toggle('on',i<=storyI));$('stT').textContent=s.t;$('stS').textContent=s.stk;
  let fg=`<g transform="translate(20,40) scale(.82)">${chibi(Object.assign({},PEOPLE.bunty,{mouth:'grin'}))}</g>`;
- if(s.empty)fg=`<g transform="translate(36,60) scale(.65)">${chibi(PEOPLE.bunty)}</g><text x="150" y="120" font-size="40">💁‍♀️</text><text x="120" y="150" font-size="11" fill="#fff" font-family="Baloo 2" font-weight="700">(aunty not in frame)</text>`;
- if(s.bgdoc)fg=`<g transform="translate(110,70) scale(.42)" opacity=".9">${chibi(PEOPLE.doc)}</g><rect x="118" y="170" width="70" height="12" rx="3" fill="#c9a36a"/><circle cx="130" cy="168" r="6" fill="#8a3a1e"/><circle cx="146" cy="168" r="6" fill="#8a3a1e"/><path d="M150 158 l14 -4 l2 8Z" fill="#e8ecf2"/><g transform="translate(-10,70) scale(.78)">${chibi(Object.assign({},PEOPLE.bunty,{mouth:'grin'}))}</g><text x="122" y="154" font-size="9" fill="#fff" font-family="Baloo 2" font-weight="800">👀</text>`;
+ if(s.empty)fg=`<g transform="translate(36,60) scale(.65)">${chibi(PEOPLE.bunty)}</g><text x="150" y="120" font-size="40">💁‍♀️</text><text x="120" y="150" font-size="11" fill="#fff" font-family="Georgia" font-weight="700">(aunty not in frame)</text>`;
+ if(s.bgdoc)fg=`<g transform="translate(110,70) scale(.42)" opacity=".9">${chibi(PEOPLE.doc)}</g><rect x="118" y="170" width="70" height="12" rx="3" fill="#c9a36a"/><circle cx="130" cy="168" r="6" fill="#8a3a1e"/><circle cx="146" cy="168" r="6" fill="#8a3a1e"/><path d="M150 158 l14 -4 l2 8Z" fill="#e8ecf2"/><g transform="translate(-10,70) scale(.78)">${chibi(Object.assign({},PEOPLE.bunty,{mouth:'grin'}))}</g><text x="122" y="154" font-size="9" fill="#fff" font-family="Georgia" font-weight="800">👀</text>`;
  if(s.fall)fg=`<g transform="translate(20,40) scale(.82)">${chibi(Object.assign({},PEOPLE.bunty,{mouth:'o',brow:'worry'}))}</g>`;
  $('st').innerHTML=`<rect width="200" height="300" fill="${s.bg}"/><circle cx="160" cy="40" r="60" fill="#fff" opacity=".08"/>${fg}`}
 function updSuspect(){const A=S.a2,s=SUS[Math.min(A.i,SUS.length-1)];const el=$('suspect');
@@ -441,12 +483,12 @@ function updSuspect(){const A=S.a2,s=SUS[Math.min(A.i,SUS.length-1)];const el=$(
  const pt=me==='her'?'Mohammad':'Sushi';let m='';
  if(A.msg==='wait_'+me)m='You objected! '+pt+' has 3 seconds to object too…';
  else if(A.msg==='wait_'+other(me))m='⚡ '+pt+' shouted OBJECTION! Quick, back them up (or don’t)!';
- else if(A.msg==='solo')m='Only one of you objected. Agree first, then object together.';
+ else if(A.msg==='solo')m='Only one of you objected. Agree first, then object together 💋';
  else if(A.msg==='wrongobj')m='Wrong objection, their alibi checks out. −20 seconds.';
  else if(A.msg==='belwait_'+me)m='Waiting for '+pt+' to decide…';
  else if(A.msg==='belwait_'+other(me))m=pt+' believes them. Do you?';
  else if(A.msg==='missed')m='Hmm. Something in your evidence doesn’t match. −15 sec. Look again.';
- else if(A.msg==='caught')m='Lie exposed!';
+ else if(A.msg==='caught')m='Lie exposed! Uff, you two are dangerous 😈';
  else m=me==='her'?'Scrub the CCTV. Does the alibi match?':'Tap through Bunty’s stories. Does the alibi match?';
  $('ptn')&&($('ptn').textContent=m);
 }
@@ -457,31 +499,33 @@ function buildAccuse(){
  $('oHow').innerHTML=HOW.map(o=>`<div class="opt" data-q="how" data-v="${o.k}"><span class="her">S</span><span class="him">M</span><span class="em">${o.em}</span>${o.t}</div>`).join('');
  $('oWhy').innerHTML=WHY.map(o=>`<div class="opt" data-q="why" data-v="${o.k}"><span class="her">S</span><span class="him">M</span><span class="em">${o.em}</span>${o.t}</div>`).join('');
  document.querySelectorAll('#act3 .opt').forEach(o=>o.addEventListener('click',()=>act({a:'pick',q:o.dataset.q,v:o.dataset.v})));
- $('accuse').addEventListener('click',()=>act({a:'accuse'}));
+ $('accuse').onclick=()=>act({a:'accuse'});updAccuse.w=S.wrong;
 }
 function updAccuse(){const P=S.picks;
  document.querySelectorAll('#act3 .opt').forEach(o=>{const q=o.dataset.q,v=o.dataset.v;o.classList.toggle('me',P[me][q]===v);o.classList.toggle('ph',P.her[q]===v);o.classList.toggle('pm',P.him[q]===v)});
  const agree=['who','how','why'].every(q=>P.her[q]&&P.her[q]===P.him[q]);
  $('accuse').style.opacity=agree?1:.4;
- let m=agree?'You agree! Both tap ACCUSE.':'Pick together. Pink dot = Sushi, green dot = Mohammad.';
+ let m=agree?'You agree! Both tap ACCUSE.':'Pick together. Pink dot = Sushi, gold dot = Mohammad.';
  if(P.lock[me]&&!P.lock[other(me)])m='Waiting for your partner to tap ACCUSE…';
  if(S.msg==='wrongacc'&&S.wrong!==updAccuse.w){updAccuse.w=S.wrong;toast('🚨 Inspector: “WRONG! −2 minutes. Think again.”',3000)}
  $('agree').textContent=m;
 }
 /* end */
 function buildEnd(){const used=Math.floor((S.endT-S.t0)/1000)+S.pen,mm=Math.floor(used/60),ss=String(used%60).padStart(2,'0');
- const rank=used<600?'Rank: Sherlock & Sherlock 🏆':used<900?'Rank: Karachi’s Finest 🕵️':used<1200?'Rank: Solid Detectives 🔍':'Rank: Got There Eventually 🐢';
+ const rank=used<600?'Rank: Sherlock & Sherlock 🏆':used<900?'Rank: Karachi’s Finest 🔥':used<1200?'Rank: Solid Detectives 🔍':'Rank: Got There Eventually 🐢';
  $('rank').textContent=rank+` · ${mm}:${ss}`;
  $('endArt').innerHTML=`<g transform="translate(0,-10)">${chibi(Object.assign({},PEOPLE.doc,{brow:'worry',mouth:'o'}))}</g><g transform="translate(70,196)"><circle r="14" fill="none" stroke="#bbb" stroke-width="6"/><circle cx="34" r="14" fill="none" stroke="#bbb" stroke-width="6"/><path d="M14 0 h6" stroke="#bbb" stroke-width="6"/></g>`;
- $('endTxt').innerHTML=`<b>Dr. Shamsi</b> hid the heart drops under the <b>silver warq</b>. Only Seth ever ate warq, so only Seth’s sweet got it. The new will at midnight would have called in all his loans.<br><br>Begum? Just fixing her lipstick. Chef? On a bus. Bunty? 40K views.<br><br><span style="color:var(--gold)">Best detective duo in Karachi. Obviously.</span>`;
+ $('endTxt').innerHTML=`<b>Dr. Shamsi</b> hid the heart drops under the <b>silver warq</b>. Only Seth ever ate warq, so only Seth’s sweet got it. The new will at midnight would have called in all his loans.<br><br>Begum? Just fixing her lipstick. Chef? On a bus. Bunty? 40K views.`;
+ $('love').innerHTML=me==='her'?'One case is still open, Detective Sushi.<br>Mera dil kis ne churaya? 🫠<br>Suspect: aap. Evidence: wo smile.<br>Verdict: guilty 😈<br>Sentence: umar qaid, mere saath ❤️‍🔥':'Detective Mohammad, the thief who stole your heart is on the other phone 😈<br>Charges dropped. Keep her forever ❤️‍🔥';
  confetti(200)}
 $('again').addEventListener('click',()=>{shown='';lastMsg='';act({a:'again'})});
 /* lobby */
-function pick(r){me=r;$('lobby').querySelector('.row').style.display='none';if(SOLO){isHost=true;online=true;$('net').classList.add('on');$('swap').style.display='block';act({a:'role'});render();return}net();setTimeout(()=>act({a:'role'}),isHost?0:900);setInterval(()=>{if(S.phase==='lobby')act({a:'role'})},2500);render()}
+function pick(r){me=r;try{sessionStorage.setItem('gulab-me',r)}catch(e){}$('lobby').querySelector('.row').style.display='none';if(SOLO){isHost=true;online=true;$('net').classList.add('on');$('swap').style.display='block';act({a:'role'});render();return}net();setTimeout(()=>act({a:'role'}),isHost?0:900);setInterval(()=>{if(S.phase==='lobby')act({a:'role'})},2500);render()}
 $('swap').addEventListener('click',e=>{e.stopPropagation();me=other(me);shown='';updSuspect.k=null;updScene.p=undefined;$('swap').textContent='🔁 Now: '+(me==='her'?'Sushi':'Mohammad')+'’s phone · switch';closeCard();render()});
 if(SOLO){$('lobby').querySelector('.sub').innerHTML='<b style="color:var(--gold)">TEST MODE</b>: one phone plays both detectives. Use the switch button at the top to see the other phone.'}
 $('pickHer').addEventListener('click',()=>pick('her'));$('pickHim').addEventListener('click',()=>pick('him'));
 /* fx */
+setTimeout(()=>{try{const r=sessionStorage.getItem('gulab-me');if(r&&!me&&!SOLO&&saved())pick(r)}catch(e){}},0);
 const cv=$('fx'),cx=cv.getContext('2d');let PP=[];
 function boom(e){const r=$('stage').getBoundingClientRect();for(let i=0;i<14;i++)PP.push({x:(e.clientX-r.left)*2,y:(e.clientY-r.top)*2,vx:(Math.random()-.5)*14,vy:-Math.random()*14,l:1,c:['#ffc94d','#fff','#ff8fb1'][i%3],h:0});loopFx()}
 function confetti(n){for(let i=0;i<n;i++)PP.push({x:cv.width/2+(Math.random()-.5)*cv.width*.6,y:cv.height*.35,vx:(Math.random()-.5)*24,vy:-Math.random()*24-6,l:1,c:['#ffc94d','#ff6b5b','#5fe3c0','#ff8fb1','#fff'][i%5],h:Math.random()<.3});loopFx()}
