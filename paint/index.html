@@ -2,36 +2,39 @@
 <title>Two Halves · Paint</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap">
 <style>
-:root{--ink:#0b0709;--paper:#f6ecdf;--silver:#a59c95;--gold:#e6c27a;--her:#efb8b1;--him:#e9cf9c;--line:#3a2530;--display:"Cormorant Garamond",Georgia,serif;--body:"Jost","Segoe UI",system-ui,sans-serif}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse 90% 45% at 50% -8%,rgba(239,184,177,.16),transparent 70%),radial-gradient(ellipse 80% 40% at 50% 108%,rgba(230,194,122,.12),transparent 70%),#0b0709 fixed;color:var(--paper);font-family:var(--body);font-weight:300;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:root{--ink:#0d0408;--paper:#fbe9ee;--silver:#d9aebb;--gold:#ff7aa8;--her:#ff6f9f;--him:#e9cf9c;--line:#4a1629;--display:"Cormorant Garamond",Georgia,serif;--body:"Jost","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse 90% 45% at 50% -8%,rgba(255,90,145,.16),transparent 70%),radial-gradient(ellipse 80% 40% at 50% 108%,rgba(255,61,129,.12),transparent 70%),#0d0408 fixed;color:var(--paper);font-family:var(--body);font-weight:300;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .wrap{max-width:460px;margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:12px}
 .caps{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center}
-h1{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(40px,12vw,56px);margin:6px 0 0;text-align:center;line-height:1;text-shadow:0 0 30px rgba(239,184,177,.35)}
+h1{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(40px,12vw,56px);margin:6px 0 0;text-align:center;line-height:1;text-shadow:0 0 30px rgba(255,90,145,.35)}
 p.sub{color:var(--silver);text-align:center;font-size:15px;line-height:1.5;margin:0 auto;max-width:32ch}
 .btn{font:inherit;font-size:16px;padding:14px 18px;border-radius:999px;border:0;cursor:pointer;width:100%;color:#1a0f14;transition:transform .12s}.btn:active{transform:scale(.97)}
-.btn.her{background:linear-gradient(135deg,#f7cdc7,#e79c94)}.btn.him{background:linear-gradient(135deg,#faf0dc,#e2c99a)}
+.btn.her{background:linear-gradient(135deg,#ffb3c9,#ff3d81)}.btn.him{background:linear-gradient(135deg,#faf0dc,#e5b39c)}
 .screen[hidden]{display:none!important}.screen{display:flex;flex-direction:column;gap:12px}
 .top{display:flex;gap:12px;align-items:center}
-.mini{flex:0 0 auto;display:flex;border:1px solid rgba(230,194,122,.35);border-radius:8px;overflow:hidden;background:#f4ece2}
+.mini{flex:0 0 auto;display:flex;border:1px solid rgba(255,61,129,.35);border-radius:8px;overflow:hidden;background:#f4ece2}
 .mini canvas{display:block;width:44px;height:60px}
 .stat{flex:1;font-size:13px;color:var(--silver);line-height:1.5}.stat b{color:var(--paper);font-weight:400}
 .bar{height:5px;border-radius:3px;background:#2a1a22;overflow:hidden;margin:3px 0 6px}.bar i{display:block;height:100%;width:0;transition:width .5s}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5a4a50;margin-right:6px;vertical-align:1px}.dot.on{background:#8fd19e;box-shadow:0 0 8px #8fd19e}
-.board{position:relative;border-radius:6px;overflow:hidden;padding:10px;background:linear-gradient(135deg,#3b2a1c,#20150f);box-shadow:inset 0 0 0 1px rgba(230,194,122,.45),0 0 0 1px #000,0 22px 60px rgba(0,0,0,.65);touch-action:none}
+.board{position:relative;border-radius:6px;overflow:hidden;padding:10px;background:linear-gradient(135deg,#3b2a1c,#20150f);box-shadow:inset 0 0 0 1px rgba(255,61,129,.45),0 0 0 1px #000,0 22px 60px rgba(0,0,0,.65);touch-action:none}
 .board canvas{display:block;width:100%;border-radius:2px;box-shadow:inset 0 0 12px rgba(0,0,0,.2)}
 .pal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
 .pal button{position:relative;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.12);cursor:pointer;font:500 16px var(--body);padding:0;transition:transform .15s,opacity .3s;box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),inset 0 4px 8px rgba(255,255,255,.18)}
 .pal button.sel{border-color:#fff;transform:translateY(-5px) scale(1.1);box-shadow:0 8px 18px rgba(0,0,0,.55),inset 0 -6px 10px rgba(0,0,0,.18)}
 .pal button.done{opacity:.25;pointer-events:none}.pal button small{position:absolute;left:0;right:0;bottom:-17px;font-size:10px;color:var(--silver);font-weight:400}
 .tip{text-align:center;font-size:13.5px;color:var(--silver);min-height:2.8em;line-height:1.45;margin:10px 0 0}.tip b{color:var(--paper);font-weight:400}
-#reveal{position:fixed;inset:0;z-index:20;background:rgba(11,7,9,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;opacity:0;pointer-events:none;transition:opacity .8s}
+#reveal{position:fixed;inset:0;z-index:20;background:rgba(13,4,8,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;opacity:0;pointer-events:none;transition:opacity .8s}
 #reveal.show{opacity:1;pointer-events:auto}
-.join{display:flex;width:min(92vw,440px);border:1px solid var(--gold);border-radius:8px;overflow:hidden;box-shadow:0 0 60px rgba(230,194,122,.3)}
+.join{display:flex;width:min(92vw,440px);border:1px solid var(--gold);border-radius:8px;overflow:hidden;box-shadow:0 0 60px rgba(255,61,129,.3)}
 .half{position:relative;flex:1;aspect-ratio:320/440;transform:translateX(var(--o));transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
 .half canvas,.half img{position:absolute;inset:0;width:100%;height:100%}.half img{opacity:0;transition:opacity 2.4s 2.2s;object-fit:cover}
 #reveal .half.l{--o:-30%}#reveal .half.r{--o:30%}#reveal.show .half.l,#reveal.show .half.r{--o:0%}#reveal.show .half img{opacity:1}
 #reveal q{font-family:var(--display);font-style:italic;font-size:clamp(22px,6.4vw,30px);text-align:center;line-height:1.25;quotes:none;max-width:22ch}
 #reveal button{font:inherit;background:none;border:1px solid var(--line);color:var(--silver);border-radius:999px;padding:8px 18px}
+html{background:radial-gradient(ellipse 120% 55% at 50% -5%,#6b0f31 0,transparent 65%),#0d0408 fixed}body{background:none}
+.btn{font-weight:500}.btn.her{background:linear-gradient(135deg,#ff3d81,#d4145a);color:#fff;box-shadow:0 10px 26px -8px rgba(255,61,129,.8)}.btn.him{background:linear-gradient(135deg,#fff1ea,#e5b39c);color:#2a0d1a}
+.board{background:linear-gradient(135deg,#741a3d,#2a0d1a);box-shadow:inset 0 0 0 1px rgba(255,61,129,.55),0 0 0 1px #000,0 22px 60px rgba(0,0,0,.65),0 0 50px -10px rgba(255,61,129,.45)}
 </style></head><body><div class="wrap">
 <section class="screen" id="who">
  <div class="caps" style="margin-top:22px">Two Halves</div><h1>Paint me</h1>
