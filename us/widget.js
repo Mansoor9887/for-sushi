@@ -8,7 +8,7 @@ if (!fm.fileExists(dir)) fm.createDirectory(dir);
 const idxPath = fm.joinPath(dir, 'index.json');
 const readIdx = () => { try { return JSON.parse(fm.readString(idxPath)) || []; } catch (e) { return []; } };
 
-const VER = 'v5';
+const VER = 'v6';
 const KEYNAME = 'us-widget-key';
 const sleep = ms => new Promise(r => Timer.schedule(ms, false, r));
 // AES-256-GCM decrypt without the tag check (CTR part only). Input: bytes = iv(12) + ciphertext + tag(16).
@@ -233,9 +233,8 @@ async function build() {
     w.addSpacer(big ? 8 : 5);
     const ms = await missesToday();
     const he = OT === 'm' ? 'He' : 'She', hus = OT === 'm' ? 'Your husband' : 'Your wife';
-    let s = he + ' missed you ' + ms.n + '× today';
-    if (ms.n > 0) s += ' (' + ago(ms.last) + ')';
-    s += ' · you ' + ms.mine + '× 🩷';
+    let s = (OT === 'm' ? "He's" : "She's") + ' thinking of you 🩷';
+    if (ms.n > 0 && Date.now() / 1000 - ms.last < 6 * 3600) s = he + ' missed you ' + ago(ms.last) + ' 🩷';
     const pill = w.addStack();
     pill.backgroundColor = new Color('#ff3d81', 0.92); pill.cornerRadius = 12; pill.setPadding(6, 10, 6, 10);
     const l3 = pill.addText(s);
