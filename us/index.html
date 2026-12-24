@@ -95,6 +95,9 @@ function head(){const d=Math.round((Date.UTC(2027,3,2)-kDay())/864e5),T=Math.rou
   $('dn').textContent='∞';$('dl').textContent="days I'm yours";
   $('note').textContent=T<0?'The first note opens on 23 December 💌':T>99?'Every note is in your love jar 🤍':D.u?(D.n&&D.n[D.u.filter(x=>x<=T).length-1]?"This week's note is sealed and waiting for you 💌":"This week's note is still being written ✍️"):D.n&&D.n[T]?"Today's note is sealed and waiting for you 💌":"Today's note is still being written ✍️"}
 head();setInterval(head,60e3);
+// plain totals only (opens, heart taps), counted on the live site
+const stat=k=>{if(ME==='s'&&location.hostname==='mansoor9887.github.io'){(new Image()).src='https://abacus.jasoncameron.dev/hit/forsushi-mns8346/'+k+'?cb='+Date.now()}};
+stat('us-open');
 // photos
 const names=(D.p||[]).filter(n=>D.c&&D.c[n]&&D.m['t/'+n]);for(let i=names.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[names[i],names[j]]=[names[j],names[i]]}
 const capOf=n=>{const v=[].concat(D.c[n]);let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;return v[(Math.floor((Date.now()+5*36e5)/864e5)+h)%v.length]};const im=[...document.querySelectorAll('#bg img')];let pi=-1,cur=0,rot=0;
@@ -107,7 +110,7 @@ let S={};try{S=JSON.parse(localStorage.getItem('uw')||'{}')}catch(e){}
 const day=()=>{const k=kDay();if(S.d!==k)S={d:k,m:0,o:0,seen:[]};return S},sv=()=>localStorage.setItem('uw',JSON.stringify(S));
 const tally=()=>{$('tMe').textContent=day().m;$('tOt').textContent=day().o};tally();
 function hearts(n){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='fl';e.textContent=['🩷','❤️','💋','🤍','🔥'][i%5];e.style.left=(20+Math.random()*60)+'vw';e.style.bottom=(8+Math.random()*10)+'vh';e.style.animationDelay=(i*70)+'ms';document.body.appendChild(e);setTimeout(()=>e.remove(),2000+i*70)}}
-$('hb').onclick=()=>{const hb=$('hb');hb.classList.remove('beat');void hb.offsetWidth;hb.classList.add('beat');buzz([20,40,20]);day().m++;sv();tally();hearts(8);next();
+$('hb').onclick=()=>{const hb=$('hb');hb.classList.remove('beat');void hb.offsetWidth;hb.classList.add('beat');stat('us-miss');buzz([20,40,20]);day().m++;sv();tally();hearts(8);next();
   $('hbT').textContent='♥';setTimeout(()=>$('hbT').textContent='I miss you',1500)};
 function handle(m,live){const t=m.tags||[];if(m.event&&m.event!=='message')return;if(t[0]!=='miss'||t[1]!==OT)return;if(m.time*1000<kDay()-5*36e5)return;const d=day();if(d.seen.indexOf(m.id)>=0)return;d.seen.push(m.id);d.o++;sv();tally();
   if(live){toast(NAME[OT]+' is missing you right now 🤍');buzz([30,50,30]);hearts(10)}}
