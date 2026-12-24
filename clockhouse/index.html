@@ -23,7 +23,7 @@ input{width:100%;border:1px solid #4a1629;border-radius:16px;padding:14px;font:7
 #net{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 48px);transform:translateX(-50%);background:#1b0911;border:1px solid var(--pink);border-radius:14px;padding:9px 14px;font-size:14px;font-weight:600;z-index:9;max-width:88vw;text-align:center}
 </style></head><body>
 <section class="screen" id="home"><div class="inner"><div class="kick">An escape for two</div><h1>The Clock&shy;maker’s House</h1><canvas id="hero" width="600" height="380"></canvas>
-<p>Same house. One of you is stuck at 11:59, the other at 12:01. Five fast rooms, one rude butler, a lot of shouting.</p>
+<p>Same house. One of you is stuck at 11:59, the other at 12:01. Six fast rooms, one rude butler, a lot of shouting.</p>
 <button class="btn pri" id="bNew">Start a game</button><button class="btn" id="bCode">I have a code</button><button class="btn txt" id="bOne">Try it on one phone</button></div></section>
 <section class="screen" id="who" hidden><div class="inner"><div class="kick">Who are you?</div><h1 style="font-size:36px">Pick your minute</h1><div class="two"><button class="btn pri" id="asHer">Her<br>11:59</button><button class="btn pri" id="asHim">Him<br>12:01</button></div><button class="btn txt" data-home>Back</button></div></section>
 <section class="screen" id="wait" hidden><div class="inner"><div class="kick">Your room</div><div class="code" id="code"></div><button class="btn pri" id="bSend">Send the link</button><p id="stH"></p><button class="btn txt" data-home>Back</button></div></section>
@@ -71,6 +71,7 @@ function bubble(r,y=236,x){const c=CH[r],a=clk-c.qt;if(!c.q||a>1.9)return;cx.sav
 /* ---------- events both phones play ---------- */
 function ev(e){playEv(e);if(mode==='net'&&isHost)Link.send({t:'e',e})}
 function playEv(e){const c=CH[e.r];
+  if((e.k==='ok'||e.k==='hurt')&&S&&RD[S.rd].swipe)big=big.filter(b=>b.r==='both'); /* an old step must not linger into the next beat */
   if(e.k==='say'){c.q=e.s;c.qt=clk}
   if(e.k==='snd')sfx[e.s]();
   if(e.k==='call'){big.push({r:other(e.r),s:e.s,t:clk,w:e.w});if(mine(other(e.r))){e.w?sfx.stop():sfx.call();buzz(e.w?[60,40,60]:35)}}
@@ -78,12 +79,13 @@ function playEv(e){const c=CH[e.r];
   if(e.k==='hurt'){c.pose='hurt';c.till=clk+1;c.soot=e.soot?clk+2.6:c.soot;c.q=e.s||pick(['OW!','rude!!','my hair 😭','not funny']);c.qt=clk;shake=e.soot?16:9;e.soot?sfx.boom():sfx.bad();if(mine(e.r))buzz(140)}
   if(e.k==='flash')big.push({r:'both',s:e.s,t:clk}),sfx.swap()}
 const lose=n=>{S.left=Math.max(0,S.left-n)};
-/* ================= THE FIVE ROOMS ================= */
+/* ================= THE SIX ROOMS ================= */
 const IC=['🌹','🍒','🌶️','🦋','👑','💋'],SLOT=[0,1,2,3,4,5].map(i=>[100+(i%3)*170,96+Math.floor(i/3)*118]);
 const MENU=[{w:'🐣',i:['🥚']},{w:'🌹',i:['🌱']},{w:'🦋',i:['🐛']},{w:'🍿',i:['🌽','🔥']},{w:'🍳',i:['🥚','🔥']},{w:'🍦',i:['🥛','🧊']},{w:'🥞',i:['🥚','🥛']},{w:'🧁',i:['🥚','🍫']},{w:'🍵',i:['🌱','🔥']}],
  ING=['🥚','🌱','🐛','🌽','🔥','🧊','🥛','🍫'],ISLOT=ING.map((_,i)=>[90+(i%4)*120,72+Math.floor(i/4)*92]),PORT=[95,270,445],TRAY=[150,230,310,390];
 const cook=a=>{const k=a.slice().sort().join();const m=MENU.find(m=>m.i.slice().sort().join()===k);return m?m.w:'💩'};
 const SHOUT=['⟲ other way','keep going','✋ STOP'];
+const ARW={L:'⬅️',R:'➡️',U:'⬆️',D:'⬇️'},FACE=d=>d==='L'?'R':d==='R'?'L':d;
 const deg=a=>((a%360)+540)%360-180;
 const DC=[270,186],DR=138;
 const RD=[
@@ -143,6 +145,22 @@ const RD=[
   else{g.o.forEach((o,i)=>{if(!o)return;const x=PORT[i],k=clamp((o.e-S.c)/30,0,1),mad=k<.35;cx.save();cx.translate(x,86);if(mad)cx.rotate(Math.sin(clk*30)*.03);box(-62,-66,124,132,10,'#2a0c14',mad?'#ff2b4e':GOLD,4);emo(mad?['👵','🧐','😾'][i]:['👵','🧐','🐱'][i],-22,4,50);if(mad)emo('💢',-46,-44,24);
     if(see){box(6,-54,52,52,18,'#fff');emo(o.w,32,-27,34);const m=MENU.find(m=>m.w===o.w);emo(m.i[0],20,24,20);txt('+',36,24,14,INK,700);if(m.i[1])txt('?',50,24,17,ROSE,700);else emo('⏳',50,24,16)}box(-52,48,104,8,4,'rgba(255,255,255,.12)');box(-52,48,Math.max(6,104*k),8,4,mad?'#ff2b4e':PINK);cx.restore()});
    box(104,276,332,12,6,'#8a4a34');box(104,276,332,4,3,'#c98a4e');TRAY.forEach((x,i)=>{const d=g.tray[i];if(!d)return;const on=d.id===g.hd;if(on)glow(x,246,64,'rgba(255,61,129,1)',.8);emo(d.w,x,(on?238:250)+Math.sin(clk*5+i)*2,on?50:42)});if(g.box)txt('something’s coming…',270,250,14,'rgba(251,233,238,.6)',600);drawCh(r,.8)}}},
+{name:'Midnight Tango',time:80,
+ how:['The music box won’t stop until you dance. Their next step is only on YOUR side.','Tap your card to shout it. Swipe to do your own step.','You’re face to face, so left and right swap: if they shout ⬅️, you go ➡️. Up is still up.'],
+ init(){const g={n:0,need:10,k:0,t:0};this.next(g,0);return g},
+ next(g,wait){const d=()=>{let v;do v=pick(['L','R','L','R','U','D']);while(g.w&&v===g.w.her&&v===g.w.him);return v};g.w={her:d(),him:d()};g.got={her:0,him:0};g.t=S.c+wait;g.d=Math.max(3.3,6.2-g.n*.28);g.k++},
+ tick(g){if(S.c>g.t+g.d){const late=R2.filter(r=>!g.got[r]);lose(2);late.forEach(r=>ev({k:'hurt',r,s:pick(['wait what step','I froze 😭','nobody TOLD me'])}));this.next(g,1)}return g.n>=g.need},
+ swipe:true,step:{L:170,R:370,U:270,D:270},
+ act(g,r,a){if(S.c<g.t)return;if(a.k==='call')return ev({k:'call',r,s:ARW[FACE(g.w[other(r)])]});
+  if(a.k!=='sw'||g.got[r])return;if(a.d!==g.w[r]){lose(2);ev({k:'hurt',r:other(r),s:pick(['my FOOT!!','OW. heels!','other left 😤'])});ev({k:'say',r,s:pick(['sorry sorry','oops 🙈','you moved!'])});return this.next(g,1)}
+  g.got[r]=1;ev({k:'snd',s:'tap'});if(g.got.her&&g.got.him){g.n++;R2.forEach(q=>ev({k:'ok',r:q,x:270,y:250,e:pick(['💃🏻','🔥','🌹'])}));if(g.n===5){g.t=0;ev({k:'flash',s:'Faster. Cards hide now!'})}this.next(g,g.n===5?1.6:.5)}},
+ draw(r,g,see){const o=other(r),a=S.c-g.t,on=a>=0,beat=Math.abs(Math.sin(clk*5));
+  for(let i=0;i<6;i++){cx.fillStyle=`rgba(255,61,129,${(i+Math.floor(clk*2.5))%2?.2:.06})`;cx.beginPath();cx.moveTo(i*90,HH);cx.lineTo((i+1)*90,HH);cx.lineTo(270+(i+1-3)*66,FL-28);cx.lineTo(270+(i-3)*66,FL-28);cx.fill()}
+  glow(270,FL-60,230,'rgba(255,61,129,.8)',.22+.16*beat);
+  if(on){const hid=g.n>=5&&a>1.3;box(200,30,140,140,30,see?'#fff':'rgba(255,255,255,.12)',PINK,5);if(see&&!hid){cx.save();cx.translate(270,100);cx.rotate({U:0,R:Math.PI/2,D:Math.PI,L:-Math.PI/2}[FACE(g.w[o])]);cx.fillStyle='#d4145a';cx.beginPath();cx.moveTo(0,-46);cx.lineTo(42,2);cx.lineTo(17,2);cx.lineTo(17,44);cx.lineTo(-17,44);cx.lineTo(-17,2);cx.lineTo(-42,2);cx.fill();cx.restore()}else txt('?',270,104,76,see?'#d4145a':'rgba(255,255,255,.4)',700,SER);
+   box(200,182,140,7,3,'rgba(255,255,255,.15)');box(200,182,Math.max(6,140*clamp(1-a/g.d,0,1)),7,3,PINK);
+   if(see){pill((o==='her'?'HER':'HIS')+' step · tap to shout',270,212,13);if(g.got[r])pill('you’re good ✓',430,100,14,'#d4145a','#fff',null);else if(g.k<4)pill('swipe yours',430,100,14)}if(g.got[o])pill((o==='her'?'she':'he')+' did it ✓',105,100,14,'#d4145a','#fff',null)}
+  const c=CH[r],lean=g.got[r]&&clk>=c.till;cx.save();cx.globalAlpha=.28;drawCh(o,.84,c.x+(c.x>270?-88:88),FL+12,'hug');cx.restore();const f=c.f;c.f=c.x>270?-1:1;drawCh(r,.92,c.x,FL+14-(clk>=c.till?beat*5:0),lean?'cheer':clk<c.till?c.pose:'hug');c.f=f}},
 {name:'Two Hands to Midnight',time:110,pose:'slam',
  how:['You each move one clock hand. Your target is only on THEIR clock.','You see their hand and where it should stop. Shout: keep going, other way, STOP.','Careful, their clock is twisted, maybe even mirrored. Left might be right.'],
  init(){const g={n:0,need:4,a:{her:0,him:0},ok:0,fin:0,h:{her:0,him:0},hk:0,w:17};this.next(g);return g},
@@ -192,7 +210,7 @@ function draw(){cx.setTransform(2,0,0,2,0,0);cx.fillStyle=DARK;cx.fillRect(0,0,W
   if(S.st==='end'){ending();cx.restore();conf();return}
   R2.forEach(r=>{const y=topOf(r);cx.save();cx.translate(0,y);cx.beginPath();cx.roundRect(0,0,W,HH,20);cx.clip();cx.drawImage(roomBg(r),0,0,W,HH);d.draw(r,g,mine(r));
     if(mode==='net'&&r!==me&&!d.tapOther){cx.fillStyle='rgba(13,4,8,.4)';cx.fillRect(0,0,W,HH)}
-    bubble(r,S.rd===4?300:232);sparks.filter(s=>s.r===r).forEach(s=>{const a=clk-s.t;cx.globalAlpha=clamp(1.3-a*1.3,0,1);emo(s.e,s.x+s.vx*a,s.y+s.vy*a+420*a*a,24);cx.globalAlpha=1});
+    bubble(r,d.drag?300:232);sparks.filter(s=>s.r===r).forEach(s=>{const a=clk-s.t;cx.globalAlpha=clamp(1.3-a*1.3,0,1);emo(s.e,s.x+s.vx*a,s.y+s.vy*a+420*a*a,24);cx.globalAlpha=1});
     pill((mode==='net'&&r===me?'YOU':r==='her'?'HER':'HIM')+' · '+(r==='her'?'11:59':'12:01'),64,HH-19,11.5);
     big.filter(b=>b.r===r).forEach(b=>{const a=clk-b.t,k=a<.16?a/.16:1;cx.save();cx.globalAlpha=clamp((1.7-a)*3,0,1);cx.translate(W/2,HH*.47);cx.scale(k*(1+.05*Math.sin(clk*16)),k);if(b.s.length<4){box(-66,-66,132,132,42,'#fff',PINK,6);emo(b.s,0,4,84)}else{cx.font=`800 36px ${SAN}`;const w=cx.measureText(b.s).width+50;box(-w/2,-38,w,76,30,b.w?'#e0114f':'#fff',b.w?'#fff':PINK,5);txt(b.s,0,2,36,b.w?'#fff':'#2a0a16',800)}cx.restore()});cx.restore()});
   sparks=sparks.filter(s=>clk-s.t<1);big=big.filter(b=>clk-b.t<1.7);
@@ -204,7 +222,7 @@ function draw(){cx.setTransform(2,0,0,2,0,0);cx.fillStyle=DARK;cx.fillRect(0,0,W
     txt(w?'You’re out!':'Too slow!',W/2,150,58,'#fff','italic 600',SER);if(w)for(let i=0;i<3;i++)txt('★',W/2-64+i*64,510,54,i<S.stars[S.rd]?PINK:'rgba(255,255,255,.16)');else txt('So close. Again, louder this time.',W/2,505,20,'#d9aebb');
     if(S.sc>1){box(W/2-140,600,280,66,22,PINK);txt(w?(S.rd<RD.length-1?'Next room':'Open the door'):'Try again',W/2,634,22,'#fff',700)}}
   cx.restore();conf();
-  $('nm').textContent=d.name;$('bar').style.width=S.left/d.time*100+'%';$('bar').style.filter=S.left<10?'hue-rotate(20deg) brightness(1.3)':'';$('pr').textContent=g.need?(g.fin?'✓':g.n+' / '+g.need):S.rd===2?Math.round((g.p.her+g.p.him)*50)+'%':''}
+  $('nm').textContent=d.name;$('bar').style.width=S.left/d.time*100+'%';$('bar').style.filter=S.left<10?'hue-rotate(20deg) brightness(1.3)':'';$('pr').textContent=g.need?(g.fin?'✓':g.n+' / '+g.need):g.p?Math.round((g.p.her+g.p.him)*50)+'%':''}
 function conf(){CF=CF.filter(c=>clk-c.t<3);CF.forEach(c=>{const a=clk-c.t;cx.save();cx.translate(c.x+c.vx*a,c.y+c.vy*a+480*a*a);cx.rotate(c.r+a*7);cx.fillStyle=c.c;cx.fillRect(-c.s/2,-c.s/4,c.s,c.s/2);cx.restore()})}
 function intro(d){cx.fillStyle='rgba(13,4,8,.9)';cx.fillRect(0,0,W,H);txt('ROOM '+(S.rd+1)+' OF '+RD.length,W/2,120,15,PINK,700);wrap(d.name,W/2,176,480,48,46,'#fff','italic 600',SER);let y=276;d.how.forEach((h,i)=>{box(36,y-24,38,38,19,'#d4145a');txt(i+1,55,y-4,18,'#fff',700);cx.textAlign='left';const w=h.split(' ');let l='',yy=y-4;cx.font=`500 21px ${SAN}`;for(const q of w){if(cx.measureText(l+' '+q).width>405){txt(l,92,yy,21,INK,500,SAN,'left');yy+=29;l=q}else l=l?l+' '+q:q}txt(l,92,yy,21,INK,500,SAN,'left');y=yy+56});
   drawChibi(cx,'her',150,H-70,1.02,clk*1000,{pose:S.rdy.her?'cheer':'idle'});drawChibi(cx,'him',390,H-70,1.02,clk*1000,{pose:S.rdy.him?'cheer':'idle',face:-1});
@@ -223,10 +241,12 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();ac();if(view!=='game'||
   if(!mine(r)){if(d.tapOther)act(me,{k:'warn',s:d.tapOther});else{CH[me].q='that’s '+(r==='her'?'her':'his')+' side!';CH[me].qt=clk}return}
   const q={x:p.x,y:p.y-topOf(r)};
   if(d.drag&&!S.g.fin){const i=d.chip(q);if(i>=0)return act(r,{k:'sh',i});PT[e.pointerId]={r,drag:1};cv.setPointerCapture(e.pointerId);return setHand(r,q,1)}
+  if(d.swipe){PT[e.pointerId]={r,sw:1,x:p.x,y:p.y};cv.setPointerCapture(e.pointerId);return}
   if(d.hold){PT[e.pointerId]={r};cv.setPointerCapture(e.pointerId);S.g.h[r]=1;return act(r,{k:'h',d:1})}
   const a=d.tap(r,q,S.g);if(a){act(r,...a);if(mine(r))buzz(10)}});
-cv.addEventListener('pointermove',e=>{const s=PT[e.pointerId];if(!s||!s.drag||S.st!=='play'||S.g.fin)return;const p=pos(e);setHand(s.r,{x:p.x,y:p.y-topOf(s.r)})});
-['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,e=>{const s=PT[e.pointerId];if(!s)return;delete PT[e.pointerId];if(s.drag){const v=S.g.a&&S.g.a[s.r];DRAG.v=null;if(v!=null)act(s.r,{k:'set',v})}else if(S.g.h){S.g.h[s.r]=0;act(s.r,{k:'h',d:0})}}));
+function swiped(s,p){const x=p.x-s.x,y=p.y-s.y;if(s.done||Math.hypot(x,y)<34)return;s.done=1;if(S.st!=='play'||!RD[S.rd].swipe)return;const d=Math.abs(x)>Math.abs(y)?(x<0?'L':'R'):(y<0?'U':'D');act(s.r,{k:'sw',d},RD[S.rd].step[d],d==='U'?'cheer':d==='D'?'sneak':'reach')}
+cv.addEventListener('pointermove',e=>{const s=PT[e.pointerId];if(s&&s.sw)return swiped(s,pos(e));if(!s||!s.drag||S.st!=='play'||S.g.fin)return;const p=pos(e);setHand(s.r,{x:p.x,y:p.y-topOf(s.r)})});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,e=>{const s=PT[e.pointerId];if(!s)return;delete PT[e.pointerId];if(s.sw){swiped(s,pos(e));if(!s.done&&n==='pointerup'&&S.st==='play')act(s.r,{k:'call'});return}if(s.drag){const v=S.g.a&&S.g.a[s.r];DRAG.v=null;if(v!=null)act(s.r,{k:'set',v})}else if(S.g.h){S.g.h[s.r]=0;act(s.r,{k:'h',d:0})}}));
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 ['HURRY!','what?? 😂','left!','right!','sorry 😅','I got you','💋','🥵'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{const r=mode==='net'?me:'her';CH[r].q=s;CH[r].qt=clk;ac();sfx.tap();Link.send({t:'q',r,s})};$('quick').appendChild(b)});
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
