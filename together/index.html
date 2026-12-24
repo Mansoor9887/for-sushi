@@ -129,8 +129,9 @@ html{background:radial-gradient(ellipse 120% 55% at 50% -5%,#6b0f31 0,transparen
     <p class="sub">Who are you playing as?</p>
     <div class="row"><button class="btn her" id="asHer">Her</button><button class="btn him" id="asHim">Him</button></div>
     <div id="codebox" hidden>
-      <p class="sub">Send this code to your other half</p>
+      <p class="sub">Your room</p>
       <div class="codebig" id="codeShow">····</div>
+      <button class="btn" id="bSend">Send the invite 💌</button>
       <p class="status" id="cStatus">Waiting for them to join…</p>
     </div>
     <button class="btn ghost" data-back>Back</button>
@@ -166,12 +167,13 @@ html{background:radial-gradient(ellipse 120% 55% at 50% -5%,#6b0f31 0,transparen
 </aside>
 
 
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="../shared/peerjs.min.js"></script>
+<script src="../shared/link.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!==id)};
-document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{try{peer&&peer.destroy()}catch(_){}show('home')});
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>location.replace(location.pathname));
 
 /* ================= sound ================= */
 let ac=null,SND=true;
@@ -224,7 +226,7 @@ document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidd
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
 
 /* ================= shared state ================= */
-let mode='local',me='her',isHost=true,conn=null,peer=null;
+let mode='local',me='her',isHost=true,started=false;
 const other=r=>r==='her'?'him':'her';
 const COL={her:'#ff6f9f',him:'#ffe3d3'},COL2={her:'#d4145a',him:'#d08f78'},SAGE='#9fbf9a';
 const cv=$('cv'),cx=cv.getContext('2d'),T=60,W=9,H=13;
@@ -792,7 +794,7 @@ $('bSong').onclick=()=>{if(MUS.custom){MUS.custom.pause();URL.revokeObjectURL(MU
 $('songFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const a=new Audio(URL.createObjectURL(f));a.loop=true;a.volume=.7;a.play().then(()=>{MUS.custom=a;$('bSong').textContent='🎵 Stop your song';tip('<b>Playing your song</b> on this phone.')}).catch(()=>tip('That file couldn’t play here. Try an MP3 or M4A.'));e.target.value=''};
 
 /* ================= networking ================= */
-function send(o){if(mode==='net'&&conn&&conn.open)try{conn.send(o)}catch(_){}}
+function send(o){if(mode==='net')Link.send(o)}
 function onMsg(o){switch(o.t){
   case 'hello':me=other(o.hostRole);startNet();break;
   case 'chat':addMsg(other(me),String(o.text).slice(0,140));break;
@@ -826,27 +828,18 @@ function onMsg(o){switch(o.t){
   case 'fxs':if(F&&o.i>F.i){F.i=o.i;F.hold={her:0,him:0};fxStep()}break;
   case 'brst':if(isHost&&B)bossResetPhase();break;
 }}
-const CODE_CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789',PREFIX='twohalves-together-';
-function makeCode(){let s='';for(let i=0;i<4;i++)s+=CODE_CH[Math.floor(Math.random()*CODE_CH.length)];return s}
 function netStatus(ok){$('net').textContent=ok?'● connected':'● offline';$('net').style.color=ok?'#9fd3a8':'#d4145a'}
-function wire(c){conn=c;c.on('data',onMsg);c.on('close',()=>{netStatus(false);overlay('Connection lost','Hold on','Your other half disconnected. Go back and join again.',0,'Back to start',()=>location.reload())});c.on('error',()=>netStatus(false))}
-const BC=location.search.includes('bc');
-function bcConn(code){const ch=new BroadcastChannel('th2-'+code),h={};const c={open:true,send:o=>ch.postMessage(o),on:(n,f)=>{h[n]=f;if(n==='open')setTimeout(f,30)}};ch.onmessage=e=>h.data&&h.data(e.data);return c}
-function hostAs(role){me=role;isHost=true;mode='net';
-  if(BC){$('codebox').hidden=false;$('codeShow').textContent='TEST';const c=bcConn('TEST');wire(c);c.on('data',o=>{if(o.t==='join'){c.send({t:'hello',hostRole:me});startNet()}else onMsg(o)});return}
-  if(!window.Peer){$('codebox').hidden=false;$('cStatus').textContent='Online play could not load. Try one-phone mode.';return}
-  const code=makeCode();$('codebox').hidden=false;$('codeShow').textContent=code;$('cStatus').textContent='Waiting for them to join…';
-  try{peer&&peer.destroy()}catch(_){}peer=new Peer(PREFIX+code);
-  peer.on('error',e=>{$('cStatus').textContent=e.type==='unavailable-id'?'That code is taken. Go back and try again.':'Network problem ('+e.type+'). Try again, or use one-phone mode.'});
-  peer.on('connection',c=>{wire(c);c.on('open',()=>{c.send({t:'hello',hostRole:me});startNet()})})}
-function joinRoom(){isHost=false;mode='net';
-  if(BC){const c=bcConn('TEST');wire(c);c.send({t:'join'});return}
-  const code=$('codeIn').value.trim().toUpperCase();if(code.length!==4){$('jStatus').textContent='The code has 4 characters.';return}
-  if(!window.Peer){$('jStatus').textContent='Online play could not load. Try one-phone mode.';return}
-  $('jStatus').textContent='Connecting…';try{peer&&peer.destroy()}catch(_){}peer=new Peer();
-  peer.on('open',()=>{const c=peer.connect(PREFIX+code,{reliable:true});wire(c);const to=setTimeout(()=>{if(!c.open)$('jStatus').textContent='Can’t reach that room. Check the code, and keep their code screen open. Wi-Fi works best.'},10000);c.on('open',()=>{clearTimeout(to);$('jStatus').textContent='Connected!'})});
-  peer.on('error',e=>{$('jStatus').textContent=e.type==='peer-unavailable'?'No room with that code. Check it with your other half.':'Network problem ('+e.type+'). Try again, or use one-phone mode.'})}
-function startNet(){netStatus(true);show('game');$('who').innerHTML='You are <b style="color:'+COL[me]+';font-weight:500">'+(me==='her'?'Her':'Him')+'</b>';buildQuick();if(isHost)goStep(0)}
+/* the room, the invite link and reconnecting live in shared/link.js */
+const LK={prefix:'twohalves-together-',onData:onMsg,
+  onStatus(k){$('cStatus').textContent=$('jStatus').textContent=Link.say(k);if(!started)return;
+    if(k==='lost'){netStatus(false);overlay('One second','Come back to me','The other phone dropped out. Keep this open and we carry on from here.',0)}
+    if(k==='joined'){netStatus(true);hideOv()}},
+  onOpen(){send({t:'hello',hostRole:me});if(!started){startNet();return}scene=null;$('skip').hidden=true;goStep(Math.max(0,stepIdx))}};
+function hostAs(role){me=role;isHost=true;mode='net';$('codebox').hidden=false;$('codeShow').textContent=Link.host(LK)}
+function joinRoom(){const code=$('codeIn').value.trim().toUpperCase();if(code.length!==4){$('jStatus').textContent='The code has 4 characters.';return}
+  isHost=false;mode='net';Link.join(LK,code)}
+$('bSend').onclick=async()=>{const r=await Link.invite('Come play with me 😏');if(r==='copied')$('cStatus').textContent='Link copied. Paste it to your other half.';else if(r&&r!=='shared')$('cStatus').textContent=r};
+function startNet(){started=true;netStatus(true);show('game');$('who').innerHTML='You are <b style="color:'+COL[me]+';font-weight:500">'+(me==='her'?'Her':'Him')+'</b>';buildQuick();if(isHost)goStep(0)}
 
 /* ================= main loop ================= */
 function loop(t){const dt=Math.min(.05,(t-(lastT||t))/1000);lastT=t;shake*=Math.pow(.02,dt);
@@ -862,6 +855,9 @@ $('asHer').onclick=()=>hostAs('her');$('asHim').onclick=()=>hostAs('him');
 $('bJoin').onclick=()=>{$('jStatus').textContent='';show('join');setTimeout(()=>$('codeIn').focus(),50)};
 $('bGo').onclick=joinRoom;$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom()});
 $('bLocal').onclick=()=>{mode='local';isHost=true;show('game');$('who').textContent='One phone';$('net').textContent='';buildQuick();goStep(0)};
+
+/* opened from an invite link: join straight away */
+if(Link.invited()){$('codeIn').value=Link.invited();show('join');joinRoom()}
 
 /* magic touch: a little gold spark wherever you touch */
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('input,.sheet'))return;const s=document.createElement('i');s.className='spark';s.textContent=Math.random()<.3?'♥':'✦';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),750)},{passive:true});
