@@ -1,0 +1,9 @@
+// Cloudflare builds this repo from its root; this points it at the alert sender in relay/.
+{
+  "name": "for-sushi",
+  "main": "relay/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "PHONES", "class_name": "Phones" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Phones"] }]
+}
