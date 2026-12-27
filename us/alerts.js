@@ -1,20 +1,27 @@
 // Phone alerts for us/ and 100/. The sender itself is in relay/.
-// Until RELAY holds its address, the pages hide their alert buttons.
+// RELAY is its address, sealed with our page key because this repo is public.
+// While it is empty, the pages hide their alert buttons.
 window.Alerts = (() => {
-  const RELAY = '';
+  const RELAY = 'rT4f93uZMCliHij/ckwvt46WZGRbYTfX7vn0N85xNpMwirg8I/h7TMdx745qeJeC7oFiHpSlFf02wp5phUmEt4zjzxCaPZrCfDnVSV7qvQ==';
   const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-  let token;
+  let token, relay;
+  const rawKey = () => Uint8Array.from(atob(localStorage.getItem('mk')), c => c.charCodeAt(0));
+  const getRelay = () => relay || (relay = (async () => {
+    const sealed = Uint8Array.from(atob(RELAY), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey('raw', rawKey(), 'AES-GCM', false, ['decrypt']);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: sealed.slice(0, 12) }, key, sealed.slice(12)));
+  })().catch(e => { relay = null; throw e; }));
   // Only a phone that has opened our lock can use the sender.
   const getToken = () => token || (token = (async () => {
     const tag = new TextEncoder().encode('forsushi-alerts|');
-    const key = Uint8Array.from(atob(localStorage.getItem('mk')), c => c.charCodeAt(0));
+    const key = rawKey();
     const all = new Uint8Array(tag.length + key.length);
     all.set(tag); all.set(key, tag.length);
     return [...new Uint8Array(await crypto.subtle.digest('SHA-256', all))].map(b => b.toString(16).padStart(2, '0')).join('');
   })().catch(e => { token = null; throw e; }));
 
   async function call(path, body) {
-    const r = await fetch(RELAY + path, {
+    const r = await fetch(await getRelay() + path, {
       method: body ? 'POST' : 'GET',
       headers: { 'content-type': 'application/json', 'x-token': await getToken() },
       body: body && JSON.stringify(body),
