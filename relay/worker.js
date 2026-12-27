@@ -1,0 +1,158 @@
+// Rings the other phone when one of us taps "I miss you".
+// The pages call this worker, and it sends a Web Push straight to Apple / Google.
+// It keeps one row per phone and its own signing key. It does not log taps.
+import { DurableObject } from 'cloudflare:workers';
+
+const SITE = 'https://mansoor9887.github.io';
+// SHA-256 of the token that the pages derive after our password unlocks them.
+const TOKEN_HASH = 'ce16befafc03b4d64b6383a07ed5a7149d00cb34ca3264da7babc4a6b2336821';
+const PUSH_HOSTS = /(^|\.)(push\.apple\.com|fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
+const NAME = { s: 'Sushi', m: 'Mohammad' };
+const TEXT = {
+  miss: who => [`${NAME[who]} is missing you 🤍`, 'Open the app 💓'],
+  note: who => [`${NAME[who]} opened your love note 💌`, 'Just now 🩷'],
+  hello: () => ['Alerts are on 🩷', 'This is how your phone will ring.'],
+};
+// Many taps in a row ring once: Apple drops senders that flood a phone.
+const BURST_MS = 5000;
+const MAX_PHONES = 4;
+
+const enc = new TextEncoder();
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const join = (...parts) => {
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let at = 0;
+  for (const p of parts) { out.set(p, at); at += p.length; }
+  return out;
+};
+
+async function hkdf(salt, secret, info, length) {
+  const key = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, key, length * 8));
+}
+
+// RFC 8291 (message encryption for Web Push), one aes128gcm record.
+export async function encrypt(text, p256dh, auth) {
+  const theirs = unb64u(p256dh);
+  const pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const ours = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey));
+  const theirKey = await crypto.subtle.importKey('raw', theirs, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: theirKey }, pair.privateKey, 256));
+  const ikm = await hkdf(unb64u(auth), shared, join(enc.encode('WebPush: info\0'), theirs, ours), 32);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const cek = await hkdf(salt, ikm, enc.encode('Content-Encoding: aes128gcm\0'), 16);
+  const nonce = await hkdf(salt, ikm, enc.encode('Content-Encoding: nonce\0'), 12);
+  const key = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);
+  const body = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, join(enc.encode(text), new Uint8Array([2]))));
+  return join(salt, new Uint8Array([0, 0, 16, 0, ours.length]), ours, body);
+}
+
+const validSub = s => {
+  try {
+    const u = new URL(s.endpoint);
+    return u.protocol === 'https:' && PUSH_HOSTS.test(u.hostname) && s.endpoint.length < 2000
+      && unb64u(s.keys.p256dh).length === 65 && unb64u(s.keys.auth).length === 16;
+  } catch { return false; }
+};
+
+export class Phones extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS phones (dev TEXT PRIMARY KEY, who TEXT, sub TEXT, seen INTEGER)');
+    this.last = {};
+    ctx.blockConcurrencyWhile(async () => {
+      let jwk = await ctx.storage.get('vapid');
+      if (!jwk) {
+        const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+        jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
+        await ctx.storage.put('vapid', jwk);
+      }
+      this.signKey = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+      this.publicKey = b64u(join(new Uint8Array([4]), unb64u(jwk.x), unb64u(jwk.y)));
+    });
+  }
+
+  key() { return this.publicKey; }
+
+  async save(who, dev, sub) {
+    const old = this.sql.exec('SELECT who, sub FROM phones WHERE dev = ?', dev).toArray()[0];
+    const text = JSON.stringify({ endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } });
+    this.sql.exec('INSERT OR REPLACE INTO phones VALUES (?, ?, ?, ?)', dev, who, text, Date.now());
+    this.sql.exec('DELETE FROM phones WHERE who = ? AND dev NOT IN (SELECT dev FROM phones WHERE who = ? ORDER BY seen DESC LIMIT ?)', who, who, MAX_PHONES);
+    // A new phone rings once straight away, so it is clear that alerts work.
+    if (old && old.who === who) return { sent: 0, isNew: false };
+    return { sent: await this.push([{ dev, sub: text }], 'hello', who), isNew: true };
+  }
+
+  async ping(who, kind) {
+    const now = Date.now(), slot = who + kind;
+    if (now - (this.last[slot] || 0) < BURST_MS) return { sent: 0, merged: true };
+    this.last[slot] = now;
+    const other = who === 's' ? 'm' : 's';
+    const phones = this.sql.exec('SELECT dev, sub FROM phones WHERE who = ?', other).toArray();
+    return { sent: await this.push(phones, kind, who) };
+  }
+
+  async push(phones, kind, who) {
+    const [title, message] = TEXT[kind](who);
+    const text = JSON.stringify({ message: { id: kind + Date.now(), title, message } });
+    const results = await Promise.all(phones.map(async ({ dev, sub }) => {
+      try {
+        const { endpoint, keys } = JSON.parse(sub);
+        const r = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            Authorization: await this.vapid(endpoint),
+            'Content-Encoding': 'aes128gcm',
+            'Content-Type': 'application/octet-stream',
+            TTL: '86400',
+            Urgency: 'high',
+          },
+          body: await encrypt(text, keys.p256dh, keys.auth),
+        });
+        // The phone removed the app or turned alerts off.
+        if (r.status === 404 || r.status === 410) this.sql.exec('DELETE FROM phones WHERE dev = ?', dev);
+        else if (!r.ok) console.error('push refused', r.status, await r.text());
+        return r.ok;
+      } catch (e) { console.error('push failed', e.message); return false; }
+    }));
+    return results.filter(Boolean).length;
+  }
+
+  async vapid(endpoint) {
+    const part = o => b64u(enc.encode(JSON.stringify(o)));
+    const head = part({ typ: 'JWT', alg: 'ES256' }) + '.' + part({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: SITE });
+    const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, this.signKey, enc.encode(head));
+    return `vapid t=${head}.${b64u(sig)}, k=${this.publicKey}`;
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const cors = { 'Access-Control-Allow-Origin': SITE, 'Access-Control-Allow-Headers': 'content-type, x-token', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Max-Age': '86400' };
+    const reply = (body, status = 200) => Response.json(body, { status, headers: cors });
+    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
+    const path = new URL(request.url).pathname;
+    if (path === '/') return new Response('The alert sender is running. Copy this page\'s address and send it to Claude.', { headers: cors });
+
+    const hash = await crypto.subtle.digest('SHA-256', enc.encode(request.headers.get('x-token') || ''));
+    if ([...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('') !== TOKEN_HASH) return reply({ error: 'locked' }, 403);
+
+    const phones = env.PHONES.get(env.PHONES.idFromName('us'));
+    if (path === '/key' && request.method === 'GET') return reply({ key: await phones.key() });
+    if (request.method !== 'POST') return reply({ error: 'not found' }, 404);
+    const body = await request.json().catch(() => null);
+    if (!body || !Object.hasOwn(NAME, body.who)) return reply({ error: 'bad request' }, 400);
+    if (path === '/phone') {
+      if (!/^[\w-]{8,64}$/.test(body.dev) || !validSub(body.sub)) return reply({ error: 'bad phone' }, 400);
+      return reply(await phones.save(body.who, body.dev, body.sub));
+    }
+    if (path === '/ping') {
+      if (body.kind !== 'miss' && body.kind !== 'note') return reply({ error: 'bad kind' }, 400);
+      return reply(await phones.ping(body.who, body.kind));
+    }
+    return reply({ error: 'not found' }, 404);
+  },
+};

@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>100 love notes</title>
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Love notes"><meta name="theme-color" content="#0d0408">
+<script src="../us/alerts.js"></script>
 <script>if(!/[?&](in|d|g)=/.test(location.search))location.replace('../us/'+(/[?&]me=m/.test(location.search)?'?me=m':''));</script>
 <script>(function(){var m=/[?&]me=m/.test(location.search)||(function(){try{return localStorage.getItem('who')==='m'}catch(e){}})();var l=document.createElement('link');l.rel='manifest';l.href=m?'manifest-m.webmanifest':'manifest.webmanifest';document.head.appendChild(l)})()</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
@@ -517,7 +518,7 @@ function scratch(i){
   const check=()=>{const d=c.getImageData(0,0,cv.width,cv.height).data;let clear=0,tot=0;for(let k=3;k<d.length;k+=64){tot++;if(d[k]===0)clear++}
     if(clear/tot>.45)reveal()};
   const reveal=()=>{if(doneS)return;doneS=true;cv.style.opacity=0;setTimeout(()=>cv.style.display='none',600);buzz([30,40,30]);petals(GOLD.has(i)?110:60,GOLD.has(i));
-    opened.add(i);save();$('acts').classList.add('on');if(ME==='s'){rdMark(i)}};
+    const first=!opened.has(i);opened.add(i);save();$('acts').classList.add('on');if(ME==='s'){rdMark(i);if(first&&!peek)Alerts.send(ME,'note')}};
   cv.onpointerdown=e=>{down=true;last=null;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);draw(e)};
   cv.onpointermove=draw;cv.onpointerup=cv.onpointercancel=()=>{down=false;last=null};
 }
@@ -558,12 +559,9 @@ if(qp==='m'||qp==='s')localStorage.setItem('who',qp);
 const ME=localStorage.getItem('who')||'s', OT=ME==='s'?'m':'s';
 const NAME={s:'Sushi',m:'Mohammad'}, PR={s:'her',m:'him'};
 const NBASE='https://abacus.jasoncameron.dev';
-const PUSH='';
 const OWNK=ME==='s'?'miss':'miss-m',OTK=ME==='s'?'miss-m':'miss';
-const SENDT=ME==='s'?(TOPIC+'-m'):'missyou-sushi-8346';
-function sendPush(){try{fetch(NT,{method:'POST',body:JSON.stringify({topic:SENDT,title:NAME[ME]+' is missing you 🤍',message:'Open the app 💓',tags:['heart'],priority:5})}).catch(function(){})}catch(e){}}
-function missPress(){try{new Image().src=NBASE+'/hit/forsushi-mns8346/'+OWNK+'?cb='+Date.now()}catch(e){}try{sendPush()}catch(e){}}
-function missNotify(away){const m=NAME[OT]+' is missing you 🤍';try{buzz([30,50,30])}catch(e){}try{if('Notification'in window&&Notification.permission==='granted'){new Notification(m,{body:away?'while you were away 💓':'right now 💓',tag:'miss'})}}catch(e){}try{toast(away?NAME[OT]+' missed you while you were away 🤍':m)}catch(e){}}
+function missPress(){try{new Image().src=NBASE+'/hit/forsushi-mns8346/'+OWNK+'?cb='+Date.now()}catch(e){}Alerts.send(ME,'miss')}
+function missNotify(away){const m=NAME[OT]+' is missing you 🤍';try{buzz([30,50,30])}catch(e){}try{toast(away?NAME[OT]+' missed you while you were away 🤍':m)}catch(e){}}
 (function(){let last=null;try{last=localStorage.getItem('msnOT')}catch(e){}const poll=first=>fetch(NBASE+'/get/forsushi-mns8346/'+OTK).then(r=>r.json()).then(d=>{const n=+(d&&d.value)||0,prev=last==null?null:+last;last=String(n);try{localStorage.setItem('msnOT',last)}catch(e){}if(prev!=null&&n>prev)missNotify(first)}).catch(()=>{});poll(true);setInterval(()=>poll(false),15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(false)})})();
 $('tOtherL').innerHTML=PR[OT]+' <b id="tOther">0</b>';
 $('missHint').textContent=`Tap whenever you miss ${PR[OT]}. A photo and a little line pop out, just for you.`;
@@ -661,18 +659,12 @@ function live(){return;try{const es=new EventSource(NT+TOPIC+','+TOPIC+'-p/sse')
 function here(){if(document.visibilityState==='visible')post(TOPIC+'-p','.','here,'+ME,true)}
 function floatHearts(n){const W=fx.width,H=fx.height,dp=devicePixelRatio;for(let k=0;k<n;k++)P.push({h:true,x:W*(.2+Math.random()*.6),y:H+20*dp,vx:(Math.random()-.5)*2*dp,vy:-(4+Math.random()*4)*dp,s:(10+Math.random()*10)*dp,r:(Math.random()-.5)*.6,vr:0,c:['#e58fa7','#c0466b','#f7c9d4'][k%3],l:1.2,up:true});if(!run){run=true;requestAnimationFrame(step)}}
 tally();pres();setInterval(pres,20e3);readSt();if(ME==='s'&&!peek)aLog('Opened the page');actFeed();setInterval(actFeed,45e3);(function(){
-  const VK='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc', MYT=ME==='s'?'missyou-sushi-8346':TOPIC+'-m';
-  const box=$('bell'),btn=$('bellB'),tip=$('bellS');if(peek||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
+  const box=$('bell'),btn=$('bellB'),tip=$('bellS');if(!Alerts.ready||peek||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;
   const ask=ME==='s'?'🔔 Ring my phone when he misses me':'🔔 Ring my phone when she misses me or reads a note';
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent), home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-  const can='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
-  const key=()=>Uint8Array.from(atob(VK.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const can=Alerts.supported;
   const say=h=>{tip.innerHTML=h;tip.style.display=''};
-  async function arm(){const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
-    const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key()});
-    const j=JSON.parse(JSON.stringify(sub));
-    const r=await fetch(NT+'v1/webpush',{method:'POST',body:JSON.stringify({endpoint:j.endpoint,auth:j.keys.auth,p256dh:j.keys.p256dh,topics:[MYT]})});
-    if(!r.ok)throw new Error('server '+r.status)}
+  const arm=()=>Alerts.arm(ME);
   const on=()=>{btn.textContent='🔔 Phone alerts are on ✓';btn.disabled=true;btn.style.opacity=.6;tip.style.display='none'};
   box.style.display='';btn.textContent=ask;
   if(can&&Notification.permission==='granted'){arm().then(on).catch(()=>{});}
