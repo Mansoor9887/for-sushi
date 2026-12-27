@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Us</title>
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Us"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d0408">
+<script src="alerts.js"></script>
 <script>(function(){var m=/[?&]me=m/.test(location.search)||(function(){try{return localStorage.getItem('who')==='m'}catch(e){}})();var l=document.createElement('link');l.rel='manifest';l.href=m?'manifest-m.webmanifest':'manifest.webmanifest';document.head.appendChild(l)})()</script>
 <link rel="icon" href="icon-180.png">
 <style>
@@ -92,12 +93,9 @@ const kNow=()=>new Date(Date.now()+5*36e5),kDay=()=>{const k=kNow();return Date.
 const toast=s=>{const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3200)};
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const NBASE='https://abacus.jasoncameron.dev';
-const PUSH='';
 const OWNK=ME==='s'?'miss':'miss-m',OTK=ME==='s'?'miss-m':'miss';
-const SENDT=ME==='s'?(TOPIC+'-m'):'missyou-sushi-8346';
-function sendPush(){try{fetch(NT,{method:'POST',body:JSON.stringify({topic:SENDT,title:NAME[ME]+' is missing you 🤍',message:'Open the app 💓',tags:['heart'],priority:5})}).catch(function(){})}catch(e){}}
-function missPress(){try{new Image().src=NBASE+'/hit/forsushi-mns8346/'+OWNK+'?cb='+Date.now()}catch(e){}try{sendPush()}catch(e){}}
-function missNotify(away){const m=NAME[OT]+' is missing you 🤍';try{buzz([30,50,30])}catch(e){}try{if('Notification'in window&&Notification.permission==='granted'){new Notification(m,{body:away?'while you were away 💓':'right now 💓',tag:'miss'})}}catch(e){}try{toast(away?NAME[OT]+' missed you while you were away 🤍':m)}catch(e){}}
+function missPress(){try{new Image().src=NBASE+'/hit/forsushi-mns8346/'+OWNK+'?cb='+Date.now()}catch(e){}Alerts.send(ME,'miss')}
+function missNotify(away){const m=NAME[OT]+' is missing you 🤍';try{buzz([30,50,30])}catch(e){}try{toast(away?NAME[OT]+' missed you while you were away 🤍':m)}catch(e){}}
 (function(){let last=null;try{last=localStorage.getItem('msnOT')}catch(e){}const poll=first=>fetch(NBASE+'/get/forsushi-mns8346/'+OTK).then(r=>r.json()).then(d=>{const n=+(d&&d.value)||0,prev=last==null?null:+last;last=String(n);try{localStorage.setItem('msnOT',last)}catch(e){}if(prev!=null&&n>prev)missNotify(first)}).catch(()=>{});poll(true);setInterval(()=>poll(false),15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(false)})})();
 // countdown + note line
 function head(){const d=Math.round((Date.UTC(2027,3,2)-kDay())/864e5),T=Math.round((kDay()-Date.UTC(2026,11,23))/864e5);
@@ -127,14 +125,9 @@ function handle(m,live){const t=m.tags||[];if(m.event&&m.event!=='message')retur
   if(live){toast(NAME[OT]+' is missing you right now 🤍');buzz([30,50,30]);hearts(10)}}
 // alerts + install
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-const can='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,secure=location.protocol==='https:'||location.hostname==='localhost';
-const VK='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc',MYT=ME==='s'?'missyou-sushi-8346':TOPIC+'-m';
-async function arm(){const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
-  const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(VK.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))});
-  const j=JSON.parse(JSON.stringify(sub));const r=await fetch(NT+'v1/webpush',{method:'POST',body:JSON.stringify({endpoint:j.endpoint,auth:j.keys.auth,p256dh:j.keys.p256dh,topics:[MYT]})});if(!r.ok)throw new Error('server '+r.status)}
-const bell=$('bell');
-bell.style.display='none';if(true){if(Notification.permission==='granted'){arm().catch(()=>{})}else if(Notification.permission==='default'){bell.style.display='';bell.textContent='🔔 Ring me';
-  bell.onclick=async()=>{try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Alerts are blocked. Turn them on in Settings.');return}bell.textContent='…';await arm();bell.style.display='none';toast('Done 🩷 your phone will ring when '+NAME[OT]+' misses you')}catch(e){bell.textContent='🔔 Ring me';toast('That did not work. Try once more.')}}}}
+const bell=$('bell');bell.style.display='none';
+if(Alerts.ready&&Alerts.supported){if(Notification.permission==='granted'){Alerts.arm(ME).catch(()=>{})}else if(Notification.permission==='default'){bell.style.display='';bell.textContent='🔔 Ring me';
+  bell.onclick=async()=>{try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Alerts are blocked. Turn them on in Settings.');return}bell.textContent='…';await Alerts.arm(ME);bell.style.display='none';toast('Done 🩷 your phone will ring when '+NAME[OT]+' misses you')}catch(e){bell.textContent='🔔 Ring me';toast('That did not work. Try once more.')}}}}
 let dip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!home)showIns()});
 function showIns(){return;const k=new Date().toDateString();if(home||localStorage.getItem('insD')===k)return;
   if(ios){$('insT').innerHTML='One step and I live on your Home Screen like an app, with my own heart icon:<br>1. Tap the <b>Share</b> button at the bottom of Safari.<br>2. Tap <b>Add to Home Screen</b>, then <b>Add</b>.';$('insB').onclick=()=>{localStorage.setItem('insD',k);$('ins').classList.remove('on')}}
