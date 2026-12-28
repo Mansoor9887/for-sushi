@@ -14,11 +14,18 @@ const NAME = { s: 'Sushi', m: 'Mohammad' };
 const TEXT = {
   miss: who => [`${NAME[who]} is missing you 🤍`, 'Open the app 💓'],
   note: who => [`${NAME[who]} opened your love note 💌`, 'Just now 🩷'],
+  sync: who => ['Same second, same dil 💞', `You and ${NAME[who === 's' ? 'm' : 's']} missed each other at the same moment. Open it 🔥`],
   hello: () => ['Alerts are on 🩷', 'This is how your phone will ring.'],
 };
 // Many taps in a row ring once: Apple drops senders that flood a phone.
 const BURST_MS = 5000;
 const MAX_PHONES = 4;
+// Both tapping within this time counts as "in sync". It then rests, so it stays special.
+const SYNC_MS = 2 * 60e3;
+const SYNC_REST_MS = 30 * 60e3;
+// How long our glass stays open after an in-sync moment, and how many marks it keeps.
+const GLASS_MS = 24 * 3600e3;
+const MAX_MARKS = 400;
 
 const enc = new TextEncoder();
 const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -66,7 +73,9 @@ export class Phones extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS phones (dev TEXT PRIMARY KEY, who TEXT, sub TEXT, seen INTEGER)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS marks (seq INTEGER PRIMARY KEY AUTOINCREMENT, who TEXT, points TEXT)');
     this.last = {};
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     ctx.blockConcurrencyWhile(async () => {
       let jwk = await ctx.storage.get('vapid');
       if (!jwk) {
@@ -100,15 +109,96 @@ export class Phones extends DurableObject {
   }
 
   async ping(who, kind) {
-    const now = Date.now(), slot = who + kind;
+    const now = Date.now(), slot = who + kind, other = who === 's' ? 'm' : 's';
+    const together = kind === 'miss' && await this.together(who, other, now);
+    if (together) return { sent: await this.pushSync(), sync: together };
     if (now - (this.last[slot] || 0) < BURST_MS) return { sent: 0, merged: true };
     this.last[slot] = now;
-    const other = who === 's' ? 'm' : 's';
     const phones = this.sql.exec('SELECT dev, sub FROM phones WHERE who = ?', other).toArray();
     const sent = await this.push(phones, kind, who);
     await this.note(`${kind} from ${who}`, { phones: phones.length, sent });
     return { sent };
   }
+
+  // The time of this sync if the tap completes one. Only each one's latest tap is kept.
+  async together(who, other, now) {
+    const store = this.ctx.storage;
+    const [theirs = 0, last = 0] = await Promise.all([store.get('tap:' + other), store.get('sync')]);
+    if (now - last < SYNC_REST_MS) return null;
+    if (now - theirs > SYNC_MS) { await store.put('tap:' + who, now); return null; }
+    await store.put('sync', now);
+    await store.delete(['tap:s', 'tap:m']);
+    return now;
+  }
+
+  async pushSync() {
+    const phones = this.sql.exec('SELECT dev, who, sub FROM phones').toArray();
+    const sent = await Promise.all(phones.map(p => this.push([p], 'sync', p.who)));
+    const total = sent.reduce((a, b) => a + b, 0);
+    await this.note('sync', { phones: phones.length, sent: total });
+    return total;
+  }
+
+  async lastSync() { return { sync: await this.ctx.storage.get('sync') || null }; }
+
+  // ----- Our glass: both phones share one foggy glass, live. -----
+  // Marks stay on it, so whoever comes later sees where the other one touched.
+  async fetch(request) {
+    const sync = await this.ctx.storage.get('sync') || 0;
+    if (Date.now() - sync > GLASS_MS) return new Response('no glass', { status: 404 });
+    let glass = await this.ctx.storage.get('glass');
+    if (!glass || glass.id !== sync) glass = await this.freshGlass(sync, 0);
+    const who = new URL(request.url).searchParams.get('who');
+    const [client, server] = Object.values(new WebSocketPair());
+    this.ctx.acceptWebSocket(server, [who]);
+    server.send(this.view(glass));
+    this.tell(who, { t: 'here' });
+    return new Response(null, { status: 101, webSocket: client, headers: { 'Sec-WebSocket-Protocol': request.headers.get('Sec-WebSocket-Protocol') } });
+  }
+
+  async freshGlass(id, n) {
+    const glass = { id, n, clear: false };
+    this.sql.exec('DELETE FROM marks');
+    await this.ctx.storage.put('glass', glass);
+    return glass;
+  }
+
+  view(glass) {
+    const marks = this.sql.exec('SELECT who, points FROM marks ORDER BY seq').toArray().map(m => ({ who: m.who, points: JSON.parse(m.points) }));
+    return JSON.stringify({ t: 'glass', ...glass, marks, here: Object.keys(NAME).filter(w => this.ctx.getWebSockets(w).some(ws => ws.readyState === 1)) });
+  }
+
+  // To the other one's phones.
+  tell(who, message) {
+    const text = JSON.stringify(message);
+    for (const ws of this.ctx.getWebSockets(who === 's' ? 'm' : 's')) try { ws.send(text); } catch {}
+  }
+
+  async webSocketMessage(ws, raw) {
+    if (typeof raw !== 'string' || raw.length > 4000) return;
+    let m;
+    try { m = JSON.parse(raw); } catch { return; }
+    const [who] = this.ctx.getTags(ws), spot = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+    if (m.t === 'move' && spot(m.p)) this.tell(who, { t: 'move', p: m.p, start: !!m.start });
+    else if (m.t === 'up') {
+      this.tell(who, { t: 'up' });
+      const full = this.sql.exec('SELECT COUNT(*) AS n FROM marks').one().n >= MAX_MARKS;
+      if (!full && Array.isArray(m.points) && m.points.length && m.points.every(spot)) this.sql.exec('INSERT INTO marks (who, points) VALUES (?, ?)', who, JSON.stringify(m.points));
+    } else if (m.t === 'clear' || m.t === 'fog') {
+      let glass = await this.ctx.storage.get('glass');
+      if (!glass || glass.clear === (m.t === 'clear')) return;
+      if (m.t === 'clear') { glass.clear = true; await this.ctx.storage.put('glass', glass); }
+      else glass = await this.freshGlass(glass.id, glass.n + 1);
+      for (const w of this.ctx.getWebSockets()) try { w.send(m.t === 'clear' ? '{"t":"clear"}' : this.view(glass)); } catch {}
+    }
+  }
+
+  webSocketClose(ws) {
+    const [who] = this.ctx.getTags(ws);
+    if (!this.ctx.getWebSockets(who).some(w => w !== ws && w.readyState === 1)) this.tell(who, { t: 'gone' });
+  }
+
+  webSocketError(ws) { this.webSocketClose(ws); }
 
   // Rings Mohammad's phones only.
   test() {
@@ -163,9 +253,17 @@ export default {
       if (action === 'test') await phones.test();
       return reply(await phones.status().catch(e => ({ failed: `${e.name}: ${e.message}` })));
     }
+    if (path === '/glass') {
+      // A browser can't add headers to a WebSocket, so the token comes as its protocol.
+      const allowed = request.headers.get('Origin') === SITE && await sha(request.headers.get('Sec-WebSocket-Protocol') || '') === TOKEN_HASH;
+      if (!allowed || !Object.hasOwn(NAME, new URL(request.url).searchParams.get('who'))) return reply({ error: 'locked' }, 403);
+      if (request.headers.get('Upgrade') !== 'websocket') return reply({ error: 'not found' }, 404);
+      return phones.fetch(request);
+    }
     if (await sha(request.headers.get('x-token') || '') !== TOKEN_HASH) return reply({ error: 'locked' }, 403);
 
     if (path === '/key' && request.method === 'GET') return reply({ key: await phones.key() });
+    if (path === '/sync' && request.method === 'GET') return reply(await phones.lastSync());
     if (request.method !== 'POST') return reply({ error: 'not found' }, 404);
     const body = await request.json().catch(() => null);
     if (!body || !Object.hasOwn(NAME, body.who)) return reply({ error: 'bad request' }, 400);

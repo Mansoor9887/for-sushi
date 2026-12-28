@@ -85,5 +85,7 @@ window.Alerts = (() => {
     if (hiddenAt && Date.now() - hiddenAt > 30 * 60e3) location.reload();
     else if (failed) arm(failed).catch(() => {});
   });
-  return { ready: !!RELAY, supported, arm, send };
+  const lastSync = () => RELAY ? call('/sync') : Promise.resolve({});
+  const glass = async who => new WebSocket((await getRelay()).replace(/^http/, 'ws') + '/glass?who=' + who, await getToken());
+  return { glass, lastSync, ready: !!RELAY, supported, arm, send };
 })();
