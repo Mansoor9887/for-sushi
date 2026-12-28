@@ -86,5 +86,6 @@ window.Alerts = (() => {
     else if (failed) arm(failed).catch(() => {});
   });
   const lastSync = () => RELAY ? call('/sync') : Promise.resolve({});
-  return { lastSync, ready: !!RELAY, supported, arm, send };
+  const glass = async who => new WebSocket((await getRelay()).replace(/^http/, 'ws') + '/glass?who=' + who, await getToken());
+  return { glass, lastSync, ready: !!RELAY, supported, arm, send };
 })();

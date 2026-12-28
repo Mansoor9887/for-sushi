@@ -1,7 +1,9 @@
 // The in-sync moment for us/ and 100/: both tapped "I miss you" within two minutes.
 // Two heartbeats meet, a couple photo opens inside the heart, and each phone
-// gets one line of the same couplet. Add ?sync=1 to a page's address to preview it.
+// gets one line of the same couplet. Then our glass opens (glass.js).
+// Add ?sync=1 to a page's address to preview it, with a pretend other finger.
 window.InSync = (() => {
+  const HERE = document.currentScript.src;
   // Photo, then where the two of us are in it (centre x, centre y, half width, as parts of its width/height).
   const PHOTOS = [['c_mintselfie', .41, .45, .4], ['c_end', .48, .25, .21], ['z_couplesofa', .525, .39, .37], ['c_night', .54, .275, .2],
     ['c_nikahlaugh', .5, .34, .19], ['r_stage', .435, .365, .15], ['c_mintgarden', .455, .41, .14], ['c_mintrest', .5, .315, .14], ['n_sher3', .4, .28, .28]];
@@ -27,7 +29,6 @@ window.InSync = (() => {
 #insync canvas{position:absolute;inset:0;width:100%;height:100%}
 #insync .hw{position:relative;width:min(78vw,40vh,360px);transform:scale(0);filter:drop-shadow(0 0 26px rgba(255,61,129,.75))}
 #insync.meet .hw{animation:isOpen .7s cubic-bezier(.2,1.6,.4,1) forwards,isBeat 1.1s ease-in-out .7s infinite}
-#insync.hold .hw{animation:isBeat .42s ease-in-out infinite;filter:drop-shadow(0 0 46px #ff3d81)}
 #insync svg{display:block;width:100%;overflow:visible}
 @keyframes isOpen{to{transform:scale(1)}}
 @keyframes isBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.07)}28%{transform:scale(1)}42%{transform:scale(1.05)}60%{transform:scale(1)}}
@@ -40,8 +41,38 @@ window.InSync = (() => {
 #insync.meet .hint{opacity:1}
 #insync .kiss{position:absolute;font-size:30px;pointer-events:none;animation:isUp 1.7s ease-out forwards}
 @keyframes isUp{from{opacity:1;transform:translate(-50%,0) scale(.6)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),-46vh) scale(1.3)}}
-@media (prefers-reduced-motion:reduce){#insync .hw,#insync.meet .hw,#insync.hold .hw{animation:none}#insync.meet .hw{transform:none}}`;
-  let page = null, open = false;
+#isBack{position:fixed;right:14px;bottom:max(18px,env(safe-area-inset-bottom));z-index:60;border:0;border-radius:99px;padding:12px 18px;background:linear-gradient(120deg,#ff3d81,#a00f35);color:#fff;font:500 15px Jost,-apple-system,sans-serif;box-shadow:0 0 22px rgba(255,61,129,.55)}
+@media (prefers-reduced-motion:reduce){#insync .hw,#insync.meet .hw{animation:none}#insync.meet .hw{transform:none}}`;
+  const GLASS_BACK_MS = 2 * 3600e3;
+  let page = null, open = false, glassJs = null;
+
+  const addCss = () => {
+    if (document.getElementById('insyncCss')) return;
+    const st = document.createElement('style'); st.id = 'insyncCss'; st.textContent = CSS; document.head.append(st);
+  };
+
+  // The photos go in the same order on both phones.
+  function openGlass(id, demo) {
+    const photos = PHOTOS.filter(p => page.has(p[0])), seed = Math.floor(id / 1000);
+    glassJs = glassJs || new Promise((ok, no) => {
+      const el = document.createElement('script');
+      el.src = new URL('glass.js', HERE); el.onload = ok; el.onerror = () => { glassJs = null; no(); };
+      document.head.append(el);
+    });
+    document.getElementById('isBack')?.remove();
+    open = true;
+    return glassJs.then(() => Glass.open({ who: page.who, src: page.src, demo, photo: n => photos[(seed + 1 + n) % photos.length], closed: () => { open = false; backButton(id, demo); } }))
+      .catch(() => { open = false; });
+  }
+
+  // A way back to the glass for a while after it was closed.
+  function backButton(id, demo) {
+    if (open || document.getElementById('isBack') || Date.now() - id > GLASS_BACK_MS) return;
+    addCss();
+    const b = document.createElement('button');
+    b.id = 'isBack'; b.textContent = 'Our glass 🔥'; b.onclick = () => openGlass(id, demo);
+    document.body.append(b);
+  }
 
   // One heartbeat, x from 0 to 1, height from -1 to 1.
   const beat = x => {
@@ -90,19 +121,17 @@ window.InSync = (() => {
   }
 
   // Both phones pick from the same number, so they show the same photo and couplet.
-  function play(id) {
+  function play(id, demo) {
     if (open || !page) return;
     open = true;
     const seed = Math.floor(id / 1000), couplet = COUPLETS[seed % COUPLETS.length];
     const photos = PHOTOS.filter(p => page.has(p[0])), photo = photos[seed % photos.length];
     const hers = page.who === 's', other = hers ? 'Mohammad' : 'Sushi';
-    if (!document.getElementById('insyncCss')) {
-      const st = document.createElement('style'); st.id = 'insyncCss'; st.textContent = CSS; document.head.append(st);
-    }
+    addCss();
     const root = document.createElement('div');
     root.id = 'insync';
     root.innerHTML = `<canvas></canvas><div class="hw"><svg viewBox="0 0 100 92"><defs><clipPath id="isClip"><path d="${HEART}"/></clipPath><linearGradient id="isFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff3d81"/><stop offset="1" stop-color="#8a0a2e"/></linearGradient></defs><path d="${HEART}" fill="url(#isFill)"/><g clip-path="url(#isClip)"></g><path d="${HEART}" fill="none" stroke="#ff3d81" stroke-width="1.6"/></svg></div>
-<div class="tx"><h3>Same second, same dil</h3><p></p><small></small></div><div class="hint">hold the heart 💋 tap outside to close</div>`;
+<div class="tx"><h3>Same second, same dil</h3><p></p><small></small></div><div class="hint">tap to touch the glass 🔥</div>`;
     root.querySelector('p').textContent = couplet[hers ? 0 : 1];
     root.querySelector('small').textContent = hers ? `The next line is on ${other}'s phone 😛` : `The first line is on ${other}'s phone 😛`;
     document.body.append(root);
@@ -121,25 +150,22 @@ window.InSync = (() => {
     });
     if (photo) page.src('t', photo[0]).then(show).catch(() => {}).then(() => page.src('f', photo[0])).then(show).catch(() => {});
 
-    const close = () => { root.classList.remove('on'); setTimeout(() => { root.remove(); open = false; }, 350); };
-    const heart = root.querySelector('.hw');
-    let more = 0;
-    const stop = () => { clearInterval(more); root.classList.remove('hold'); };
-    heart.addEventListener('pointerdown', e => {
-      e.stopPropagation(); stop(); root.classList.add('hold'); kisses(root, e.clientX, e.clientY, 3);
-      more = setInterval(() => root.isConnected ? kisses(root, e.clientX, e.clientY, 2) : stop(), 260);
-    });
-    for (const ev of ['pointerup', 'pointercancel']) root.addEventListener(ev, stop);
-    // Leftover taps on "I miss you" must not close it before it has been seen.
+    let gone = false;
+    const goOn = () => {
+      if (gone) return;
+      gone = true;
+      openGlass(id, demo).then(() => { root.classList.remove('on'); setTimeout(() => root.remove(), 350); });
+    };
+    // Leftover taps on "I miss you" must not skip it before it has been seen.
     let ready = false;
-    heart.addEventListener('click', e => e.stopPropagation());
-    root.addEventListener('click', () => { if (ready) close(); });
+    root.addEventListener('click', () => { if (ready) goOn(); });
 
     void root.offsetWidth; root.classList.add('on');
     const meet = () => {
       root.classList.add('meet');
       kisses(root, innerWidth / 2, innerHeight * .5, 9);
       setTimeout(() => { ready = true; }, 1200);
+      setTimeout(goOn, 6500);
     };
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) meet(); else lines(root.querySelector('canvas'), meet);
   }
@@ -147,7 +173,8 @@ window.InSync = (() => {
   // Plays each in-sync moment once per phone, up to a day later if the app was closed.
   function heard(r) {
     const id = r && r.sync;
-    if (!id || !page || page.off || Date.now() - id > 864e5 || +localStorage.getItem('syncSeen') >= id) return;
+    if (!id || !page || page.off || Date.now() - id > 864e5) return;
+    if (+localStorage.getItem('syncSeen') >= id) { backButton(id); return; }
     localStorage.setItem('syncSeen', id);
     play(id);
   }
@@ -155,7 +182,7 @@ window.InSync = (() => {
 
   function init(p) {
     page = p;
-    if (new URLSearchParams(location.search).get('sync')) { setTimeout(() => play(Date.now()), 600); return; }
+    if (new URLSearchParams(location.search).get('sync')) { setTimeout(() => play(Date.now(), true), 600); return; }
     if (p.off) return;
     check();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
