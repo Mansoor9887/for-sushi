@@ -14,11 +14,15 @@ const NAME = { s: 'Sushi', m: 'Mohammad' };
 const TEXT = {
   miss: who => [`${NAME[who]} is missing you 🤍`, 'Open the app 💓'],
   note: who => [`${NAME[who]} opened your love note 💌`, 'Just now 🩷'],
+  sync: who => ['Same second, same dil 💞', `You and ${NAME[who === 's' ? 'm' : 's']} missed each other at the same moment. Open it 🔥`],
   hello: () => ['Alerts are on 🩷', 'This is how your phone will ring.'],
 };
 // Many taps in a row ring once: Apple drops senders that flood a phone.
 const BURST_MS = 5000;
 const MAX_PHONES = 4;
+// Both tapping within this time counts as "in sync". It then rests, so it stays special.
+const SYNC_MS = 2 * 60e3;
+const SYNC_REST_MS = 30 * 60e3;
 
 const enc = new TextEncoder();
 const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -100,15 +104,37 @@ export class Phones extends DurableObject {
   }
 
   async ping(who, kind) {
-    const now = Date.now(), slot = who + kind;
+    const now = Date.now(), slot = who + kind, other = who === 's' ? 'm' : 's';
+    const together = kind === 'miss' && await this.together(who, other, now);
+    if (together) return { sent: await this.pushSync(), sync: together };
     if (now - (this.last[slot] || 0) < BURST_MS) return { sent: 0, merged: true };
     this.last[slot] = now;
-    const other = who === 's' ? 'm' : 's';
     const phones = this.sql.exec('SELECT dev, sub FROM phones WHERE who = ?', other).toArray();
     const sent = await this.push(phones, kind, who);
     await this.note(`${kind} from ${who}`, { phones: phones.length, sent });
     return { sent };
   }
+
+  // The time of this sync if the tap completes one. Only each one's latest tap is kept.
+  async together(who, other, now) {
+    const store = this.ctx.storage;
+    const [theirs = 0, last = 0] = await Promise.all([store.get('tap:' + other), store.get('sync')]);
+    if (now - last < SYNC_REST_MS) return null;
+    if (now - theirs > SYNC_MS) { await store.put('tap:' + who, now); return null; }
+    await store.put('sync', now);
+    await store.delete(['tap:s', 'tap:m']);
+    return now;
+  }
+
+  async pushSync() {
+    const phones = this.sql.exec('SELECT dev, who, sub FROM phones').toArray();
+    const sent = await Promise.all(phones.map(p => this.push([p], 'sync', p.who)));
+    const total = sent.reduce((a, b) => a + b, 0);
+    await this.note('sync', { phones: phones.length, sent: total });
+    return total;
+  }
+
+  async lastSync() { return { sync: await this.ctx.storage.get('sync') || null }; }
 
   // Rings Mohammad's phones only.
   test() {
@@ -166,6 +192,7 @@ export default {
     if (await sha(request.headers.get('x-token') || '') !== TOKEN_HASH) return reply({ error: 'locked' }, 403);
 
     if (path === '/key' && request.method === 'GET') return reply({ key: await phones.key() });
+    if (path === '/sync' && request.method === 'GET') return reply(await phones.lastSync());
     if (request.method !== 'POST') return reply({ error: 'not found' }, 404);
     const body = await request.json().catch(() => null);
     if (!body || !Object.hasOwn(NAME, body.who)) return reply({ error: 'bad request' }, 400);

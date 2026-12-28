@@ -85,5 +85,6 @@ window.Alerts = (() => {
     if (hiddenAt && Date.now() - hiddenAt > 30 * 60e3) location.reload();
     else if (failed) arm(failed).catch(() => {});
   });
-  return { ready: !!RELAY, supported, arm, send };
+  const lastSync = () => RELAY ? call('/sync') : Promise.resolve({});
+  return { lastSync, ready: !!RELAY, supported, arm, send };
 })();

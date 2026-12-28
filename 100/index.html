@@ -3,6 +3,7 @@
 <title>100 love notes</title>
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Love notes"><meta name="theme-color" content="#0d0408">
 <script src="../us/alerts.js"></script>
+<script src="../us/sync.js"></script>
 <script src="../us/deck.js"></script>
 <script>if(!/[?&](in|d|g)=/.test(location.search))location.replace('../us/'+(/[?&]me=m/.test(location.search)?'?me=m':''));</script>
 <script>(function(){var m=/[?&]me=m/.test(location.search)||(function(){try{return localStorage.getItem('who')==='m'}catch(e){}})();var l=document.createElement('link');l.rel='manifest';l.href=m?'manifest-m.webmanifest':'manifest.webmanifest';document.head.appendChild(l)})()</script>
@@ -585,9 +586,10 @@ const ME=localStorage.getItem('who')||'s', OT=ME==='s'?'m':'s';
 const NAME={s:'Sushi',m:'Mohammad'}, PR={s:'her',m:'him'};
 const NBASE='https://abacus.jasoncameron.dev';
 const OWNK=ME==='s'?'miss':'miss-m',OTK=ME==='s'?'miss-m':'miss';
-function missPress(){try{new Image().src=NBASE+'/hit/forsushi-mns8346/'+OWNK+'?cb='+Date.now()}catch(e){}Alerts.send(ME,'miss')}
+function missPress(){try{new Image().src=NBASE+'/hit/forsushi-mns8346/'+OWNK+'?cb='+Date.now()}catch(e){}Alerts.send(ME,'miss').then(InSync.heard)}
+InSync.init({who:ME,off:!!peek,has:n=>!!D.m['t/'+n],src:(k,n)=>D.m[k+'/'+n]?MU(k+'/'+n):Promise.reject()});
 function missNotify(away){const m=NAME[OT]+' is missing you 🤍';try{buzz([30,50,30])}catch(e){}try{toast(away?NAME[OT]+' missed you while you were away 🤍':m)}catch(e){}}
-(function(){let last=null;try{last=localStorage.getItem('msnOT')}catch(e){}const poll=first=>fetch(NBASE+'/get/forsushi-mns8346/'+OTK).then(r=>r.json()).then(d=>{const n=+(d&&d.value)||0,prev=last==null?null:+last;last=String(n);try{localStorage.setItem('msnOT',last)}catch(e){}if(prev!=null&&n>prev)missNotify(first)}).catch(()=>{});poll(true);setInterval(()=>poll(false),15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(false)})})();
+(function(){let last=null;try{last=localStorage.getItem('msnOT')}catch(e){}const poll=first=>fetch(NBASE+'/get/forsushi-mns8346/'+OTK).then(r=>r.json()).then(d=>{const n=+(d&&d.value)||0,prev=last==null?null:+last;last=String(n);try{localStorage.setItem('msnOT',last)}catch(e){}if(prev!=null&&n>prev){missNotify(first);InSync.check()}}).catch(()=>{});poll(true);setInterval(()=>poll(false),15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(false)})})();
 $('tOtherL').innerHTML=PR[OT]+' <b id="tOther">0</b>';
 $('missHint').textContent=`Tap whenever you miss ${PR[OT]}. A photo and a little line pop out, just for you.`;
 const kday=()=>{const k=new Date(Date.now()+5*36e5);return k.toISOString().slice(0,10)};
@@ -649,8 +651,7 @@ $('hb').onclick=()=>{
   floatHearts(6);
   missPress();
   missMoment();
-  if(now-S.lastOt<60e3&&(S.syncedAt||0)<S.lastOt){S.syncedAt=now;inSync()}
-  else{$('hbTxt').textContent='sent ♥';setTimeout(()=>$('hbTxt').textContent='I miss you',1600)}
+  {$('hbTxt').textContent='sent ♥';setTimeout(()=>$('hbTxt').textContent='I miss you',1600)}
 };
 function handle(m,live){
   if(m.event!=='message'||!m.tags)return;
