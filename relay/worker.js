@@ -1,11 +1,14 @@
 // Rings the other phone when one of us taps "I miss you".
 // The pages call this worker, and it sends a Web Push straight to Apple / Google.
-// It keeps one row per phone and its own signing key. It does not log taps.
+// It keeps one row per phone, its own signing key, and only the latest result of
+// each step (for /status, to find out why a phone did not ring).
 import { DurableObject } from 'cloudflare:workers';
 
 const SITE = 'https://mansoor9887.github.io';
 // SHA-256 of the token that the pages derive after our password unlocks them.
 const TOKEN_HASH = 'ce16befafc03b4d64b6383a07ed5a7149d00cb34ca3264da7babc4a6b2336821';
+// SHA-256 of the private word at the end of the /status/ address.
+const STATUS_HASH = '158bd3abd8863d76070b6f64383759b35e2935a268b6067767116fbd5e5e0d4e';
 const PUSH_HOSTS = /(^|\.)(push\.apple\.com|fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
 const NAME = { s: 'Sushi', m: 'Mohammad' };
 const TEXT = {
@@ -48,6 +51,8 @@ export async function encrypt(text, p256dh, auth) {
   return join(salt, new Uint8Array([0, 0, 16, 0, ours.length]), ours, body);
 }
 
+const sha = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(text)))].map(b => b.toString(16).padStart(2, '0')).join('');
+
 const validSub = s => {
   try {
     const u = new URL(s.endpoint);
@@ -76,6 +81,14 @@ export class Phones extends DurableObject {
 
   key() { return this.publicKey; }
 
+  note(step, detail) { return this.ctx.storage.put('last:' + step, { at: new Date().toISOString(), ...detail }); }
+
+  async status() {
+    const phones = this.sql.exec('SELECT who, sub, seen FROM phones').toArray()
+      .map(p => ({ who: p.who, via: new URL(JSON.parse(p.sub).endpoint).hostname, seen: new Date(p.seen).toISOString() }));
+    return { phones, last: Object.fromEntries(await this.ctx.storage.list({ prefix: 'last:' })) };
+  }
+
   async save(who, dev, sub) {
     const old = this.sql.exec('SELECT who, sub FROM phones WHERE dev = ?', dev).toArray()[0];
     const text = JSON.stringify({ endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } });
@@ -92,7 +105,9 @@ export class Phones extends DurableObject {
     this.last[slot] = now;
     const other = who === 's' ? 'm' : 's';
     const phones = this.sql.exec('SELECT dev, sub FROM phones WHERE who = ?', other).toArray();
-    return { sent: await this.push(phones, kind, who) };
+    const sent = await this.push(phones, kind, who);
+    await this.note(`${kind} from ${who}`, { phones: phones.length, sent });
+    return { sent };
   }
 
   async push(phones, kind, who) {
@@ -114,9 +129,9 @@ export class Phones extends DurableObject {
         });
         // The phone removed the app or turned alerts off.
         if (r.status === 404 || r.status === 410) this.sql.exec('DELETE FROM phones WHERE dev = ?', dev);
-        else if (!r.ok) console.error('push refused', r.status, await r.text());
+        await this.note(`push ${dev.slice(0, 6)}`, { kind, status: r.status, reason: r.ok ? '' : (await r.text()).slice(0, 200) });
         return r.ok;
-      } catch (e) { console.error('push failed', e.message); return false; }
+      } catch (e) { await this.note(`push ${dev.slice(0, 6)}`, { kind, reason: e.message }); return false; }
     }));
     return results.filter(Boolean).length;
   }
@@ -137,10 +152,10 @@ export default {
     const path = new URL(request.url).pathname;
     if (path === '/') return new Response('The alert sender is running. Copy this page\'s address and send it to Claude.', { headers: cors });
 
-    const hash = await crypto.subtle.digest('SHA-256', enc.encode(request.headers.get('x-token') || ''));
-    if ([...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('') !== TOKEN_HASH) return reply({ error: 'locked' }, 403);
-
     const phones = env.PHONES.get(env.PHONES.idFromName('us'));
+    if (path.startsWith('/status/') && await sha(path.slice(8)) === STATUS_HASH) return reply(await phones.status());
+    if (await sha(request.headers.get('x-token') || '') !== TOKEN_HASH) return reply({ error: 'locked' }, 403);
+
     if (path === '/key' && request.method === 'GET') return reply({ key: await phones.key() });
     if (request.method !== 'POST') return reply({ error: 'not found' }, 404);
     const body = await request.json().catch(() => null);
@@ -148,6 +163,10 @@ export default {
     if (path === '/phone') {
       if (!/^[\w-]{8,64}$/.test(body.dev) || !validSub(body.sub)) return reply({ error: 'bad phone' }, 400);
       return reply(await phones.save(body.who, body.dev, body.sub));
+    }
+    if (path === '/trouble') {
+      await phones.note(`trouble ${body.who}`, { text: String(body.text).slice(0, 200) });
+      return reply({ ok: true });
     }
     if (path === '/ping') {
       if (body.kind !== 'miss' && body.kind !== 'note') return reply({ error: 'bad kind' }, 400);
