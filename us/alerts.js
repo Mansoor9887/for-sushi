@@ -25,7 +25,6 @@ window.Alerts = (() => {
       method: body ? 'POST' : 'GET',
       headers: { 'content-type': 'application/json', 'x-token': await getToken() },
       body: body && JSON.stringify(body),
-      keepalive: !!body,
     });
     if (!r.ok) throw new Error('sender ' + r.status);
     return r.json();
@@ -40,8 +39,7 @@ window.Alerts = (() => {
     return id;
   }
 
-  // Call once permission is granted. Safe to repeat on every open.
-  async function arm(who) {
+  async function signUp(who) {
     await navigator.serviceWorker.register('sw.js');
     const reg = await navigator.serviceWorker.ready;
     const { key } = await call('/key');
@@ -59,6 +57,33 @@ window.Alerts = (() => {
     return call('/phone', { who, dev: device(), sub: sub.toJSON() });
   }
 
-  const send = (who, kind) => { if (RELAY) call('/ping', { who, kind }).catch(() => {}); };
+  // Call once permission is granted. Safe to repeat on every open.
+  let failed = null;
+  async function arm(who) {
+    try { const r = await signUp(who); failed = null; return r; }
+    catch (e) {
+      failed = who;
+      call('/trouble', { who, text: `sign-up: ${e.name}: ${e.message}` }).catch(() => {});
+      throw e;
+    }
+  }
+
+  // A tap on a weak connection gets two more tries.
+  async function send(who, kind) {
+    if (!RELAY) return;
+    for (const wait of [0, 2000, 6000]) {
+      await new Promise(r => setTimeout(r, wait));
+      try { return await call('/ping', { who, kind }); } catch (e) {}
+    }
+  }
+
+  // iPhones keep a Home Screen app open in the background for days, still running
+  // the old page. After a long break, load the current one.
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt > 30 * 60e3) location.reload();
+    else if (failed) arm(failed).catch(() => {});
+  });
   return { ready: !!RELAY, supported, arm, send };
 })();
