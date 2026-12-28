@@ -153,7 +153,9 @@ export default {
     if (path === '/') return new Response('The alert sender is running. Copy this page\'s address and send it to Claude.', { headers: cors });
 
     const phones = env.PHONES.get(env.PHONES.idFromName('us'));
-    if (path.startsWith('/status/') && await sha(path.slice(8)) === STATUS_HASH) return reply(await phones.status());
+    if (path.startsWith('/status/') && await sha(path.slice(8)) === STATUS_HASH) {
+      return reply(await phones.status().catch(e => ({ failed: `${e.name}: ${e.message}` })));
+    }
     if (await sha(request.headers.get('x-token') || '') !== TOKEN_HASH) return reply({ error: 'locked' }, 403);
 
     if (path === '/key' && request.method === 'GET') return reply({ key: await phones.key() });
