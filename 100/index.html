@@ -5,6 +5,7 @@
 <script src="../us/alerts.js"></script>
 <script src="../us/sync.js"></script>
 <script src="../us/deck.js"></script>
+<script src="bank.js"></script>
 <script>if(!/[?&](in|d|g)=/.test(location.search))location.replace('../us/'+(/[?&]me=m/.test(location.search)?'?me=m':''));</script>
 <script>(function(){var m=/[?&]me=m/.test(location.search)||(function(){try{return localStorage.getItem('who')==='m'}catch(e){}})();var l=document.createElement('link');l.rel='manifest';l.href=m?'manifest-m.webmanifest':'manifest.webmanifest';document.head.appendChild(l)})()</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
@@ -553,8 +554,12 @@ $('jarBtn').onclick=()=>{
   const wasNew=$('jarBtn').textContent==='Into the jar';
   $('modal').classList.remove('on');paint();
   if(wasNew){const jb=$('jarbox');jb.classList.remove('bump');void jb.offsetWidth;jb.classList.add('bump');
-    const m=MILES[opened.size];if(m){toast(m);setTimeout(()=>petals(90,true),300)}}
+    const m=MILES[opened.size];if(m){toast(m);setTimeout(()=>petals(90,true),300)}
+    if(cur===1&&(ME==='s'||peek))HusbandBank.after()}
 };
+// Husband Bank (bank.js): opens after she closes the 30 December note. ?bank=1 previews it and saves nothing.
+const bankPv=/[?&]bank=1/.test(location.search);
+setTimeout(()=>{if(ME!=='s'&&!peek&&!bankPv)return;HusbandBank.init({img:k=>MU(k),preview:!!peek||bankPv,ready:opened.has(1)});if(bankPv)HusbandBank.open()},0);
 $('modal').onclick=e=>{if(e.target.id==='modal'&&$('acts').classList.contains('on'))$('jarBtn').click()};
 $('jarbox').onclick=()=>{
   const ids=[...opened].filter(i=>N[i]).sort((a,b)=>b-a);
