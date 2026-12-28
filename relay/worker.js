@@ -110,6 +110,11 @@ export class Phones extends DurableObject {
     return { sent };
   }
 
+  // Rings Mohammad's phones only.
+  test() {
+    return this.push(this.sql.exec("SELECT dev, sub FROM phones WHERE who = 'm'").toArray(), 'hello', 'm');
+  }
+
   async push(phones, kind, who) {
     const [title, message] = TEXT[kind](who);
     const text = JSON.stringify({ message: { id: kind + Date.now(), title, message } });
@@ -153,7 +158,9 @@ export default {
     if (path === '/') return new Response('The alert sender is running. Copy this page\'s address and send it to Claude.', { headers: cors });
 
     const phones = env.PHONES.get(env.PHONES.idFromName('us'));
-    if (path.startsWith('/status/') && await sha(path.slice(8)) === STATUS_HASH) {
+    const [, page, word, action] = path.split('/');
+    if (page === 'status' && await sha(word || '') === STATUS_HASH) {
+      if (action === 'test') await phones.test();
       return reply(await phones.status().catch(e => ({ failed: `${e.name}: ${e.message}` })));
     }
     if (await sha(request.headers.get('x-token') || '') !== TOKEN_HASH) return reply({ error: 'locked' }, 403);
