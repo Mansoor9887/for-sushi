@@ -8,7 +8,7 @@ if (!fm.fileExists(dir)) fm.createDirectory(dir);
 const idxPath = fm.joinPath(dir, 'index.json');
 const readIdx = () => { try { return JSON.parse(fm.readString(idxPath)) || []; } catch (e) { return []; } };
 
-const VER = 'v8';
+const VER = 'v9';
 const KEYNAME = 'us-widget-key';
 const sleep = ms => new Promise(r => Timer.schedule(ms, false, r));
 // AES-256-GCM decrypt without the tag check (CTR part only). Input: bytes = iv(12) + ciphertext + tag(16).
@@ -128,6 +128,21 @@ async function getBin(url) {
   const d = await r.load();
   return fromB64(d.toBase64String());
 }
+// The newest line not shown yet for this photo. The widget redraws a few times per photo, so one slot keeps one line.
+function freshLine(id, cs, slot) {
+  if (!cs.length) return '';
+  const p = fm.joinPath(dir, 'lines.json');
+  let all = {};
+  try { all = JSON.parse(fm.readString(p)) || {}; } catch (e) {}
+  const e = all[id] || { a: [] }, s = e.a.filter(x => x < cs.length);
+  if (e.s === slot && s.length) return cs[s[s.length - 1]];
+  let i = cs.length - 1;
+  while (i >= 0 && s.includes(i)) i--;
+  if (i < 0) i = s[0];
+  all[id] = { s: slot, a: s.filter(x => x !== i).concat(i) };
+  try { fm.writeString(p, JSON.stringify(all)); } catch (e2) {}
+  return cs[i];
+}
 // Picks a photo from the whole catalogue, fresh from the site, and returns {img, cap}.
 async function livePhoto(key) {
   const listPath = fm.joinPath(dir, 'list.json'), lastPath = fm.joinPath(dir, 'last.jpg'), lastCap = fm.joinPath(dir, 'last.txt');
@@ -143,7 +158,7 @@ async function livePhoto(key) {
       const data = Data.fromBase64String(toB64(jpg));
       const img = Image.fromData(data);
       if (img) {
-        const cs = it[1] || [], cap = cs.length ? cs[(kDayNum() + i) % cs.length] : '';
+        const cs = it[1] || [], cap = freshLine(it[0], cs, slot);
         fm.write(lastPath, data); fm.writeString(lastCap, cap);
         return { img, cap };
       }
