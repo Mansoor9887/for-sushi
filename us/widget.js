@@ -134,12 +134,12 @@ function freshLine(id, cs, slot) {
   const p = fm.joinPath(dir, 'lines.json');
   let all = {};
   try { all = JSON.parse(fm.readString(p)) || {}; } catch (e) {}
-  const e = all[id] || { a: [] }, s = e.a.filter(x => x < cs.length);
-  if (e.s === slot && s.length) return cs[s[s.length - 1]];
+  const e = all[id] || { a: [] }, s = e.a.filter(x => cs.includes(x));
+  if (e.s === slot && s.length) return s[s.length - 1];
   let i = cs.length - 1;
-  while (i >= 0 && s.includes(i)) i--;
-  if (i < 0) i = s[0];
-  all[id] = { s: slot, a: s.filter(x => x !== i).concat(i) };
+  while (i >= 0 && s.includes(cs[i])) i--;
+  if (i < 0) i = cs.indexOf(s[0]);
+  all[id] = { s: slot, a: s.filter(x => x !== cs[i]).concat(cs[i]) };
   try { fm.writeString(p, JSON.stringify(all)); } catch (e2) {}
   return cs[i];
 }
