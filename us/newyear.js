@@ -1,12 +1,12 @@
-// New Year for us/ and 100/ (31 Dec 2026 to 1 Jan 2027).
-// From the evening in Karachi both pages wear gold, with a sparkler to write on the sky.
-// At midnight in Karachi 2026 turns into 2027 over her city, while his is still dark.
+// New Year for us/ and 100/, from midnight in Karachi (31 Dec 2026, 19:00 UTC) through 1 Jan 2027.
+// Nothing shows before that midnight: the evening with the sparkler ('night') is preview only, at Mohammad's ask.
+// At midnight in Karachi both pages turn gold and 2026 turns into 2027 over her city, while his is still dark.
 // At midnight in Riyadh, two hours later, his city lights up too.
 // Outside those hours it does nothing. Preview with ?ny=night, ?ny=karachi or ?ny=riyadh (nothing is saved).
 window.NewYear = (() => {
   const NIGHT = Date.UTC(2026, 11, 31, 13), KARACHI = Date.UTC(2026, 11, 31, 19), RIYADH = Date.UTC(2026, 11, 31, 21), END = Date.UTC(2027, 0, 1, 21);
   const PREVIEW = { night: NIGHT, karachi: KARACHI, riyadh: RIYADH }[new URLSearchParams(location.search).get('ny')];
-  const stageAt = t => t < NIGHT || t >= END ? '' : t < KARACHI ? 'night' : t < RIYADH ? 'karachi' : 'riyadh';
+  const stageAt = t => t < (PREVIEW ? NIGHT : KARACHI) || t >= END ? '' : t < KARACHI ? 'night' : t < RIYADH ? 'karachi' : 'riyadh';
   const stage = () => stageAt(PREVIEW || Date.now());
 
   // [title, line], by whose phone it is.
