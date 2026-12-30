@@ -14,11 +14,23 @@ const Deck=(()=>{
     return pool[Math.floor(Math.random()*pool.length)];
   }
   function mark(n){const seen=get('dkSeen',[]).filter(x=>x!==n);seen.push(n);put('dkSeen',seen);put('dkN',get('dkN',0)+1)}
-  // the newest line first, then a different one on every later visit
+  // Today's lines for every photo, from the one file that both pages and the daily update share (us/lines.bin).
+  // The page carries its own copy too, which is used until this arrives. Lines are only ever added at the end.
+  let fresh={};
+  const src=document.currentScript&&document.currentScript.src;
+  if(src){const t=setInterval(()=>{if(typeof MKEY==='undefined'||!MKEY)return;clearInterval(t);
+    fetch(new URL('lines.bin',src),{cache:'no-cache'}).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>dec(new Uint8Array(b))).then(p=>{fresh=JSON.parse(new TextDecoder().decode(p))||{}}).catch(()=>{})},100);setTimeout(()=>clearInterval(t),6e5)}
+  // the newest line this phone has not shown yet; once all have been shown, the one shown longest ago
   const now={};
   function line(n,lines){
-    const v=[].concat(lines);
-    if(!(n in now)){const at=get('dkLine',{}),i=n in at?(at[n]+1)%v.length:v.length-1;at[n]=i;put('dkLine',at);now[n]=v[i]}
+    const own=[].concat(lines),f=[].concat(fresh[n]||[]),v=f.length>own.length?f:own;
+    if(!(n in now)){
+      const at=get('dkShown',{}),old=get('dkLine',{});
+      let s=(at[n]||(n in old?[old[n]]:[])).filter(i=>i<v.length),i=v.length-1;
+      while(i>=0&&s.includes(i))i--;
+      if(i<0)i=s[0];
+      at[n]=s.filter(x=>x!==i).concat(i);put('dkShown',at);now[n]=v[i];
+    }
     return now[n];
   }
   return {pick,mark,line,isV};
