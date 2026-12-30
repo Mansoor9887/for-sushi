@@ -4,6 +4,7 @@
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Us"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d0408">
 <script src="alerts.js"></script>
 <script src="sync.js"></script>
+<script src="newyear.js"></script>
 <script src="deck.js"></script>
 <script>(function(){var m=/[?&]me=m/.test(location.search)||(function(){try{return localStorage.getItem('who')==='m'}catch(e){}})();var l=document.createElement('link');l.rel='manifest';l.href=m?'manifest-m.webmanifest':'manifest.webmanifest';document.head.appendChild(l)})()</script>
 <link rel="icon" href="icon-180.png">
@@ -127,6 +128,7 @@ const NBASE='https://abacus.jasoncameron.dev';
 const OWNK=ME==='s'?'miss':'miss-m',OTK=ME==='s'?'miss-m':'miss';
 function missPress(){try{new Image().src=NBASE+'/hit/forsushi-mns8346/'+OWNK+'?cb='+Date.now()}catch(e){}Alerts.send(ME,'miss').then(InSync.heard)}
 InSync.init({who:ME,has:n=>!!D.m['t/'+n],src:(k,n)=>D.m[k+'/'+n]?murl(D.m[k+'/'+n]):Promise.reject()});
+if(window.NewYear)NewYear.init({who:ME,has:n=>!!D.m['t/'+n],src:(k,n)=>D.m[k+'/'+n]?murl(D.m[k+'/'+n]):Promise.reject(),before:$('go'),greet:$('greet')});
 function missNotify(away){const m=NAME[OT]+' is missing you 🤍';try{buzz([30,50,30])}catch(e){}try{toast(away?NAME[OT]+' missed you while you were away 🤍':m)}catch(e){}}
 (function(){let last=null;try{last=localStorage.getItem('msnOT')}catch(e){}const poll=first=>fetch(NBASE+'/get/forsushi-mns8346/'+OTK).then(r=>r.json()).then(d=>{const n=+(d&&d.value)||0,prev=last==null?null:+last;last=String(n);try{localStorage.setItem('msnOT',last)}catch(e){}if(prev!=null&&n>prev){missNotify(first);InSync.check()}}).catch(()=>{});poll(true);setInterval(()=>poll(false),15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(false)})})();
 // countdown + note line
