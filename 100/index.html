@@ -638,7 +638,7 @@ const NBASE='https://abacus.jasoncameron.dev';
 const OWNK=ME==='s'?'miss':'miss-m',OTK=ME==='s'?'miss-m':'miss';
 function missPress(){try{new Image().src=NBASE+'/hit/forsushi-mns8346/'+OWNK+'?cb='+Date.now()}catch(e){}Alerts.send(ME,'miss').then(InSync.heard)}
 InSync.init({who:ME,off:!!peek,has:n=>!!D.m['t/'+n],src:(k,n)=>D.m[k+'/'+n]?MU(k+'/'+n):Promise.reject()});
-if(window.NewYear)NewYear.init({who:ME,off:!!peek,has:n=>!!D.m['t/'+n],src:(k,n)=>D.m[k+'/'+n]?MU(k+'/'+n):Promise.reject(),before:$('sub')});
+if(window.NewYear)NewYear.init({who:ME,off:!!peek,has:n=>!!D.m['t/'+n],src:(k,n)=>D.m[k+'/'+n]?MU(k+'/'+n,k==='v'?'video/mp4':''):Promise.reject(),before:$('sub')});
 function missNotify(away){const m=NAME[OT]+' is missing you 🤍';try{buzz([30,50,30])}catch(e){}try{toast(away?NAME[OT]+' missed you while you were away 🤍':m)}catch(e){}}
 (function(){let last=null;try{last=localStorage.getItem('msnOT')}catch(e){}const poll=first=>fetch(NBASE+'/get/forsushi-mns8346/'+OTK).then(r=>r.json()).then(d=>{const n=+(d&&d.value)||0,prev=last==null?null:+last;last=String(n);try{localStorage.setItem('msnOT',last)}catch(e){}if(prev!=null&&n>prev){missNotify(first);InSync.check()}}).catch(()=>{});poll(true);setInterval(()=>poll(false),15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(false)})})();
 $('tOtherL').innerHTML=PR[OT]+' <b id="tOther">0</b>';
