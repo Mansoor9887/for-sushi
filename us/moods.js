@@ -2,7 +2,7 @@
 // Days change at midnight in Karachi.
 // A mood with on:'YYYY-MM-DD' is worn on that day. Any other day takes the next one from the moods without a date, in order.
 // Add new moods at the end, with a date, and keep the old ones. Preview one with ?mood=<its number, from 0>.
-// g = glow and lines, a = button, h = heart, p = panel, t = tint at the top, f = lettering, edge = neon/double/soft/dash, fx = [what drifts, how many, seconds, emojis], em = what flies up on a tap, say = greeting.
+// g = glow and lines, a = button, h = heart, p = panel, t = tint at the top, f = lettering, edge = neon/double/soft/dash/foil, fx = [what drifts, how many, seconds, emojis], em = what flies up on a tap, say = greeting.
 window.Moods=(()=>{
  const MOODS=[
  {n:'cherry kisses 🍒',g:'255,64,85',c:'#ff5a6b',r:'#ff8a95',a:['#ff4055','#b80d28'],h:['#ffd0cf','#ff3347','#8a0618'],p:'32,7,10',t:'rgba(150,8,28,.42)',f:'Palatino,"Palatino Linotype",Georgia,serif',edge:'',fx:['rise',7,9,['🍒','💋']],em:['🍒','💋','❤️','😘'],say:'Aaj ka mood: cherry aap, chor main 🍒'},
@@ -17,7 +17,8 @@ window.Moods=(()=>{
  {n:'full obsessed 🩷',g:'255,61,129',c:'#ff3d81',r:'#ff7aa8',a:['#ff3d81','#d4145a'],h:['#ffc2d1','#ff3d81','#a00f45'],p:'27,9,17',t:'rgba(150,14,66,.4)',f:'Georgia,serif',edge:'',fx:['rise',9,8,['🩷','🤍','💋']],em:['🩷','❤️','💋','🤍','🔥'],say:'Obsession level aaj: doctor bhi haath jod gaye 🩷'},
  {n:'shaer mood ✒️',g:'214,48,92',c:'#f0567d',r:'#e3a0b0',a:['#c91f4f','#4d0a20'],h:['#f7c9d2','#c91f4f','#3a0616'],p:'18,8,11',t:'rgba(40,6,18,.55)',f:'"Hoefler Text",Baskerville,Georgia,serif',edge:'double',fx:['star',11,6],em:['🥀','🖤','✨','🤍'],say:'Aap samne, qalam haath main, ab ghazal khud likhegi 🥀'},
  {n:'long drive 🚗',g:'255,70,110',c:'#ff6a8c',r:'#ffa99a',a:['#f53b62','#7b1240'],h:['#ffd3cd','#f53b62','#650d33'],p:'28,9,16',t:'rgba(96,18,44,.42)',f:'"Avenir Next","Segoe UI",sans-serif',edge:'',fx:['bokeh',12,11],em:['🚗','🌃','🎧','❤️'],say:'Raasta lamba ho, gaana slow ho, aur haath aap ka 🎧'},
- {n:'shooting stars 💫',g:'255,80,170',c:'#ff6cb4',r:'#f0a9d6',a:['#f5368e','#6a1470'],h:['#ffe0f4','#f5368e','#560c62'],p:'25,8,29',t:'rgba(80,14,84,.48)',f:'Baskerville,Georgia,serif',edge:'',fx:['shoot',5,10],em:['💫','✨','🩷','🌙'],say:'Tara toota, maine wish hi nahi ki. Aap already meri ho 💫'}
+ {n:'shooting stars 💫',g:'255,80,170',c:'#ff6cb4',r:'#f0a9d6',a:['#f5368e','#6a1470'],h:['#ffe0f4','#f5368e','#560c62'],p:'25,8,29',t:'rgba(80,14,84,.48)',f:'Baskerville,Georgia,serif',edge:'',fx:['shoot',5,10],em:['💫','✨','🩷','🌙'],say:'Tara toota, maine wish hi nahi ki. Aap already meri ho 💫'},
+ {on:'2027-01-01',n:'jashn aap ka 🎊',g:'255,112,98',c:'#ff9d8a',r:'#ffd0a8',a:['#e8274b','#6b0f2e'],h:['#ffe6c9','#e8274b','#5c0a26'],p:'36,9,15',t:'rgba(132,26,40,.46)',f:'Optima,Candara,"Gill Sans",sans-serif',edge:'foil',fx:['foil',16,10],em:['🎊','🩷','✨','😘'],say:'Calendar badal gaya, meri nazar aap se nahi hati 🎊'}
 ];
   const CSS=`/* today's mood: colours, lettering and what drifts over the photo (MOODS in the script) */
 #mfx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 120% 42% at 50% 0,var(--tint),transparent 70%)}
@@ -32,10 +33,12 @@ window.Moods=(()=>{
 #mfx .beam{top:-12%;left:50%;width:46vw;height:84vh;margin-left:-23vw;transform-origin:50% 0;background:linear-gradient(rgba(255,226,214,.34),transparent 86%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(6px);animation-name:mBeam;animation-timing-function:ease-in-out}@keyframes mBeam{0%,100%{transform:rotate(-17deg)}50%{transform:rotate(17deg)}}
 #mfx .shoot{top:var(--y);left:100%;width:92px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(var(--g),.8),transparent);animation-name:mShoot}@keyframes mShoot{0%{transform:rotate(-24deg) translateX(0);opacity:0}2%{opacity:1}14%{transform:rotate(-24deg) translateX(-130vw);opacity:0}100%{transform:rotate(-24deg) translateX(-130vw);opacity:0}}
 #mfx .drape{top:0;bottom:0;left:auto;width:12vw;background:repeating-linear-gradient(90deg,rgba(var(--g),.42) 0,rgba(30,2,10,.72) 13px,rgba(var(--g),.42) 26px);-webkit-mask:linear-gradient(#000 52%,transparent 76%);mask:linear-gradient(#000 52%,transparent 76%);animation-name:mDrape;animation-timing-function:ease-in-out}#mfx .drape.l{left:0;transform-origin:0 0}#mfx .drape.r{right:0;transform-origin:100% 0}@keyframes mDrape{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.13)}}
+#mfx .foil{top:-6%;width:5px;height:11px;border-radius:1px;background:linear-gradient(160deg,#ffe9cf,#e9a07c 55%,#b8574f);animation-name:mFoil}#mfx .foil:nth-child(3n){background:linear-gradient(160deg,#ff9db0,#d11f48)}#mfx .foil:nth-child(4n){width:7px;height:7px;border-radius:50%}@keyframes mFoil{0%{transform:translate(0,0) rotate3d(1,.4,.2,0deg);opacity:0}8%{opacity:.9}78%{opacity:.6}100%{transform:translate(var(--d),66vh) rotate3d(1,.4,.2,1080deg);opacity:0}}
 body[data-edge="neon"] .panel{animation:mNeon 5s linear infinite}@keyframes mNeon{0%,41%,44%,100%{box-shadow:0 0 34px 0 rgba(var(--g),.85),inset 0 0 16px rgba(var(--g),.3)}42%,43%{box-shadow:0 0 6px 0 rgba(var(--g),.3)}}
 body[data-edge="double"] .panel{outline:1px solid rgba(var(--g),.4);outline-offset:-7px}
 body[data-edge="soft"] .panel{border-radius:34px;border-color:transparent}
 body[data-edge="dash"] .panel{border-style:dashed}
+body[data-edge="foil"] .panel{border-color:#e9a07c;border-radius:14px 30px 14px 30px;box-shadow:0 0 34px -8px rgba(var(--g),.6),inset 0 1px 0 rgba(255,233,207,.55)}
 @media (prefers-reduced-motion:reduce){#mfx i{display:none}}`;
   const el=document.createElement('style');el.textContent=CSS;document.head.appendChild(el);
   const api={now:null};
