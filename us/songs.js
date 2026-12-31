@@ -8,6 +8,11 @@ window.Songs=(()=>{
       ['3ZhV3K4tmdYofyLKPS5KqF','Dilruba Dilnasheen','Rito Riba, Siddhant Kaushal','Gaane walon ko aap ka naam pata nahi tha, isliye dilruba likh diya 😛'],
       ['7so0lgd0zP2Sbgs2d7a1SZ','Die With A Smile','Lady Gaga, Bruno Mars','Bruno gaata hai, par matlab main leta hoon 🥹'],
     ]},
+    {d:'2026-12-31',s:[
+      ['2g20aO38HBLIpg6NbCrjE3','Tu Mil Jaaye (From "KING")','Sachin-Jigar, Ed Sheeran, Arijit Singh, Kumaar, Madhubanti Bagchi','Title wali dua meri toh qubool ho chuki, ab main sirf show off karta hoon 😛'],
+      ['6G8vN5EUtcDxOXOXadF6kp','Tum Ho Toh (From "Saiyaara")','Vishal Mishra, Hansika Pareek, Raj Shekhar','Aap ho toh mood set, chai meethi, aur main poora pagal 😘'],
+      ['6sGIMrtIzQjdzNndVxe397','So Easy (To Fall In Love)','Olivia Dean','Easy? Aap ne toh bas dekha tha, aur main poora ka poora gaya 🥹'],
+    ]},
   ];
   const CSS=`
 #songs{position:fixed;inset:0;z-index:42;display:none;align-items:flex-end;background:rgba(6,2,4,.6)}
