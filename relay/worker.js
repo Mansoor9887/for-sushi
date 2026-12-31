@@ -15,6 +15,7 @@ const TEXT = {
   miss: who => [`${NAME[who]} is missing you 🤍`, 'Open the app 💓'],
   note: who => [`${NAME[who]} opened your love note 💌`, 'Just now 🩷'],
   sync: who => ['Same second, same dil 💞', `You and ${NAME[who === 's' ? 'm' : 's']} missed each other at the same moment. Open it 🔥`],
+  newyear: () => ['Happy New Year, meri jaan 🎆', 'Ek sushi bar abhi abhi khula hai. Guest sirf ek: aap 🍣'],
   hello: () => ['Alerts are on 🩷', 'This is how your phone will ring.'],
 };
 // Many taps in a row ring once: Apple drops senders that flood a phone.
@@ -26,6 +27,10 @@ const SYNC_REST_MS = 30 * 60e3;
 // How long our glass stays open after an in-sync moment, and how many marks it keeps.
 const GLASS_MS = 24 * 3600e3;
 const MAX_MARKS = 400;
+
+// Midnight in Karachi, when the New Year sushi bar opens (us/newyear.js). Rings Sushi's phones once.
+const NEW_YEAR = Date.UTC(2026, 11, 31, 19);
+const NEW_YEAR_LATEST = NEW_YEAR + 30 * 60e3;
 
 const enc = new TextEncoder();
 const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -85,6 +90,7 @@ export class Phones extends DurableObject {
       }
       this.signKey = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
       this.publicKey = b64u(join(new Uint8Array([4]), unb64u(jwk.x), unb64u(jwk.y)));
+      if (Date.now() < NEW_YEAR && await ctx.storage.getAlarm() !== NEW_YEAR) await ctx.storage.setAlarm(NEW_YEAR);
     });
   }
 
@@ -92,10 +98,23 @@ export class Phones extends DurableObject {
 
   note(step, detail) { return this.ctx.storage.put('last:' + step, { at: new Date().toISOString(), ...detail }); }
 
+  // If Apple takes none of them, it tries again each minute for half an hour.
+  async alarm() {
+    const now = Date.now();
+    if (now > NEW_YEAR_LATEST || await this.ctx.storage.get('newyear')) return;
+    if (now < NEW_YEAR) return this.ctx.storage.setAlarm(NEW_YEAR);
+    const phones = this.sql.exec("SELECT dev, sub FROM phones WHERE who = 's'").toArray();
+    const sent = await this.push(phones, 'newyear', 'm');
+    await this.note('newyear', { phones: phones.length, sent });
+    if (sent) await this.ctx.storage.put('newyear', now);
+    else await this.ctx.storage.setAlarm(now + 60e3);
+  }
+
   async status() {
     const phones = this.sql.exec('SELECT who, sub, seen FROM phones').toArray()
       .map(p => ({ who: p.who, via: new URL(JSON.parse(p.sub).endpoint).hostname, seen: new Date(p.seen).toISOString() }));
-    return { phones, last: Object.fromEntries(await this.ctx.storage.list({ prefix: 'last:' })) };
+    const alarm = await this.ctx.storage.getAlarm();
+    return { phones, alarm: alarm && new Date(alarm).toISOString(), last: Object.fromEntries(await this.ctx.storage.list({ prefix: 'last:' })) };
   }
 
   async save(who, dev, sub) {
