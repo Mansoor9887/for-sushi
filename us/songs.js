@@ -13,6 +13,11 @@ window.Songs=(()=>{
       ['6G8vN5EUtcDxOXOXadF6kp','Tum Ho Toh (From "Saiyaara")','Vishal Mishra, Hansika Pareek, Raj Shekhar','Aap ho toh mood set, chai meethi, aur main poora pagal 😘'],
       ['6sGIMrtIzQjdzNndVxe397','So Easy (To Fall In Love)','Olivia Dean','Easy? Aap ne toh bas dekha tha, aur main poora ka poora gaya 🥹'],
     ]},
+    {d:'2027-01-01',s:[
+      ['1cKijExn2LEjzsgVNnUlhE','Tu Keh De Toh (From "Call Me Bae - Season 2")','Anuv Jain','Pehle kaun kahega? Main! Subah bhi, shaam bhi, neend mein bhi 😛'],
+      ['0q84FggW57NXGtLHoetS0Y','Pardesiya - From "Param Sundari"','Sachin-Jigar, Sonu Nigam, Krishnakali Saha, Amitabh Bhattacharya','Pardesi hoon, par dil ka permanent address aap hi hain 🩷'],
+      ['3rLLDjCJ9JllYvwUKfd3vW','Run Away With Me','Carly Rae Jepsen','Bhaagna jahan bhi ho, passport baad mein, pehle aap ka haath 🥹'],
+    ]},
   ];
   const CSS=`
 #songs{position:fixed;inset:0;z-index:42;display:none;align-items:flex-end;background:rgba(6,2,4,.6)}
