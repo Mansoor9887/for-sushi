@@ -203,7 +203,8 @@ function show(n,u){const old=lys[cur],l=lys[cur^=1],vid=DK.isV(n),im=l.querySele
   if(vid){const v=l.querySelector('video'),id=clip(n);murl(id,'video/mp4').then(x=>{if(lys[cur]!==l||l._n!==n)return;l._id=id;v.muted=true;v.onplaying=()=>{v.onplaying=null;v.classList.add('on');if(lys[cur]===l)later(11000)};v.src=x;v.play().catch(()=>{})}).catch(()=>{delete MC[id]})}
   hold=DK.pick(names);murl(still(hold)).catch(()=>{delete MC[still(hold)]})}
 next();setTimeout(()=>{if(!shown)seed()},2500);
-const wake=()=>{if(!document.hidden&&(!shown||fails)){clearTimeout(rot);next()}};document.addEventListener('visibilitychange',wake);window.addEventListener('online',wake);window.addEventListener('pageshow',wake);
+let away=0;const wake=()=>{if(document.hidden){away=Date.now();return}const back=away&&Date.now()-away>2e4;away=0;if(!shown||fails||back){clearTimeout(rot);next()}}; // coming back to the open page also brings a new photo and line
+document.addEventListener('visibilitychange',wake);window.addEventListener('online',wake);window.addEventListener('pageshow',wake);
 safe(()=>Songs.init($('song')));
 safe(()=>Surprise.init({names,src:n=>murl(D.m['t/'+n]),buzz,hearts}));
 // tap the photo to flip to another memory (pure delight, nothing tracked)
