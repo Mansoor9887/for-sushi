@@ -18,6 +18,11 @@ window.Songs=(()=>{
       ['0q84FggW57NXGtLHoetS0Y','Pardesiya - From "Param Sundari"','Sachin-Jigar, Sonu Nigam, Krishnakali Saha, Amitabh Bhattacharya','Pardesi hoon, par dil ka permanent address aap hi hain 🩷'],
       ['3rLLDjCJ9JllYvwUKfd3vW','Run Away With Me','Carly Rae Jepsen','Bhaagna jahan bhi ho, passport baad mein, pehle aap ka haath 🥹'],
     ]},
+    {d:'2027-01-02',s:[
+      ['0eCajpR75pDW0r64U6hP2x','Jo Tum Mere Ho','Anuv Jain','Aap mere ho, bas. Baaki duniya ki wishlist maine delete kar di 🩷'],
+      ['2I1PH3gryNuaFkrGV4orCZ','Kangana Tera Ni','Abeer Arora','Kangan aap ki kalai mein khanakta hai, network mere dil ka hil jaata hai 😛'],
+      ['1qbmS6ep2hbBRaEZFpn7BX','Man I Need','Olivia Dean','Vacancy band hai, aap ka aadmi permanent duty par hai, overtime free 😘'],
+    ]},
   ];
   const CSS=`
 #songs{position:fixed;inset:0;z-index:42;display:none;align-items:flex-end;background:rgba(6,2,4,.6)}
